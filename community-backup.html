@@ -1,0 +1,1101 @@
+<!-- DEBUG-VIEW START 1 APPPATH/Views/Web/includes/header.php -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Liberté - Walk, Earn, Refer & Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v6.7.2/css/pro.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <!-- Add SweetAlert2 JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <link rel="stylesheet" href="./css/style.css">
+
+    <style>
+        .font-semibold {
+            font-size: 14px;
+        }
+
+        .list-item .flex-1 {
+            margin-right: 10px;
+
+        }
+    </style>
+
+    <script>
+        $(document).ready(function () {
+            // Check localStorage for saved theme preference
+            const savedTheme = localStorage.getItem('lightMode');
+            const isLightMode = savedTheme === 'true';
+
+            // Apply saved theme on page load
+            if (isLightMode) {
+                $('.app-container').addClass('light');
+                $('#modeSwitcher').prop('checked', true);
+            } else {
+                $('.app-container').removeClass('light');
+                $('#modeSwitcher').prop('checked', false);
+            }
+
+            // Handle mode switcher toggle
+            $('#modeSwitcher').on('change', function () {
+                const isChecked = $(this).is(':checked');
+
+                if (isChecked) {
+                    // Switch to light mode
+                    $('.app-container').addClass('light');
+                    localStorage.setItem('lightMode', 'true');
+                } else {
+                    // Switch to dark mode
+                    $('.app-container').removeClass('light');
+                    localStorage.setItem('lightMode', 'false');
+                }
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const userBtn = document.getElementById("user");
+            const userMenu = document.getElementById("userMenu");
+
+            userBtn.addEventListener("click", function (e) {
+                e.stopPropagation(); // Prevent click from reaching body
+                userMenu.classList.toggle("active");
+            });
+
+            // Close menu when clicking outside
+            document.body.addEventListener("click", function () {
+                userMenu.classList.remove("active");
+            });
+
+            // Prevent closing when clicking inside the menu
+            userMenu.addEventListener("click", function (e) {
+                e.stopPropagation();
+            });
+        });
+    </script>
+
+</head>
+
+<body>
+    <div class="app-container">
+
+        <div id="dashboard-screen" class="screen">
+
+
+            <div id="community-screen" class="screen">
+                <div class="header header2">
+                     <a href="home.html">
+        <button class="header-back text-white">
+            <i class="fas fa-arrow-left text-white"></i>
+        </button>
+    </a>
+                    <div class="header-title text-white">Walk & Earn</div>
+                    <div class="dropdown">
+                        <div class="rounded-full flex items-center justify-center loggedUser" id="user">
+                            <img src="./img/user-img.webp" class="profile-pic" alt="">
+                        </div>
+
+                        <div class="moreMenu" id="userMenu">
+                            <a href="profile.html">Profile</a>
+                            <a href="refer.html">Refer & Earn</a>
+                            <a href="community.html">Community</a>
+                           <a href="safety.html">Safety</a>
+                                <a href="corporate-benefits.html">Corporate Benefits</a>
+                            <a href="onboard.html">Logout</a>
+        
+                            <li>
+                                <div class="form-check form-switch">
+                                    <input class="form-check-input" type="checkbox" role="switch" id="modeSwitcher">
+                                    Light Mode
+                                </div>
+                            </li>
+                        </div>
+                        
+                    </div>
+                </div>
+
+                <div class="p-4">
+                    <!-- Community Stats -->
+                    <div class="card-accent communityCard text-center mb-6">
+
+                        <img src="./img/community2.png" alt=""
+                            style="max-width: 100%;width: 75%;position: relative;z-index: -10">
+                        <h3 class="font-heading mb-2">Abu Dhabi Community</h3>
+                        <div class="stats-grid mb-0">
+                            <div class="singleStat" style="border-right: 1px solid #ffffff4f">
+                                <i class="fas fa-walking"></i>
+                                <div>
+                                    <div class="text-2xl font-bold">12,547</div>
+                                    <div class="text-sm opacity-80">Active Walkers</div>
+                                </div>
+                            </div>
+                            <div class="singleStat">
+                                <i class="fa-solid fa-shoe-prints"></i>
+                                <div>
+                                    <div class="text-2xl font-bold"> 2.1M</div>
+                                    <div class="text-sm opacity-80">Steps Today</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+                    <div class="card mb-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold">
+                                Join Community
+                            </h3>
+
+                            <i class="fa fa-search"></i>
+                        </div>
+                        <div class="list-item">
+                            <div class="list-icon bg-warning text-white">
+                                <span class="font-bold"><i class="fa-duotone fa-solid fa-user-group"></i></span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="font-semibold">Sarjah Fitness Community</div>
+                            </div>
+                            <button class="btn btn-ghost" type="button">Join</button>
+
+                        </div>
+                        <div class="list-item">
+                            <div class="list-icon bg-secondary text-white">
+                                <span class="font-bold"><i class="fa-duotone fa-solid fa-user-group"></i></span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="font-semibold">Dubai Community</div>
+                            </div>
+                            <button class="btn btn-ghost" type="button">Join</button>
+
+                        </div>
+                        <div class="list-item">
+                            <div class="list-icon bg-accent text-white">
+                                <span class="font-bold"><i class="fa-duotone fa-solid fa-user-group"></i></span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="font-semibold">Abu Dhabi Community</div>
+                            </div>
+                            <button class="btn btn-ghost" type="button">Join</button>
+
+                        </div>
+                    </div>
+
+
+                    <!-- Leaderboard -->
+                    <div class="card mb-6">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="font-bold">
+                                Daily Leaderboard
+                            </h3>
+                            <span class="badge badge-primary">Rank: #12</span>
+                        </div>
+                        <div class="list-item">
+                            <div class="list-icon bg-warning text-white">
+                                <span class="font-bold">1</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="font-semibold">Sarah Al-Zahra</div>
+                                <div class="text-sm text-white">25,430 steps • 254 Litties earned</div>
+                            </div>
+                            <div class="badge badge-warning">Ambassador</div>
+                        </div>
+                        <div class="list-item">
+                            <div class="list-icon bg-secondary text-white">
+                                <span class="font-bold">2</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="font-semibold">Ahmed Hassan</div>
+                                <div class="text-sm text-white">22,150 steps • 221 Litties earned</div>
+                            </div>
+                            <div class="badge badge-success">Top Walker</div>
+                        </div>
+                        <div class="list-item">
+                            <div class="list-icon bg-accent text-white">
+                                <span class="font-bold">3</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="font-semibold">Fatima Al-Rashid</div>
+                                <div class="text-sm text-white">19,875 steps • 198 Litties earned</div>
+                            </div>
+                            <div class="badge badge-accent">Consistent</div>
+                        </div>
+                    </div>
+
+                    <!-- Community Challenges -->
+                    <div class="card mb-6">
+                        <h3 class="font-bold mb-4">
+                            Community Challenges
+                        </h3>
+                        <div class="list-item">
+                            <div class="list-icon bg-success text-white">
+                                <i class="fas fa-city"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="font-semibold">City Explorer Challenge</div>
+                                <div class="text-sm text-white">Visit 5 different districts (3/5)</div>
+                                <div class="progress-bar mt-2">
+                                    <div class="progress-fill" style="width: 60%"></div>
+                                </div>
+                            </div>
+                            <div class="text-white ms-auto text-end font-semibold ">₿ 10 Litties</div>
+                        </div>
+                        <div class="list-item">
+                            <div class="list-icon bg-warning text-white">
+                                <i class="fas fa-calendar-week"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="font-semibold">Weekly Team Challenge</div>
+                                <div class="text-sm text-white">Team goal: 1M steps (750K/1M)</div>
+                                <div class="progress-bar mt-2">
+                                    <div class="progress-fill" style="width: 75%"></div>
+                                </div>
+                            </div>
+                            <div class="text-white ms-auto text-end font-semibold">₿ 20 Litties</div>
+                        </div>
+                        <div class="list-item">
+                            <div class="list-icon bg-primary text-white">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="font-semibold">Social Connector</div>
+                                <div class="text-sm text-white">Meet 10 new people this week (4/10)</div>
+                                <div class="progress-bar mt-2">
+                                    <div class="progress-fill" style="width: 40%"></div>
+                                </div>
+                            </div>
+                            <div class="text-white ms-auto text-end font-semibold">₿ 15 Litties</div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Connections -->
+                    <div class="card mb-6">
+                        <h3 class="font-semibold mb-4">
+                            Recent Connections
+                        </h3>
+                        <div class="list-item">
+                            <div class="list-icon bg-primary text-white">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="font-semibold">Fatima Al-Rashid</div>
+                                <div class="text-sm text-white">Met at Marina Walk • 2 hours ago</div>
+                            </div>
+                            <div class="text-white ms-auto text-end font-semibold">₿ 5 Litties</div>
+                        </div>
+                        <div class="list-item">
+                            <div class="list-icon bg-secondary text-white">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="font-semibold">Omar Khalil</div>
+                                <div class="text-sm text-white">Met at Central Park • Yesterday</div>
+                            </div>
+                            <div class="text-white ms-auto text-end font-semibold">₿ 5 Litties</div>
+                        </div>
+                        <div class="list-item">
+                            <div class="list-icon bg-accent text-white">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <div class="flex-1">
+                                <div class="font-semibold">Lisa Chen</div>
+                                <div class="text-sm text-white">Met at Corniche • 2 days ago</div>
+                            </div>
+                            <div class="text-white ms-auto text-end font-semibold">₿ 5 Litties</div>
+                        </div>
+                    </div>
+
+                    <!-- Community Feed -->
+                    <div class="card communityFeed">
+                        <h3 class="font-semibold mb-4">
+                            Community Feed
+                        </h3>
+                        <div class="list-item">
+                            <div class="w-10 h-10 bg-gradient-primary rounded-full flex items-center justify-center">
+                                <span class="text-white font-bold text-sm">SA</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="font-semibold">Sarah Al-Zahra</div>
+                                <div class="text-sm text-white mb-1">Just completed my 25K steps for today! Who's
+                                    joining me for tomorrow's sunrise walk? 🌅</div>
+                                <div class="text-xs text-white opacity-50 mt-1">2 hours ago • 15 likes • 3 comments
+                                </div>
+                            </div>
+                        </div>
+                        <div class="list-item">
+                            <div class="w-10 h-10 bg-gradient-secondary rounded-full flex items-center justify-center">
+                                <span class="text-white font-bold text-sm">AH</span>
+                            </div>
+                            <div class="flex-1">
+                                <div class="font-semibold">Ahmed Hassan</div>
+                                <div class="text-sm text-white mb-1">Great safety report on the Marina Walk! Thanks for
+                                    keeping our community safe 🛡️</div>
+                                <div class="text-xs text-white opacity-50 mt-1">4 hours ago • 8 likes • 2 comments</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="bottom-nav">
+            <a href="home.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+        
+            <a href="listing.html" class="nav-item">
+                <i class="fa-solid fa-list"></i>
+                <span>Listing</span>
+            </a>
+        
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-walking"></i>
+                <span>Walk</span>
+            </a>
+          
+            <a href="deals.html" class="nav-item">
+                <i class="fa-solid fa-fire"></i>
+                <span>Deals</span>
+            </a>
+           
+            <a href="wallet.html" class="nav-item">
+                <i class="fas fa-wallet"></i>
+                <span>Wallet</span>
+            </a>
+        
+        </div>
+
+
+    </div>
+
+    <script>
+        function handleLogout() {
+            localStorage.removeItem('isWalking');
+            localStorage.removeItem('stepCount');
+            localStorage.clear();
+
+            window.location.href = 'https://projectlbt.visulz.com/logout';
+        }
+
+
+        $(document).ready(function () {
+
+            $('#rewardCarousel').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: false,
+                autoplay: true,
+                autoplayTimeout: 4000,
+                smartSpeed: 2000,
+                responsive: {
+                    0: {
+                        items: 1.7
+                    },
+                    600: {
+                        items: 1.7
+                    },
+                    1000: {
+                        items: 1.7
+                    }
+                }
+            });
+
+
+            $('#dailyRewards').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: true,
+                autoplayTimeout: 4000,
+                smartSpeed: 2000,
+                responsive: {
+                    0: {
+                        items: 2.4
+                    },
+                    600: {
+                        items: 2.4
+                    },
+                    1000: {
+                        items: 2.4
+                    }
+                }
+            });
+
+            $('#dailyRewards2').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: true,
+                autoplayTimeout: 4000,
+                smartSpeed: 2000,
+                responsive: {
+                    0: {
+                        items: 2.4
+                    },
+                    600: {
+                        items: 2.4
+                    },
+                    1000: {
+                        items: 2.4
+                    }
+                }
+            });
+
+
+            $('#offerCarousel').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: false,
+                autoplayTimeout: 4000,
+                smartSpeed: 2000,
+                responsive: {
+                    0: {
+                        items: 1.1
+                    },
+                    600: {
+                        items: 1.1
+                    },
+                    1000: {
+                        items: 1.1
+                    }
+                }
+            });
+
+
+            $('#offerCarousel2').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: false,
+                autoplayTimeout: 4000,
+                smartSpeed: 2000,
+                responsive: {
+                    0: {
+                        items: 1.1
+                    },
+                    600: {
+                        items: 1.1
+                    },
+                    1000: {
+                        items: 1.1
+                    }
+                }
+            });
+
+
+            $('#offerCarousel3').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: false,
+                autoplayTimeout: 4000,
+                smartSpeed: 2000,
+                responsive: {
+                    0: {
+                        items: 1.1
+                    },
+                    600: {
+                        items: 1.1
+                    },
+                    1000: {
+                        items: 1.1
+                    }
+                }
+            });
+
+            const $servicesList = $("#servicesList");
+
+            // Initialize carousel
+            $servicesList.owlCarousel({
+                loop: true,
+                margin: 15,
+                autoplay: true,
+                autoplayTimeout: 2000,
+                autoplayHoverPause: true,
+                responsive: {
+                    0: {
+                        items: 4.2
+                    },
+                    600: {
+                        items: 4.2
+                    },
+                    1000: {
+                        items: 4.2
+                    }
+                }
+            });
+
+            // Grid toggle
+            $('#gridSwitch').on('click', function () {
+                const wrapper = $('#servicesListWrapper');
+
+                if (wrapper.hasClass('grid-view')) {
+                    // Switch to carousel
+                    wrapper.removeClass('grid-view');
+                    $servicesList.owlCarousel(); // Re-init if needed
+                    $servicesList.trigger('refresh.owl.carousel');
+                    $(this).removeClass('fa-list').addClass('fa-grid-2');
+                } else {
+                    // Switch to grid
+                    $servicesList.trigger('destroy.owl.carousel');
+                    wrapper.addClass('grid-view');
+                    $(this).removeClass('fa-grid-2').addClass('fa-list');
+                }
+            });
+        });
+
+
+        // function cycleWalkingBackground() {
+        //     const animationEl = document.querySelector('.walkingAnimation');
+        //     const classes = ['desert', 'forest', 'rain'];
+        //     let currentIndex = 0;
+
+        //     setInterval(() => {
+        //         animationEl.classList.remove(classes[currentIndex]);
+        //         currentIndex = (currentIndex + 1) % classes.length;
+        //         animationEl.classList.add(classes[currentIndex]);
+        //     }, 5000); 
+        // }
+
+
+
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.querySelector('.walkingAnimation.rain.animate');
+            const numberOfDrops = 100;
+
+            if (container) {
+                for (let i = 0; i < numberOfDrops; i++) {
+                    const drop = document.createElement('div');
+                    drop.classList.add('raindrop');
+                    drop.style.left = Math.random() * 100 + "%";
+                    drop.style.animationDuration = (Math.random() * 0.5 + 0.5) + "s";
+                    drop.style.animationDelay = Math.random() * 2 + "s";
+                    container.appendChild(drop);
+                }
+            }
+        });
+
+        // App State Management
+        let appState = {
+            currentScreen: 'splash-screen',
+            user: {
+                name: 'John Doe',
+                email: 'john.doe@example.com',
+                lbtBalance: 154.2,
+                littiesBalance: 2340,
+                totalSteps: 87450,
+                todaySteps: 8750,
+                level: 5,
+                referralCode: 'JOHN2024',
+                totalReferrals: 12,
+                activeReferrals: 8
+            },
+            walking: {
+                isActive: false,
+                startTime: null,
+                currentSteps: 0,
+                currentLBT: 0,
+                currentLitties: 0,
+                peopleMet: 0
+            },
+            notifications: []
+        };
+
+        // Initialize App
+        function initApp() {
+            // Load saved state from localStorage
+            const savedState = localStorage.getItem('liberte-app-state');
+            if (savedState) {
+                appState = {
+                    ...appState,
+                    ...JSON.parse(savedState)
+                };
+            }
+
+            // Show splash screen for 3 seconds
+            // setTimeout(() => {
+            //     showScreen('onboarding-screen');
+            // }, 3000);
+
+            // Update UI with current state
+            // updateUI();
+        }
+
+        // Save state to localStorage
+        function saveState() {
+            localStorage.setItem('liberte-app-state', JSON.stringify(appState));
+        }
+
+        // Screen Navigation
+        // function showScreen(screenId) {
+        //     // Hide all screens
+        //     document.querySelectorAll('.screen').forEach(screen => {
+        //         screen.classList.add('hidden');
+        //     });
+
+        //     // Show target screen
+        //     document.getElementById(screenId).classList.remove('hidden');
+        //     appState.currentScreen = screenId;
+
+        //     // Update navigation active state
+        //     updateNavigation(screenId);
+
+        //     // Save state
+        //     saveState();
+        // }
+
+        // Update Navigation Active State
+        function updateNavigation(screenId) {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Map screen IDs to navigation items
+            const screenNavMap = {
+                'dashboard-screen': 0,
+                'walk-screen': 1,
+                'refer-screen': 2,
+                'community-screen': 3,
+                'safety-screen': 4,
+                'wallet-screen': 5,
+                'profile-screen': 6
+            };
+
+            const navIndex = screenNavMap[screenId];
+            if (navIndex !== undefined) {
+                document.querySelectorAll('.nav-item')[navIndex].classList.add('active');
+            }
+        }
+
+        // Login Function
+        function login() {
+            showNotification('Welcome back, John! 🎉', 'success');
+            // showScreen('dashboard-screen');
+        }
+
+
+
+
+        // Walking Functions
+        function toggleWalking() {
+            const walkToggle = document.getElementById('walk-toggle');
+            const walkingIcon = document.getElementById('walking-icon');
+            const animationContainer = document.getElementById('animationContainer');
+            const walkingGif = document.querySelector('.walkingAnimation');
+            const walkScreen = document.getElementById('walk-screen');
+            const causeList = document.getElementById('causeList');
+            const dynamicName = document.getElementById('dynamicName');
+
+            // Fix corrupted state
+            if (typeof appState.walking.isActive !== 'boolean') {
+                appState.walking.isActive = false;
+            }
+
+            const selectedCause = causeList.value;
+
+            // Check if valid cause is selected
+            if (!appState.walking.isActive && selectedCause === "1") {
+                showNotification("Please select a cause before you start walking! 🌍", "error");
+                return;
+            }
+
+            if (!appState.walking.isActive) {
+                // START WALKING
+
+                // cycleWalkingBackground();
+
+                appState.walking.isActive = true;
+                appState.walking.startTime = Date.now();
+
+                walkToggle.innerHTML = '<i class="fas fa-pause"></i> Pause Walking';
+                walkToggle.style.background = 'rgb(239 68 68)';
+                walkToggle.style.color = '#fff';
+                walkToggle.style.border = '2px solid rgba(239, 68, 68, 0.3)';
+
+                walkingIcon.classList.add('hidden');
+                animationContainer.classList.remove('hidden');
+                walkingGif.classList.add('animate');
+                walkScreen.classList.add('noBg');
+
+                // Disable cause selection while walking
+                causeList.classList.add('cause-locked');
+
+                // Update #dynamicName
+                const selectedText = causeList.options[causeList.selectedIndex].textContent.trim();
+                dynamicName.textContent = selectedText.includes('🌱') ? "EcoCoins" :
+                    selectedText.includes('💧') ? "AquaDrops" :
+                    selectedText.includes('🌾') ? "GrainCoins" : "Littes";
+
+                startStepSimulation();
+                showNotification("Walking started! Earn tokens with every step! 👟", "success");
+            } else {
+                // STOP WALKING
+                appState.walking.isActive = false;
+
+                walkToggle.innerHTML = '<i class="fas fa-play"></i> Start Walking';
+                walkToggle.style.background = 'var(--secondary-dark)';
+                walkToggle.style.color = 'white';
+                walkToggle.style.border = '2px solid rgba(255,255,255,0.3)';
+
+                walkingIcon.classList.remove('hidden');
+                animationContainer.classList.add('hidden');
+                walkingGif.classList.remove('animate');
+                walkScreen.classList.remove('noBg');
+
+                // Enable cause selection when walking is paused
+                causeList.disabled = false;
+
+                stopStepSimulation();
+                showNotification("Walking paused. Great job! 💪", "warning");
+            }
+
+            saveState();
+        }
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const causeList = document.getElementById('causeList');
+
+            causeList.addEventListener('mousedown', (e) => {
+                if (causeList.classList.contains('cause-locked') && appState.walking.isActive) {
+                    e.preventDefault();
+                    showNotification("Pause walking to change the cause! ⏸️", "warning");
+                }
+            });
+        });
+
+
+
+
+        let stepInterval;
+
+        function startStepSimulation() {
+            stepInterval = setInterval(() => {
+                if (appState.walking.isActive) {
+                    // Simulate steps (1-5 steps per second)
+                    const newSteps = Math.floor(Math.random() * 5) + 1;
+                    appState.walking.currentSteps += newSteps;
+                    appState.user.todaySteps += newSteps;
+
+                    // Calculate LBT (100 steps = 1 LBT)
+                    const newLBT = newSteps / 100;
+                    appState.walking.currentLBT += newLBT;
+                    appState.user.lbtBalance += newLBT;
+
+                    // Random proximity bonus (5% chance)
+                    if (Math.random() < 0.05) {
+                        appState.walking.currentLitties += 5;
+                        appState.user.littiesBalance += 5;
+                        appState.walking.peopleMet += 1;
+                        showNotification('You met someone nearby! +5 Litties! 👋', 'success');
+                        updateNearbyUsers();
+                    }
+
+                    // Update UI
+                    // updateWalkingStats();
+                    // updateDashboardStats();
+                }
+            }, 1000);
+        }
+
+        function stopStepSimulation() {
+            if (stepInterval) {
+                clearInterval(stepInterval);
+            }
+        }
+
+        // function updateWalkingStats() {
+        //     document.getElementById('current-steps').textContent = Math.floor(appState.walking.currentSteps);
+        //     document.getElementById('current-litties').textContent = Math.floor(appState.walking.currentLitties);
+        //     document.getElementById('people-met').textContent = appState.walking.peopleMet;
+        // }
+
+        // function updateDashboardStats() {
+        //     document.getElementById('lbt-balance').textContent = appState.user.lbtBalance.toFixed(1);
+        //     document.getElementById('litties-balance').textContent = appState.user.littiesBalance.toLocaleString();
+
+        //     // Update steps in dashboard
+        //     const dashboardSteps = document.querySelector('#dashboard-screen #current-steps');
+        //     if (dashboardSteps) {
+        //         dashboardSteps.textContent = appState.user.todaySteps.toLocaleString();
+        //     }
+        // }
+
+        function updateNearbyUsers() {
+            const nearbyUsers = document.getElementById('nearby-users');
+            const users = [
+                'Sarah Al-Zahra', 'Ahmed Hassan', 'Fatima Al-Rashid',
+                'Omar Khalil', 'Lisa Chen', 'Mike Rodriguez'
+            ];
+
+            const randomUser = users[Math.floor(Math.random() * users.length)];
+            const distance = Math.floor(Math.random() * 50) + 10;
+
+            nearbyUsers.innerHTML = `
+                <div class="list-item">
+                    <div class="list-icon bg-primary text-white">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="font-semibold">${randomUser}</div>
+                        <div class="text-sm text-white">${distance}m away • Walking</div>
+                    </div>
+                    <div class="badge badge-success">Nearby</div>
+                </div>
+            `;
+        }
+
+        // Referral Functions
+        function shareToWhatsApp() {
+            const message =
+                `Hey! I'm earning rewards just by walking with Project Liberté! Join me using my code: ${appState.user.referralCode} 🚶‍♂️💰`;
+            const url = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            showNotification('WhatsApp share opened! 📱', 'success');
+        }
+
+        function shareToTwitter() {
+            const message =
+                `I'm earning crypto rewards just by walking with @ProjectLiberte! Join the movement: ${appState.user.referralCode} #WalkToEarn #Crypto #Fitness`;
+            const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            showNotification('Twitter share opened! 🐦', 'success');
+        }
+
+        function shareToInstagram() {
+            showNotification('Copy your referral code and share on Instagram Stories! 📸', 'info');
+            copyReferralCode();
+        }
+
+        function shareToFacebook() {
+            const message =
+                `I'm earning rewards by walking with Project Liberté! Join me: ${appState.user.referralCode}`;
+            const url =
+                `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}&quote=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            showNotification('Facebook share opened! 👥', 'success');
+        }
+
+        function shareToLinkedIn() {
+            const message =
+                `Earning cryptocurrency rewards through daily walking with Project Liberté. Join the future of fitness: ${appState.user.referralCode}`;
+            const url =
+                `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}&summary=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            showNotification('LinkedIn share opened! 💼', 'success');
+        }
+
+        function copyReferralCode() {
+            navigator.clipboard.writeText(appState.user.referralCode).then(() => {
+                showNotification('Referral code copied to clipboard! 📋', 'success');
+            }).catch(() => {
+                showNotification('Failed to copy code. Please copy manually.', 'error');
+            });
+        }
+
+        // Safety Functions
+        function showReportModal(type) {
+            const modal = document.createElement('div');
+            modal.className = 'modal-overlay';
+            modal.innerHTML = `
+                <div class="modal">
+                    <h3 class="font-semibold mb-4">Report ${type.charAt(0).toUpperCase() + type.slice(1)} Issue</h3>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-input" rows="3" placeholder="Describe the issue..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Location</label>
+                        <input type="text" class="form-input" placeholder="Current location" value="Marina Walk, Abu Dhabi">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Upload Media</label>
+                        <input type="file" class="form-input">
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button class="btn btn-outline flex-1" onclick="closeModal()">Cancel</button>
+                        <button class="btn btn-accent flex-1" onclick="submitReport('${type}')">Submit Report</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function submitReport(type) {
+            showNotification(
+                `${type.charAt(0).toUpperCase() + type.slice(1)} report submitted! +10 Litties earned! 🛡️`,
+                'success');
+            appState.user.littiesBalance += 10;
+            // updateDashboardStats();
+            closeModal();
+        }
+
+        function triggerSOS() {
+            showNotification('SOS Alert Sent! Nearby walkers and authorities have been notified! 🚨', 'error');
+        }
+
+        function closeModal() {
+            const modal = document.querySelector('.modal-overlay');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // Notification System
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+
+            if (type === 'error') {
+                notification.style.background = 'var(--error)';
+            } else if (type === 'warning') {
+                notification.style.background = 'var(--warning)';
+            } else if (type === 'info') {
+                notification.style.background = 'var(--primary)';
+            }
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // UI Update Functions
+        // function updateUI() {
+        //     // updateDashboardStats();
+        //     updateWalkingStats();
+        // }
+
+        // Placeholder Functions
+        function showNotifications() {
+            showNotification('Notifications feature coming soon! 🔔', 'info');
+        }
+
+
+
+
+
+        function toggleMapLayer(layer) {
+            showNotification(`${layer.charAt(0).toUpperCase() + layer.slice(1)} layer toggled! 📍`, 'info');
+        }
+
+        function manageSafetyNetwork() {
+            showNotification('Safety network management coming soon! 🛡️', 'info');
+        }
+
+        function showEmergencyContacts() {
+            showNotification('Emergency contacts: Police: 999, Ambulance: 998 📞', 'info');
+        }
+
+        function showTransactionHistory() {
+            showNotification('Full transaction history coming soon! 📊', 'info');
+        }
+
+        function editProfile() {
+            showNotification('Profile editing coming soon! ✏️', 'info');
+        }
+
+        function shareProfile() {
+            showNotification('Profile sharing coming soon! 🔗', 'info');
+        }
+
+        function viewBadges() {
+            showNotification('Badge collection coming soon! 🏆', 'info');
+        }
+
+        function exportData() {
+            showNotification('Data export coming soon! 📁', 'info');
+        }
+
+        // Initialize app when page loads
+        document.addEventListener('DOMContentLoaded', initApp);
+
+        // Handle back button
+        window.addEventListener('popstate', (event) => {
+            if (event.state && event.state.screen) {
+                // showScreen(event.state.screen);
+            }
+        });
+
+        // Add some interactive animations
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('btn')) {
+                e.target.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    e.target.style.transform = '';
+                }, 150);
+            }
+        });
+
+        // Simulate some background activity
+        setInterval(() => {
+            if (Math.random() < 0.1) { // 10% chance every 5 seconds
+                const activities = [
+                    'New user joined your referral network! 🎉',
+                    'Safety report verified! +10 Litties earned! ✅',
+                    'Daily challenge progress updated! 📈',
+                    'Community milestone reached! 🏆'
+                ];
+                const activity = activities[Math.floor(Math.random() * activities.length)];
+                showNotification(activity, 'info');
+            }
+        }, 5000);
+    </script>
+    <script>
+        $(document).ready(function () {
+            const basePath = 'https://projectlbt.visulz.com/'; // e.g., https://projectlbt.visulz.com/
+            const currentUrl = window.location.href;
+
+            $('.nav-item').each(function () {
+                const link = $(this).attr('href');
+
+                // For Home: match basePath or basePath + 'dashboard'
+                if ((currentUrl === basePath || currentUrl === basePath + 'dashboard' || currentUrl ===
+                        basePath + 'dashboard/') && link === basePath + 'dashboard') {
+                    $('.nav-item').removeClass('active');
+                    $(this).addClass('active');
+                }
+                // For other links like walk, refer, etc.
+                else if (currentUrl.startsWith(link) && link !== basePath + 'dashboard') {
+                    $('.nav-item').removeClass('active');
+                    $(this).addClass('active');
+                }
+            });
+        });
+    </script>
+
+</body>
+
+</html>

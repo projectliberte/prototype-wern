@@ -1,0 +1,1707 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Liberté - Walk, Earn, Refer & Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v6.7.2/css/pro.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <!-- Add SweetAlert2 JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/safety.css">
+    <style>
+        .bottom-nav{
+            z-index: 9999;
+        }
+
+        .screen{
+            padding-top: 40px;
+        }
+    </style>
+
+<script>
+    // Apply saved theme ASAP (before header loads)
+    (function () {
+      const isLight = localStorage.getItem('lightMode') === 'true';
+      document.querySelector('.app-container')?.classList.toggle('light', isLight);
+    })();
+    
+    $(function () {
+      $("#includedHeader").load("header.html", function () {
+        // After header is in the DOM, sync the toggle
+        const isLight = localStorage.getItem('lightMode') === 'true';
+        $('.app-container').toggleClass('light', isLight);
+        $('#modeSwitcher').prop('checked', isLight);
+    
+        // Delegated handler (works even if header is reloaded later)
+        $(document).off('change.modeSwitcher')
+          .on('change.modeSwitcher', '#modeSwitcher', function () {
+            const on = this.checked;
+            $('.app-container').toggleClass('light', on);
+            localStorage.setItem('lightMode', on ? 'true' : 'false');
+          });
+    
+        // User menu toggle (delegated)
+        $(document).off('click.userBtn')
+          .on('click.userBtn', '#user', function (e) {
+            e.stopPropagation();
+            $('#userMenu').toggleClass('active');
+          });
+    
+        // Close on outside click
+        $(document).off('click.userMenuClose')
+          .on('click.userMenuClose', function () {
+            $('#userMenu').removeClass('active');
+          });
+    
+        // Keep clicks inside menu from bubbling
+        $(document).off('click.userMenuInside')
+          .on('click.userMenuInside', '#userMenu', function (e) {
+            e.stopPropagation();
+          });
+      });
+    });
+</script>
+
+
+
+</head>
+
+<body>
+<div class="app-container">
+
+<div id="dashboard-screen" class="screen">
+
+<div id="safety-screen" class="screen pt-0">
+    <div id="includedHeader"></div>
+
+    <div class="p-4">
+
+        <!-- Emergency SOS -->
+
+
+
+        <div class="emergencySos card mb-4">
+            <div class="wrapper">
+                <!-- <iframe src="https://lottie.host/embed/3051e884-f8ff-4cf7-a046-571a91cdb0ac/ZXsYPTywvI.lottie"></iframe> -->
+                <iframe src="https://lottie.host/embed/70b63179-96bb-4bfe-a43c-40630a998039/DJQSuzWzQp.lottie"></iframe>
+                <div class="left">
+                    <h5>Emergency Help</h5>
+                    <p class="mb-0">Instantly alert nearby verified helpers and emergency services</p>
+                </div>
+            </div>
+
+            <button class="btn btn-large gap-2" style="background: var(--error); color: white;width:100%;font-size: 18px;"
+                onclick="triggerSOS()">
+                <i class="fas fa-phone"></i>
+                Send SOS
+            </button>
+
+        </div>
+
+
+
+        <!-- Safety Beacons & Emergency -->
+        <div class="safetyBeacon card mb-4">
+            <div class="flex items-center justify-between gap-3">
+                <div>
+                    <h3 class="font-semibold">Live Location Sharing</h3>
+                    <!-- <p class="text-white">Lite in risky areas • Earn Guardian Points</p> -->
+                    <button class="btn btn-primary" style="min-height: unset;">
+                        Activate Now
+                    </button>
+                </div>
+
+                <iframe src="https://lottie.host/embed/322fe094-886c-4b9d-92d9-b7c42c3f2518/1BxONTD6IX.lottie"></iframe>
+            </div>
+
+        </div>
+
+        <!-- Report & Protect -->
+        <div class="card mb-4">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="font-semibold"> Report Safety Issue</h3>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" id="safetyAlertsToggle">
+                    <label class="form-check-label text-white opacity-75" for="safetyAlertsToggle" style="font-size: 12px;">
+                        Safety Alerts
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Location Search -->
+            <div class="mb-3">
+                <div class="search-container">
+                    <input type="text" id="locationSearch" placeholder="Search location..." class="search-input">
+                    <i class="fas fa-search search-icon"></i>
+                </div>
+                <div id="searchResults" class="search-results"></div>
+            </div>
+            
+            <!-- Interactive Map -->
+            <div id="report-map" style="height: 200px; width: 100%; border-radius: 12px; margin-bottom: 12px; border: 1px solid #ffffff30;"></div>
+            
+            <!-- Selected Location Display -->
+            <div id="selectedLocation" class="selected-location mb-3" style="display: none;">
+                <i class="fas fa-map-marker-alt mr-2"></i>
+                <span id="selectedLocationText">No location selected</span>
+            </div>
+            
+            <!-- Description Box -->
+            <div class="mb-3">
+                <textarea id="reportDescription" placeholder="Describe the issue or safety concern..." class="report-textarea"></textarea>
+            </div>
+
+            <div class="mb-3 uploadMedia">
+                <i class="fa fa-camera"></i> Upload Media
+                <input type="file">
+            </div>
+            
+            <!-- Report Type Buttons -->
+            <div class="flex gap-2 mb-3">
+                <button class="btn btn-primary w-full" onclick="submitReport('civic')">
+                    Submit
+                </button>
+                
+            </div>
+            
+            <p class="text-white opacity-75" style="font-size: 12px;">+1 Litties per approved report</p>
+        </div>
+
+        <!-- Real-Time Alerts -->
+        <div class="card realtimeAlert mb-4">
+            <div class="flex items-center mb-3">
+                <h3 class="font-semibold">⚡ Real-Time Alerts</h3>
+            </div>
+            <div class="flex gap-2 mb-3">
+
+                <div class="flex-1 card">
+                    <iframe src="https://lottie.host/embed/246e9da0-de96-463f-85f5-0335b135607a/3adWWOGAlS.lottie"></iframe>
+
+                    <h5>Weather Alerts</h5>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" role="switch" id="enableWeather">
+                        <label class="form-check-label text-white opacity-75" for="enableWeather" style="font-size: 12px;">
+                            Enable Alerts
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex-1 card">
+                    <iframe src="https://lottie.host/embed/b12344b6-0059-41de-aada-0ae71f4d5436/f9w7S9MirA.lottie"></iframe>
+
+                    <h5>Walker Alerts</h5>
+                    <div class="form-check form-switch">
+                        <input class="form-check-input" type="checkbox" role="switch" id="routeAlert">
+                        <label class="form-check-label text-white opacity-75" for="routeAlert" style="font-size: 12px;">
+                            Enable Alerts
+                        </label>
+                    </div>
+
+                </div>
+                
+            </div>
+            <p class="text-white opacity-75" style="font-size: 12px;">Earn Safety badges • Sync with scorecards</p>
+        </div>
+
+        <!-- Safety Map Overlay -->
+        <div class="card mb-4">
+            <div class="flex items-center mb-3">
+                <h3 class="font-semibold">Safety Map Overlay</h3>
+            </div>
+            <div id="safety-map" style="height: 200px; width: 100%; border-radius: 12px; margin-bottom: 12px;"></div>
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-white opacity-90" style="font-size: 14px;">🟢 Verified Safe Path</span>
+            </div>
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-white opacity-90" style="font-size: 14px;">🟡 Moderate Risk</span>
+            </div>
+            <div class="flex items-center justify-between mb-3">
+                <span class="text-white opacity-90" style="font-size: 14px;">🔴 Caution Zones</span>
+            </div>
+            <button class="btn btn-ghost w-full">
+                <i class="fas fa-check-circle mr-2"></i>
+                Show Only Safe Routes
+            </button>
+        </div>
+
+        <!-- Walk-Safe Community -->
+        <div class="card mb-4">
+            <div class="flex items-center mb-3">
+                <h3 class="font-semibold">Walk-Safe Community</h3>
+            </div>
+            <div class="mb-3">
+                <button class="btn btn-primary w-full mb-2">
+                    <i class="fas fa-user-plus mr-2"></i>
+                    Request Walk Companion
+                </button>
+                <button class="btn btn-secondary w-full">
+                    <i class="fas fa-heart mr-2"></i>
+                    Offer Walk-Along Support
+                </button>
+            </div>
+            <p class="text-white opacity-75" style="font-size: 12px;">Late night companion • Earn Guardian Points</p>
+        </div>
+
+        <!-- Learn & Earn -->
+        <div class="card mb-4">
+            <div class="flex items-center mb-3">
+                <h3 class="font-semibold">Safety Leaderboard</h3>
+            </div>
+
+            <div class="peoplesMet">
+
+                <div class="list-item">
+                    <div class="user-avatar d-flex align-items-center">
+                    <div class="avatar">MJ</div>
+                    <h6 class="font-semibold">Michael Johnson</h6>
+                    </div>
+                    <div class="rating">
+                    <div class="score gold">212</div>
+                    <small>Reports</small>
+                    </div>
+                </div>
+
+                <div class="list-item">
+                    <div class="user-avatar d-flex align-items-center">
+                    <div class="avatar">AN</div>
+                    <h6 class="font-semibold">Anita Nair</h6>
+                    </div>
+                    <div class="rating">
+                    <div class="score gold">202</div>
+                    <small>Reports</small>
+                    </div>
+                </div>
+
+                <div class="list-item">
+                    <div class="user-avatar d-flex align-items-center">
+                    <div class="avatar">DR</div>
+                    <h6 class="font-semibold">David Roberts</h6>
+                    </div>
+                    <div class="rating">
+                    <div class="score gold">193</div>
+                    <small>Reports</small>
+                    </div>
+                </div>
+
+                <h6 class="text-center mb-0 fw-bold" style="font-size:16px">
+                    +327 More <i class="fa-regular fa-angle-down"></i>
+                </h6>
+            </div>
+
+
+
+            <div class="mt-4">
+                <div class="text-white opacity-90 mb-2" style="font-size: 14px;">💡 Safety Tip:</div>
+                <p class="text-white opacity-75 mb-0" style="font-size: 13px;">Always walk facing traffic when there's
+                    no sidewalk</p>
+                <!-- <button class="btn btn-ghost w-full">
+                    <i class="fas fa-trophy mr-2"></i>
+                    Safety Hero Leaderboard
+                </button> -->
+            </div>
+        </div>
+
+
+        <div class="guardianPoints mb-4">
+            <iframe src="https://lottie.host/embed/528b8efa-62b8-4e5e-9c6f-f377e9c9b07f/KIQSf2FaZc.lottie"></iframe>
+
+            <ul>
+                <li>
+                    <h5>1,247</h5>
+                    Guardian Points
+                </li>
+                <li>
+                    <h5>842</h5>
+                    Litties Earned
+                </li>
+                <li>
+                    <h5>23</h5>
+                    Reports Verified
+                </li>
+            </ul>
+
+        </div>
+
+      
+
+        <!-- Achievement Badges -->
+        <div class="card mb-0">
+            <div class="flex items-center mb-3">
+                <h3 class="font-semibold">🏆 Achievement Badges</h3>
+            </div>
+            <div class="badgesList">        
+               <div class="singleBadge">
+                   <img src="./img/bronze.png" alt="">
+                   Bronze Medel
+               </div>
+   
+               <div class="singleBadge">
+                   <img src="./img/silver.png" alt="">
+                   Silver Medel
+               </div>
+   
+               <div class="singleBadge">
+                   <img src="./img/gold.png" alt="">
+                   Gold Medel
+               </div>
+   
+               <div class="singleBadge">
+                   <img src="./img/diamond.png" alt="">
+                   Diamond Medel
+               </div>
+
+               <div class="singleBadge">
+                   <img src="./img/bronze.png" alt="">
+                   Bronze Medel
+               </div>
+   
+           </div>
+        </div>
+
+
+
+
+
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+<style>
+    .w-full {
+        width: 100%;
+    }
+
+    .mb-2 {
+        margin-bottom: 0.5rem;
+    }
+
+    .bg-warning {
+        background-color: var(--warning, #ffc107);
+    }
+
+    .bg-primary {
+        background-color: var(--primary, #007bff);
+    }
+
+    .bg-success {
+        background-color: var(--success, #28a745);
+    }
+
+    .text-2xl {
+        font-size: 1.5rem;
+    }
+
+    .grid {
+        display: grid;
+    }
+
+    .grid-cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .gap-2 {
+        gap: 0.5rem;
+    }
+
+    .gap-3 {
+        gap: 0.75rem;
+    }
+
+    .flex {
+        display: flex;
+    }
+
+    .flex-1 {
+        flex: 1;
+    }
+
+    .items-center {
+        align-items: center;
+    }
+
+    .justify-between {
+        justify-content: space-between;
+    }
+
+    .mr-1 {
+        margin-right: 0.25rem;
+    }
+
+    .mr-2 {
+        margin-right: 0.5rem;
+    }
+
+    .mr-3 {
+        margin-right: 0.75rem;
+    }
+
+    .mb-1 {
+        margin-bottom: 0.25rem;
+    }
+
+    .mb-2 {
+        margin-bottom: 0.5rem;
+    }
+
+    .mb-3 {
+        margin-bottom: 0.75rem;
+    }
+
+    .mb-4 {
+        margin-bottom: 1rem;
+    }
+
+    .mx-auto {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .w-12 {
+        width: 3rem;
+    }
+
+    .h-12 {
+        height: 3rem;
+    }
+
+    .rounded-full {
+        border-radius: 9999px;
+    }
+
+    .text-3xl {
+        font-size: 1.875rem;
+    }
+
+    .font-bold {
+        font-weight: 700;
+    }
+
+    .text-center {
+        text-align: center;
+    }
+
+    .btn-error {
+        background: #0683a6;
+        color: white;
+    }
+
+    .btn-success {
+        background: var(--primary);
+        color: white;
+    }
+
+    .btn-info {
+        background: var(--accent);
+    }
+
+    .btn-success1 {
+        background: var(--success)
+    }
+
+    /* Report & Protect Section Styles */
+    .search-container {
+        position: relative;
+        margin-bottom: 10px;
+    }
+
+    .search-input {
+        width: 100%;
+        padding: 12px 40px 12px 16px;
+        border: 1px solid #ffffff30;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        font-size: 14px;
+        outline: none;
+        transition: all 0.3s ease;
+    }
+
+    .search-input:focus {
+        border-color: var(--accent);
+        background: rgba(255, 255, 255, 0.15);
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+    }
+
+    .search-input::placeholder {
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    .search-icon {
+        position: absolute;
+        right: 12px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 16px;
+    }
+
+    .search-results {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: rgba(0, 0, 0, 0.9);
+        border: 1px solid var(--primary);
+        border-radius: 8px;
+        max-height: 200px;
+        overflow-y: auto;
+        z-index: 1000;
+        display: none;
+    }
+
+    .search-result-item {
+        padding: 12px 16px;
+        cursor: pointer;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        color: white;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        transition: background-color 0.2s ease;
+    }
+
+    .search-result-item:hover {
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    .search-result-item:last-child {
+        border-bottom: none;
+    }
+
+    .selected-location {
+        display: flex;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.1);
+        padding: 10px 12px;
+        border-radius: 8px;
+        color: white;
+        font-size: 14px;
+        border: 1px solid var(--primary);
+    }
+
+    .report-textarea {
+        width: 100%;
+        min-height: 100px;
+        padding: 12px 16px;
+        border: 1px solid #ffffff30;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        font-size: 14px;
+        font-family: inherit;
+        resize: vertical;
+        outline: none;
+        transition: all 0.3s ease;
+    }
+
+
+
+    .report-textarea::placeholder {
+        color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Form switch styling for safety alerts toggle */
+    .form-check {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .form-check-input {
+        width: 40px;
+        height: 20px;
+        background-color: rgba(255, 255, 255, 0.2);
+        border: 1px solid #ffffff30;
+        border-radius: 20px;
+        cursor: pointer;
+        position: relative;
+        outline: none;
+        transition: all 0.3s ease;
+        appearance: none;
+    }
+
+
+  
+    .form-check-label {
+        font-size: 12px;
+        cursor: pointer;
+        user-select: none;
+    }
+
+    /* Map container styling */
+    #report-map {
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Custom pin styling */
+    .custom-pin {
+        background: none !important;
+        border: none !important;
+    }
+
+    .pin-icon {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Search result text styling */
+    .search-result-text {
+        flex: 1;
+        word-break: break-word;
+        line-height: 1.4;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+        .search-input {
+            font-size: 16px; /* Prevents zoom on iOS */
+        }
+        
+        .report-textarea {
+            font-size: 16px; /* Prevents zoom on iOS */
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Initialize the safety map
+        var map = L.map('safety-map').setView([25.2048, 55.2708], 13); // Dubai coordinates
+
+        // Add OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+        }).addTo(map);
+
+        // Add some sample safety markers
+        var safeIcon = L.divIcon({
+            className: 'safe-marker',
+            html: '<div style="background-color: #28a745; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white;"></div>',
+            iconSize: [20, 20]
+        });
+
+        var warningIcon = L.divIcon({
+            className: 'warning-marker',
+            html: '<div style="background-color: #ffc107; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white;"></div>',
+            iconSize: [20, 20]
+        });
+
+        var dangerIcon = L.divIcon({
+            className: 'danger-marker',
+            html: '<div style="background-color: #dc3545; width: 20px; height: 20px; border-radius: 50%; border: 2px solid white;"></div>',
+            iconSize: [20, 20]
+        });
+
+        // Add sample markers
+        L.marker([25.2048, 55.2708], {
+                icon: safeIcon
+            }).addTo(map)
+            .bindPopup('Safe Zone - Well lit area with good visibility');
+
+        L.marker([25.2080, 55.2750], {
+                icon: warningIcon
+            }).addTo(map)
+            .bindPopup('Moderate Risk - Be cautious during night hours');
+
+        L.marker([25.2020, 55.2680], {
+                icon: dangerIcon
+            }).addTo(map)
+            .bindPopup('Caution Zone - Avoid during late hours');
+
+        // Add safe route polyline
+        var safeRoute = L.polyline([
+            [25.2048, 55.2708],
+            [25.2060, 55.2720],
+            [25.2070, 55.2735]
+        ], {
+            color: 'green',
+            weight: 4,
+            opacity: 0.7
+        }).addTo(map);
+
+        safeRoute.bindPopup('Verified Safe Path - Well lit with security cameras');
+    });
+
+    // Initialize Report Map
+    let reportMap;
+    let selectedMarker;
+    let selectedCoordinates = null;
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize the report map with a slight delay to ensure DOM is ready
+        setTimeout(function() {
+            if (document.getElementById('report-map')) {
+                reportMap = L.map('report-map').setView([25.2048, 55.2708], 13);
+                
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                }).addTo(reportMap);
+
+                // Add click event to map for location selection
+                reportMap.on('click', function(e) {
+                    selectLocationOnMap(e.latlng.lat, e.latlng.lng);
+                });
+
+                // Initialize search functionality
+                initializeSearch();
+                
+                // Initialize safety toggle
+                initializeSafetyToggle();
+            }
+        }, 100);
+    });
+
+    // Helper function to select location on map
+    function selectLocationOnMap(lat, lng) {
+        // Remove existing marker
+        if (selectedMarker) {
+            reportMap.removeLayer(selectedMarker);
+        }
+        
+        // Create pin icon
+        const selectedIcon = L.divIcon({
+            className: 'custom-pin',
+            html: '<div class="pin-icon"><i class="fas fa-map-marker-alt" style="color: #ff4757; font-size: 30px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);"></i></div>',
+            iconSize: [30, 40],
+            iconAnchor: [15, 40]
+        });
+        
+        // Add new marker with pin icon
+        selectedMarker = L.marker([lat, lng], {icon: selectedIcon}).addTo(reportMap);
+        selectedCoordinates = {lat: lat, lng: lng};
+        
+        // Update selected location display
+        const locationDiv = document.getElementById('selectedLocation');
+        const locationText = document.getElementById('selectedLocationText');
+        locationText.textContent = `${lat.toFixed(6)}, ${lng.toFixed(6)}`;
+        locationDiv.style.display = 'flex';
+        
+        // Get address from coordinates (reverse geocoding)
+        fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.display_name) {
+                    locationText.textContent = data.display_name;
+                }
+            })
+            .catch(error => {
+                console.log('Reverse geocoding failed:', error);
+            });
+    }
+
+    // Initialize search functionality
+    function initializeSearch() {
+        const searchInput = document.getElementById('locationSearch');
+        const searchResults = document.getElementById('searchResults');
+        let searchTimeout;
+
+        if (!searchInput || !searchResults) {
+            console.error('Search elements not found');
+            return;
+        }
+
+        searchInput.addEventListener('input', function() {
+            const query = this.value.trim();
+            
+            clearTimeout(searchTimeout);
+            
+            if (query.length < 3) {
+                searchResults.innerHTML = '';
+                searchResults.style.display = 'none';
+                return;
+            }
+            
+            searchTimeout = setTimeout(() => {
+                // Search using Nominatim API with better parameters
+                const searchUrl = `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(query)}&format=json&limit=5&addressdetails=1&extratags=1`;
+                
+                fetch(searchUrl)
+                    .then(response => {
+                        if (!response.ok) {
+                            throw new Error('Network response was not ok');
+                        }
+                        return response.json();
+                    })
+                    .then(data => {
+                        displaySearchResults(data);
+                    })
+                    .catch(error => {
+                        console.error('Search failed:', error);
+                        searchResults.innerHTML = '<div class="search-result-item">Search failed. Please try again.</div>';
+                        searchResults.style.display = 'block';
+                    });
+            }, 800);
+        });
+
+        // Hide search results when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                searchResults.style.display = 'none';
+            }
+        });
+    }
+
+    // Display search results
+    function displaySearchResults(results) {
+        const searchResults = document.getElementById('searchResults');
+        
+        if (!results || results.length === 0) {
+            searchResults.innerHTML = '<div class="search-result-item">No results found</div>';
+            searchResults.style.display = 'block';
+            return;
+        }
+        
+        const resultsHtml = results.map(result => {
+            const displayName = result.display_name.replace(/'/g, "&apos;");
+            return `<div class="search-result-item" onclick="selectSearchResult(${result.lat}, ${result.lon}, '${displayName}')">
+                <i class="fas fa-map-marker-alt mr-2"></i>
+                <span class="search-result-text">${result.display_name}</span>
+            </div>`;
+        }).join('');
+        
+        searchResults.innerHTML = resultsHtml;
+        searchResults.style.display = 'block';
+    }
+
+    // Handle safety alerts toggle
+    function initializeSafetyToggle() {
+        const safetyToggle = document.getElementById('safetyAlertsToggle');
+        if (safetyToggle) {
+            safetyToggle.addEventListener('change', function() {
+                if (this.checked) {
+                    console.log('Safety alerts enabled');
+                    // Add safety alert markers or layers here
+                } else {
+                    console.log('Safety alerts disabled');
+                    // Remove safety alert markers or layers here
+                }
+            });
+        }
+    }
+
+    // Global function to select search result
+    function selectSearchResult(lat, lon, displayName) {
+        if (!reportMap) {
+            console.error('Report map not initialized');
+            return;
+        }
+        
+        // Remove existing marker
+        if (selectedMarker) {
+            reportMap.removeLayer(selectedMarker);
+        }
+        
+        // Create pin icon
+        const selectedIcon = L.divIcon({
+            className: 'custom-pin',
+            html: '<div class="pin-icon"><i class="fas fa-map-marker-alt" style="color: #ff4757; font-size: 30px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5);"></i></div>',
+            iconSize: [30, 40],
+            iconAnchor: [15, 40]
+        });
+        
+        // Add marker and center map
+        selectedMarker = L.marker([lat, lon], {icon: selectedIcon}).addTo(reportMap);
+        reportMap.setView([lat, lon], 15);
+        selectedCoordinates = {lat: parseFloat(lat), lng: parseFloat(lon)};
+        
+        // Update UI
+        const locationDiv = document.getElementById('selectedLocation');
+        const locationText = document.getElementById('selectedLocationText');
+        if (locationDiv && locationText) {
+            locationText.textContent = displayName.replace(/&apos;/g, "'");
+            locationDiv.style.display = 'flex';
+        }
+        
+        // Clear search
+        const searchInput = document.getElementById('locationSearch');
+        const searchResults = document.getElementById('searchResults');
+        if (searchInput) searchInput.value = '';
+        if (searchResults) searchResults.style.display = 'none';
+    }
+
+    // Submit report function
+    function submitReport(type) {
+        const description = document.getElementById('reportDescription').value.trim();
+        const safetyAlertsEnabled = document.getElementById('safetyAlertsToggle').checked;
+        
+        if (!selectedCoordinates) {
+            alert('Please select a location on the map first.');
+            return;
+        }
+        
+        if (!description) {
+            alert('Please provide a description of the issue.');
+            return;
+        }
+        
+        const reportData = {
+            type: type,
+            coordinates: selectedCoordinates,
+            description: description,
+            safetyAlertsEnabled: safetyAlertsEnabled,
+            timestamp: new Date().toISOString()
+        };
+        
+        console.log('Report submitted:', reportData);
+        alert(`${type.charAt(0).toUpperCase() + type.slice(1)} report submitted successfully!`);
+        
+        // Clear form
+        document.getElementById('reportDescription').value = '';
+        if (selectedMarker) {
+            reportMap.removeLayer(selectedMarker);
+        }
+        document.getElementById('selectedLocation').style.display = 'none';
+        selectedCoordinates = null;
+        selectedMarker = null;
+    }
+</script>
+
+</div>
+
+<div class="bottom-nav">
+    <a href="home.html" class="nav-item">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+    </a>
+
+    <a href="listing.html" class="nav-item">
+        <i class="fa-solid fa-list"></i>
+        <span>Listing</span>
+    </a>
+
+    <a href="index.html" class="nav-item">
+        <i class="fas fa-walking"></i>
+        <span>Walk</span>
+    </a>
+   
+    <a href="deals.html" class="nav-item">
+        <i class="fa-solid fa-fire"></i>
+        <span>Deals</span>
+    </a>
+   
+    <a href="wallet.html" class="nav-item">
+        <i class="fas fa-wallet"></i>
+        <span>Wallet</span>
+    </a>
+
+</div>
+
+</div>
+
+    <script>
+
+    function handleLogout() {
+        localStorage.removeItem('isWalking');
+        localStorage.removeItem('stepCount');
+        localStorage.clear();
+
+        window.location.href = 'https://projectlbt.visulz.com/logout';
+    }
+
+
+        $(document).ready(function () {
+
+            $('#rewardCarousel').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: false,
+                autoplay: true,
+                autoplayTimeout: 4000,
+                smartSpeed:2000,
+                responsive: {
+                    0: {
+                        items: 1.7
+                    },
+                    600: {
+                        items: 1.7
+                    },
+                    1000: {
+                        items: 1.7
+                    }
+                }
+            });
+
+
+            $('#dailyRewards').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: true,
+                autoplayTimeout: 4000,
+                smartSpeed:2000,
+                responsive: {
+                    0: {
+                        items: 2.4
+                    },
+                    600: {
+                        items: 2.4
+                    },
+                    1000: {
+                        items: 2.4
+                    }
+                }
+            });
+
+            $('#dailyRewards2').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: true,
+                autoplayTimeout: 4000,
+                smartSpeed:2000,
+                responsive: {
+                    0: {
+                        items: 2.4
+                    },
+                    600: {
+                        items: 2.4
+                    },
+                    1000: {
+                        items: 2.4
+                    }
+                }
+            });
+
+
+            $('#offerCarousel').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: false,
+                autoplayTimeout: 4000,
+                smartSpeed:2000,
+                responsive: {
+                    0: {
+                        items: 1.1
+                    },
+                    600: {
+                        items: 1.1
+                    },
+                    1000: {
+                        items: 1.1
+                    }
+                }
+            });
+
+
+            $('#offerCarousel2').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: false,
+                autoplayTimeout: 4000,
+                smartSpeed:2000,
+                responsive: {
+                    0: {
+                        items: 1.1
+                    },
+                    600: {
+                        items: 1.1
+                    },
+                    1000: {
+                        items: 1.1
+                    }
+                }
+            });
+
+            
+            $('#offerCarousel3').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: false,
+                autoplayTimeout: 4000,
+                smartSpeed:2000,
+                responsive: {
+                    0: {
+                        items: 1.1
+                    },
+                    600: {
+                        items: 1.1
+                    },
+                    1000: {
+                        items: 1.1
+                    }
+                }
+            });
+
+            const $servicesList = $("#servicesList");
+
+            // Initialize carousel
+            $servicesList.owlCarousel({
+            loop: true,
+            margin: 15,
+            autoplay: true,
+            autoplayTimeout: 2000,
+            autoplayHoverPause: true,
+            responsive: {
+                0: { items: 4.2 },
+                600: { items: 4.2 },
+                1000: { items: 4.2 }
+            }
+            });
+
+            // Grid toggle
+            $('#gridSwitch').on('click', function () {
+            const wrapper = $('#servicesListWrapper');
+
+            if (wrapper.hasClass('grid-view')) {
+                // Switch to carousel
+                wrapper.removeClass('grid-view');
+                $servicesList.owlCarousel(); // Re-init if needed
+                $servicesList.trigger('refresh.owl.carousel');
+                $(this).removeClass('fa-list').addClass('fa-grid-2');
+            } else {
+                // Switch to grid
+                $servicesList.trigger('destroy.owl.carousel');
+                wrapper.addClass('grid-view');
+                $(this).removeClass('fa-grid-2').addClass('fa-list');
+            }
+            });
+        });
+
+
+        // function cycleWalkingBackground() {
+        //     const animationEl = document.querySelector('.walkingAnimation');
+        //     const classes = ['desert', 'forest', 'rain'];
+        //     let currentIndex = 0;
+
+        //     setInterval(() => {
+        //         animationEl.classList.remove(classes[currentIndex]);
+        //         currentIndex = (currentIndex + 1) % classes.length;
+        //         animationEl.classList.add(classes[currentIndex]);
+        //     }, 5000); 
+        // }
+
+
+
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.querySelector('.walkingAnimation.rain.animate');
+            const numberOfDrops = 100;
+
+            if (container) {
+                for (let i = 0; i < numberOfDrops; i++) {
+                const drop = document.createElement('div');
+                drop.classList.add('raindrop');
+                drop.style.left = Math.random() * 100 + "%";
+                drop.style.animationDuration = (Math.random() * 0.5 + 0.5) + "s";
+                drop.style.animationDelay = Math.random() * 2 + "s";
+                container.appendChild(drop);
+                }
+            }
+        });
+
+        // App State Management
+        let appState = {
+            currentScreen: 'splash-screen',
+            user: {
+                name: 'John Doe',
+                email: 'john.doe@example.com',
+                lbtBalance: 154.2,
+                littiesBalance: 2340,
+                totalSteps: 87450,
+                todaySteps: 8750,
+                level: 5,
+                referralCode: 'JOHN2024',
+                totalReferrals: 12,
+                activeReferrals: 8
+            },
+            walking: {
+                isActive: false,
+                startTime: null,
+                currentSteps: 0,
+                currentLBT: 0,
+                currentLitties: 0,
+                peopleMet: 0
+            },
+            notifications: []
+        };
+
+        // Initialize App
+        function initApp() {
+            // Load saved state from localStorage
+            const savedState = localStorage.getItem('liberte-app-state');
+            if (savedState) {
+                appState = { ...appState, ...JSON.parse(savedState) };
+            }
+
+            // Show splash screen for 3 seconds
+            // setTimeout(() => {
+            //     showScreen('onboarding-screen');
+            // }, 3000);
+
+            // Update UI with current state
+            // updateUI();
+        }
+
+        // Save state to localStorage
+        function saveState() {
+            localStorage.setItem('liberte-app-state', JSON.stringify(appState));
+        }
+
+        // Screen Navigation
+        // function showScreen(screenId) {
+        //     // Hide all screens
+        //     document.querySelectorAll('.screen').forEach(screen => {
+        //         screen.classList.add('hidden');
+        //     });
+
+        //     // Show target screen
+        //     document.getElementById(screenId).classList.remove('hidden');
+        //     appState.currentScreen = screenId;
+
+        //     // Update navigation active state
+        //     updateNavigation(screenId);
+            
+        //     // Save state
+        //     saveState();
+        // }
+
+        // Update Navigation Active State
+        function updateNavigation(screenId) {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Map screen IDs to navigation items
+            const screenNavMap = {
+                'dashboard-screen': 0,
+                'walk-screen': 1,
+                'refer-screen': 2,
+                'community-screen': 3,
+                'safety-screen': 4,
+                'wallet-screen': 5,
+                'profile-screen': 6
+            };
+
+            const navIndex = screenNavMap[screenId];
+            if (navIndex !== undefined) {
+                document.querySelectorAll('.nav-item')[navIndex].classList.add('active');
+            }
+        }
+
+        // Login Function
+        function login() {
+            showNotification('Welcome back, John! 🎉', 'success');
+            // showScreen('dashboard-screen');
+        }
+
+ 
+
+
+        // Walking Functions
+        function toggleWalking() {
+            const walkToggle = document.getElementById('walk-toggle');
+            const walkingIcon = document.getElementById('walking-icon');
+            const animationContainer = document.getElementById('animationContainer');
+            const walkingGif = document.querySelector('.walkingAnimation');
+            const walkScreen = document.getElementById('walk-screen');
+            const causeList = document.getElementById('causeList');
+            const dynamicName = document.getElementById('dynamicName');
+
+            // Fix corrupted state
+            if (typeof appState.walking.isActive !== 'boolean') {
+                appState.walking.isActive = false;
+            }
+
+            const selectedCause = causeList.value;
+
+            // Check if valid cause is selected
+            if (!appState.walking.isActive && selectedCause === "1") {
+                showNotification("Please select a cause before you start walking! 🌍", "error");
+                return;
+            }
+
+            if (!appState.walking.isActive) {
+                // START WALKING
+
+                // cycleWalkingBackground();
+
+                appState.walking.isActive = true;
+                appState.walking.startTime = Date.now();
+
+                walkToggle.innerHTML = '<i class="fas fa-pause"></i> Pause Walking';
+                walkToggle.style.background = 'rgb(239 68 68)';
+                walkToggle.style.color = '#fff';
+                walkToggle.style.border = '2px solid rgba(239, 68, 68, 0.3)';
+
+                walkingIcon.classList.add('hidden');
+                animationContainer.classList.remove('hidden');
+                walkingGif.classList.add('animate');
+                walkScreen.classList.add('noBg');
+
+                // Disable cause selection while walking
+                causeList.classList.add('cause-locked');
+
+                // Update #dynamicName
+                const selectedText = causeList.options[causeList.selectedIndex].textContent.trim();
+                dynamicName.textContent = selectedText.includes('🌱') ? "EcoCoins" :
+                                        selectedText.includes('💧') ? "AquaDrops" :
+                                        selectedText.includes('🌾') ? "GrainCoins" : "Littes";
+
+                startStepSimulation();
+                showNotification("Walking started! Earn tokens with every step! 👟", "success");
+            } else {
+                // STOP WALKING
+                appState.walking.isActive = false;
+
+                walkToggle.innerHTML = '<i class="fas fa-play"></i> Start Walking';
+                walkToggle.style.background = 'var(--secondary-dark)';
+                walkToggle.style.color = 'white';
+                walkToggle.style.border = '2px solid rgba(255,255,255,0.3)';
+
+                walkingIcon.classList.remove('hidden');
+                animationContainer.classList.add('hidden');
+                walkingGif.classList.remove('animate');
+                walkScreen.classList.remove('noBg');
+
+                // Enable cause selection when walking is paused
+                causeList.disabled = false;
+
+                stopStepSimulation();
+                showNotification("Walking paused. Great job! 💪", "warning");
+            }
+
+            saveState();
+        }
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const causeList = document.getElementById('causeList');
+
+            causeList.addEventListener('mousedown', (e) => {
+                if (causeList.classList.contains('cause-locked') && appState.walking.isActive) {
+                    e.preventDefault();
+                    showNotification("Pause walking to change the cause! ⏸️", "warning");
+                }
+            });
+        });
+
+
+  
+
+        let stepInterval;
+
+        function startStepSimulation() {
+            stepInterval = setInterval(() => {
+                if (appState.walking.isActive) {
+                    // Simulate steps (1-5 steps per second)
+                    const newSteps = Math.floor(Math.random() * 5) + 1;
+                    appState.walking.currentSteps += newSteps;
+                    appState.user.todaySteps += newSteps;
+                    
+                    // Calculate LBT (100 steps = 1 LBT)
+                    const newLBT = newSteps / 100;
+                    appState.walking.currentLBT += newLBT;
+                    appState.user.lbtBalance += newLBT;
+                    
+                    // Random proximity bonus (5% chance)
+                    if (Math.random() < 0.05) {
+                        appState.walking.currentLitties += 5;
+                        appState.user.littiesBalance += 5;
+                        appState.walking.peopleMet += 1;
+                        showNotification('You met someone nearby! +5 Litties! 👋', 'success');
+                        updateNearbyUsers();
+                    }
+                    
+                    // Update UI
+                    // updateWalkingStats();
+                    // updateDashboardStats();
+                }
+            }, 1000);
+        }
+
+        function stopStepSimulation() {
+            if (stepInterval) {
+                clearInterval(stepInterval);
+            }
+        }
+
+        // function updateWalkingStats() {
+        //     document.getElementById('current-steps').textContent = Math.floor(appState.walking.currentSteps);
+        //     document.getElementById('current-litties').textContent = Math.floor(appState.walking.currentLitties);
+        //     document.getElementById('people-met').textContent = appState.walking.peopleMet;
+        // }
+
+        // function updateDashboardStats() {
+        //     document.getElementById('lbt-balance').textContent = appState.user.lbtBalance.toFixed(1);
+        //     document.getElementById('litties-balance').textContent = appState.user.littiesBalance.toLocaleString();
+            
+        //     // Update steps in dashboard
+        //     const dashboardSteps = document.querySelector('#dashboard-screen #current-steps');
+        //     if (dashboardSteps) {
+        //         dashboardSteps.textContent = appState.user.todaySteps.toLocaleString();
+        //     }
+        // }
+
+        function updateNearbyUsers() {
+            const nearbyUsers = document.getElementById('nearby-users');
+            const users = [
+                'Sarah Al-Zahra', 'Ahmed Hassan', 'Fatima Al-Rashid', 
+                'Omar Khalil', 'Lisa Chen', 'Mike Rodriguez'
+            ];
+            
+            const randomUser = users[Math.floor(Math.random() * users.length)];
+            const distance = Math.floor(Math.random() * 50) + 10;
+            
+            nearbyUsers.innerHTML = `
+                <div class="list-item">
+                    <div class="list-icon bg-primary text-white">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="font-semibold">${randomUser}</div>
+                        <div class="text-sm text-white">${distance}m away • Walking</div>
+                    </div>
+                    <div class="badge badge-success">Nearby</div>
+                </div>
+            `;
+        }
+
+        // Referral Functions
+        function shareToWhatsApp() {
+            const message = `Hey! I'm earning rewards just by walking with Project Liberté! Join me using my code: ${appState.user.referralCode} 🚶‍♂️💰`;
+            const url = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            showNotification('WhatsApp share opened! 📱', 'success');
+        }
+
+        function shareToTwitter() {
+            const message = `I'm earning crypto rewards just by walking with @ProjectLiberte! Join the movement: ${appState.user.referralCode} #WalkToEarn #Crypto #Fitness`;
+            const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            showNotification('Twitter share opened! 🐦', 'success');
+        }
+
+        function shareToInstagram() {
+            showNotification('Copy your referral code and share on Instagram Stories! 📸', 'info');
+            copyReferralCode();
+        }
+
+        function shareToFacebook() {
+            const message = `I'm earning rewards by walking with Project Liberté! Join me: ${appState.user.referralCode}`;
+            const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}&quote=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            showNotification('Facebook share opened! 👥', 'success');
+        }
+
+        function shareToLinkedIn() {
+            const message = `Earning cryptocurrency rewards through daily walking with Project Liberté. Join the future of fitness: ${appState.user.referralCode}`;
+            const url = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}&summary=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            showNotification('LinkedIn share opened! 💼', 'success');
+        }
+
+        function copyReferralCode() {
+            navigator.clipboard.writeText(appState.user.referralCode).then(() => {
+                showNotification('Referral code copied to clipboard! 📋', 'success');
+            }).catch(() => {
+                showNotification('Failed to copy code. Please copy manually.', 'error');
+            });
+        }
+
+        // Safety Functions
+        function showReportModal(type) {
+            const modal = document.createElement('div');
+            modal.className = 'modal-overlay';
+            modal.innerHTML = `
+                <div class="modal">
+                    <h3 class="font-semibold mb-4">Report ${type.charAt(0).toUpperCase() + type.slice(1)} Issue</h3>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-input" rows="3" placeholder="Describe the issue..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Location</label>
+                        <input type="text" class="form-input" placeholder="Current location" value="Marina Walk, Abu Dhabi">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Upload Media</label>
+                        <input type="file" class="form-input">
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button class="btn btn-outline flex-1" onclick="closeModal()">Cancel</button>
+                        <button class="btn btn-accent flex-1" onclick="submitReport('${type}')">Submit Report</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function submitReport(type) {
+            showNotification(`${type.charAt(0).toUpperCase() + type.slice(1)} report submitted! +10 Litties earned! 🛡️`, 'success');
+            appState.user.littiesBalance += 10;
+            // updateDashboardStats();
+            closeModal();
+        }
+
+        function triggerSOS() {
+            showNotification('SOS Alert Sent! Nearby walkers and authorities have been notified! 🚨', 'error');
+        }
+
+        function closeModal() {
+            const modal = document.querySelector('.modal-overlay');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // Notification System
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            
+            if (type === 'error') {
+                notification.style.background = 'var(--error)';
+            } else if (type === 'warning') {
+                notification.style.background = 'var(--warning)';
+            } else if (type === 'info') {
+                notification.style.background = 'var(--primary)';
+            }
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // UI Update Functions
+        // function updateUI() {
+        //     // updateDashboardStats();
+        //     updateWalkingStats();
+        // }
+
+        // Placeholder Functions
+        function showNotifications() {
+            showNotification('Notifications feature coming soon! 🔔', 'info');
+        }
+
+
+
+       
+
+        function toggleMapLayer(layer) {
+            showNotification(`${layer.charAt(0).toUpperCase() + layer.slice(1)} layer toggled! 📍`, 'info');
+        }
+
+        function manageSafetyNetwork() {
+            showNotification('Safety network management coming soon! 🛡️', 'info');
+        }
+
+        function showEmergencyContacts() {
+            showNotification('Emergency contacts: Police: 999, Ambulance: 998 📞', 'info');
+        }
+
+        function showTransactionHistory() {
+            showNotification('Full transaction history coming soon! 📊', 'info');
+        }
+
+        function editProfile() {
+            showNotification('Profile editing coming soon! ✏️', 'info');
+        }
+
+        function shareProfile() {
+            showNotification('Profile sharing coming soon! 🔗', 'info');
+        }
+
+        function viewBadges() {
+            showNotification('Badge collection coming soon! 🏆', 'info');
+        }
+
+        function exportData() {
+            showNotification('Data export coming soon! 📁', 'info');
+        }
+
+        // Initialize app when page loads
+        document.addEventListener('DOMContentLoaded', initApp);
+
+        // Handle back button
+        window.addEventListener('popstate', (event) => {
+            if (event.state && event.state.screen) {
+                // showScreen(event.state.screen);
+            }
+        });
+
+        // Add some interactive animations
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('btn')) {
+                e.target.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    e.target.style.transform = '';
+                }, 150);
+            }
+        });
+
+        // Simulate some background activity
+        setInterval(() => {
+            if (Math.random() < 0.1) { // 10% chance every 5 seconds
+                const activities = [
+                    'New user joined your referral network! 🎉',
+                    'Safety report verified! +10 Litties earned! ✅',
+                    'Daily challenge progress updated! 📈',
+                    'Community milestone reached! 🏆'
+                ];
+                const activity = activities[Math.floor(Math.random() * activities.length)];
+                showNotification(activity, 'info');
+            }
+        }, 5000);
+    </script>
+<script>
+    $(document).ready(function () {
+        const basePath = 'https://projectlbt.visulz.com/'; // e.g., https://projectlbt.visulz.com/
+        const currentUrl = window.location.href;
+
+        $('.nav-item').each(function () {
+            const link = $(this).attr('href');
+
+            // For Home: match basePath or basePath + 'dashboard'
+            if ((currentUrl === basePath || currentUrl === basePath + 'dashboard' || currentUrl === basePath + 'dashboard/') && link === basePath + 'dashboard') {
+                $('.nav-item').removeClass('active');
+                $(this).addClass('active');
+            }
+            // For other links like walk, refer, etc.
+            else if (currentUrl.startsWith(link) && link !== basePath + 'dashboard') {
+                $('.nav-item').removeClass('active');
+                $(this).addClass('active');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

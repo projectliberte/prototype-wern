@@ -1,0 +1,1733 @@
+
+<!-- DEBUG-VIEW START 1 APPPATH/Views/Web/includes/header.php -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Liberté - Walk, Earn, Refer & Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v6.7.2/css/pro.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <!-- Add SweetAlert2 JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/walk.css">
+
+    <script>
+
+        $(document).ready(function() {
+            // Check localStorage for saved theme preference
+            const savedTheme = localStorage.getItem('lightMode');
+            const isLightMode = savedTheme === 'true';
+            
+            // Apply saved theme on page load
+            if (isLightMode) {
+                $('.app-container').addClass('light');
+                $('#modeSwitcher').prop('checked', true);
+            } else {
+                $('.app-container').removeClass('light');
+                $('#modeSwitcher').prop('checked', false);
+            }
+            
+            // Handle mode switcher toggle
+            $('#modeSwitcher').on('change', function() {
+                const isChecked = $(this).is(':checked');
+                
+                if (isChecked) {
+                    // Switch to light mode
+                    $('.app-container').addClass('light');
+                    localStorage.setItem('lightMode', 'true');
+                } else {
+                    // Switch to dark mode
+                    $('.app-container').removeClass('light');
+                    localStorage.setItem('lightMode', 'false');
+                }
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+        const userBtn = document.getElementById("user");
+        const userMenu = document.getElementById("userMenu");
+
+        userBtn.addEventListener("click", function (e) {
+            e.stopPropagation(); // Prevent click from reaching body
+            userMenu.classList.toggle("active");
+        });
+
+        // Close menu when clicking outside
+        document.body.addEventListener("click", function () {
+            userMenu.classList.remove("active");
+        });
+
+        // Prevent closing when clicking inside the menu
+        userMenu.addEventListener("click", function (e) {
+            e.stopPropagation();
+        });
+    });
+
+
+
+    </script>
+
+
+
+</head>
+
+<body>
+<div class="app-container">
+    
+<div id="dashboard-screen" class="screen">
+
+<div id="walk-screen">
+    <div class="header" style="background: transparent !important;">
+        <div class="flex justify-between items-center">
+            <div>
+                <h5 class="logo mb-0">
+                    <img src="./img/wern-logo.svg" alt="">
+                    WERN
+                </h5>
+            </div>
+            <div class="flex items-center gap-2">
+                <a href="wallet">
+                    <span class="coin">
+
+                        <i class="fas fa-wallet wallet-ico"></i> 511 ₿
+                        <!-- <small>Litties</small> -->
+                    </span>
+                </a>
+
+                <a href="notification.html">
+                    <button class="btn-icon btn-ghost" type="button">
+                        <i class="fas fa-bell"></i>
+                    </button>
+                </a>
+
+
+                <div class="dropdown">
+                    <div class="rounded-full flex items-center justify-center loggedUser" id="user">
+                        <img src="./img/user-img.webp"
+                            class="profile-pic" alt="">
+                    </div>
+
+                    <div class="moreMenu" id="userMenu">
+                        <a href="profile.html">Profile</a>
+                        <a href="refer.html">Refer & Earn</a>
+                        <a href="community.html">Community</a>
+                       <a href="safety.html">Safety</a>
+                        <a href="corporate-benefits.html">Corporate Benefits</a>
+                        <a href="onboard.html">Logout</a>
+
+                        <li>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="modeSwitcher">
+                                Light Mode
+                            </div>
+                        </li>
+                    </div>
+
+
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+    
+    <div class="p-4">
+
+        <!-- Cause Selection Modal -->
+        <div class="modal-overlay" id="causeSelectionModal">
+            <div class="modal-container">
+
+                <div class="modal-body">
+
+                    <div class="flex align-center justify-between">
+                        <h5 class="modal-title">Choose Your Cause</h5>
+                        <button type="button" class="modal-close" id="closeModal">&times;</button>
+                    </div>
+
+
+                    <p class="modal-subtitle">Select a cause to focus your walking efforts</p>
+
+                    <div class="cause-options">
+                        <div class="cause-option" data-cause="forest">
+                            <!-- <div class="cause-icon">🌱</div> -->
+                            <iframe
+                                src="https://lottie.host/embed/f219581c-303b-427b-bb97-f6d2d1059e7d/SrUPOGT0XZ.lottie"></iframe>
+                            <div class="cause-info">
+                                <h6>Forest Restoration</h6>
+                                <small>Help plant trees and restore forests.</small>
+                            </div>
+                            <div class="cause-radio">
+                                <input type="radio" name="selectedCause" value="1" id="forest">
+                            </div>
+                        </div>
+
+                        <div class="cause-option" data-cause="water">
+                            <!-- <div class="cause-icon">💧</div> -->
+                            <iframe
+                                src="https://lottie.host/embed/e5a2704b-f791-4ac1-855c-2d03d9f64f67/dQyGnjxuVO.lottie"></iframe>
+
+                            <div class="cause-info">
+                                <h6>Clean Water Access</h6>
+                                <small>Provide clean water to communities.</small>
+                            </div>
+                            <div class="cause-radio">
+                                <input type="radio" name="selectedCause" value="2" id="water">
+                            </div>
+                        </div>
+
+                        <div class="cause-option" data-cause="food">
+                            <!-- <div class="cause-icon">🍎</div> -->
+                            <iframe
+                                src="https://lottie.host/embed/7b2c9015-623c-4b73-98bc-4e355637a054/itpKz5Ioow.lottie"></iframe>
+                            <div class="cause-info">
+                                <h6>Food Security</h6>
+                                <small>Fight hunger and malnutrition.</small>
+                            </div>
+                            <div class="cause-radio">
+                                <input type="radio" name="selectedCause" value="3" id="food">
+                            </div>
+                        </div>
+
+
+                        <div class="cause-option" data-cause="women">
+                            <!-- <div class="cause-icon">❤️</div> -->
+                            <iframe
+                                src="https://lottie.host/embed/1c0eba2e-2271-467f-9796-1854de4aa8ad/ae2KUSkuB4.lottie"></iframe>
+
+                            <div class="cause-info">
+                                <h6>Women's Empowerment</h6>
+                                <small>Support women's rights and education.</small>
+                            </div>
+                            <div class="cause-radio">
+                                <input type="radio" name="selectedCause" value="4" id="women">
+                            </div>
+                        </div>
+
+
+                        <div class="cause-option" data-cause="kids">
+                            <!-- <div class="cause-icon">🌍</div> -->
+                            <iframe
+                                src="https://lottie.host/embed/4624cfa9-7d6c-4657-bdad-2989b3d4e6bf/SzSJOqSbt7.lottie"></iframe>
+                            <div class="cause-info">
+                                <h6>Kids Walk for Labubu</h6>
+                                <small>Earn Labubu Eco-Collections with every step.</small>
+                            </div>
+                            <div class="cause-radio">
+                                <input type="radio" name="selectedCause" value="5" id="kids">
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-cancel" id="cancelModal"
+                        style="background:var(--error);color:white">Cancel</button>
+                    <button type="button" class="btn btn-proceed" id="proceedToWalk" style="background:var(--secondary);color:white" disabled>Start Walking</button>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- Walking Status -->
+        <div class="card-gradient mb-6">
+            <div class="mb-2">
+
+                
+                <!-- <img src="./img/walk.png" id="walking-icon" alt=""> -->
+
+                <div id="animationContainer" class="hidden text-center">
+                    <div class="walkingAnimation" id="walkingScene">
+                        <img src="./img/walkingman2.gif" id="walking" alt="">
+                        
+                    </div>
+
+                    <div class="videoContainer" id="videoScene" style="display: none;">
+                        <video id="labubuVideo" style="width:calc(100% + 40px);min-width:calc(100% + 40px);max-width: calc(100% + 40px);margin-left: -20px;margin-top: -15px" autoplay loop muted>
+                            <source src="./img/labubus.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+
+                    <div class="progressWrapper">
+                        <div class="header2">
+                            <h6 id="levelStatusText"> <i class="fa fa-info-circle"></i> Tap offers along the way to collect rewards.</h6>
+                            <h6 id="stepProgressText"><span id="liveStep"></span> / 10000</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="welcomeMsg" id="walking-icon">
+                    <div class="left">
+                        <h3 class="font-semibold text-white">Good Afternoon, Isabell!</h3>
+                        <p class="text-sm text-white">Ready to earn some rewards?</p>
+                    </div>
+
+
+                    <div class="right">
+                        <a href="weather">
+                            <img src="./img/cloud.png" alt="">
+                            <h5>
+                                <div id="weather" style="font-size: 20px;">24.0°C</div>
+                            </h5>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="todaysProgress mb-4">
+                    <!-- Circular Progress -->
+                    <div class="circular-progress">
+                        <svg class="progress-ring" width="120" height="120">
+                            <circle class="progress-ring-bg" cx="60" cy="60" r="55"></circle>
+                            <circle class="progress-ring-fill" cx="60" cy="60" r="55" stroke-dasharray="382.74"
+                                stroke-dashoffset="115.48" id="progress-circle"></circle>
+                        </svg>
+                        <div class="progress-center">
+                            <div class="progress-value" id="coins-earned">
+                                <img src="./img/steps.gif" class="new anim" style="display:none" alt=""> 
+                                <img src="./img/step.png" class="new noAnim" alt=""> 
+                                <div id="dynamicSteps" class="mb-1">8750</div>
+                                <span>10000</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="right">
+                        <h5>Todays Progress</h5>
+
+                        <!-- Stats Row -->
+                        <div class="stats-row">
+                            <div class="stat-item">
+                                <div class="stat-value">
+                                    <i class="fa-regular fa-person-running"></i> 6.4
+                                </div>
+                                <div class="stat-label">Kilometre</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">
+                                    <i class="fa-regular fa-fire"></i> 224
+                                </div>
+                                <div class="stat-label">Kcal</div>
+                            </div>
+                            <div class="stat-item">
+                                <div class="stat-value">
+                                    <i class="fa-solid fa-bitcoin-sign"></i> 8.7
+                                </div>
+                                <div class="stat-label">Litres</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <input type="hidden" id="user_id" value="3">
+
+            <div class="flex btnDiv" style="margin-top: 10px; gap:10px">
+
+                <a href="my-passport.html">
+                    <button class="btn text-start btn-primary first" type="button" style="background: #2d7a8a"><i
+                            class="fa-solid fa-passport"></i> My Passport</button>
+                </a>
+
+                <button class="btn btn-primary text-start" id="startBtn"
+                    style="background: var(--secondary); color: white">
+                    <i class="fas fa-walking"></i>
+                    Start Walking
+                </button>
+
+                <button class="btn text-start" style="background: var(--error); color:white; display: none" id="stopBtn">
+                    <i class="fas fa-stop"></i> Stop Walking
+                </button>
+
+
+                <a href="#">
+                    <button class="btn btn-primary text-start last" type="button"> <i
+                            class="fa-solid fa-trophy"></i> Claim Rewards</button>
+                </a>
+
+
+
+            </div>
+
+            
+            <!-- <button class="btn btn-large w-full" style="background: #10b981; color: white; border: 2px solid rgba(255,255,255,0.3);" id="startBtn">
+                <i class="fas fa-play"></i> Start Walking
+            </button>
+
+            <button class="btn btn-large w-full" style="background: var(--error); color: white; border: 2px solid rgba(255,255,255,0.3); display: none;" id="stopBtn">
+                <i class="fas fa-stop"></i> Stop Walking
+            </button> -->
+
+        </div>
+
+
+        <div class="impactPortfolio" style="border-top: 1px solid #ffffff4d;padding-top: 20px">
+            <h3 class="mb-2">Your Impact Portfolio</h3>
+            <div class="wrap">
+            <ul>
+                <li class="tree">
+                    <h6> 24</h6>
+                    <p class="text-sm">Trees Planted</p> 
+
+                    <img src="./img/t1.webp" class="bottomPart" alt="">
+
+                </li>
+
+
+                <li class="water">
+                    <h6> 34L</h6>
+                    <p class="text-sm">Water Donated</p>
+
+                    <img src="./img/t2.webp" class="bottomPart" alt="">
+                </li>
+
+                <li class="meals">
+                    <h6>15</h6>
+                    <p class="text-sm">Meals Provided</p>
+
+                    <img src="./img/t3.png" class="bottomPart" alt="">
+                
+                </li>
+
+
+                <li class="report">
+                    <h6> 8</h6>
+                    <p class="text-sm">Safety Reports</p>
+
+                    <img src="./img/t4.png" class="bottomPart" alt="">
+                
+                </li>
+
+
+                <li class="meals">
+                    <h6>124</h6>
+                    <p class="text-sm">Lives Touched</p> 
+
+                    <img src="./img/t5.png" class="bottomPart" alt="">
+                </li>
+
+                <li class="interaction">
+                    <h6> 123</h6>
+                    <p class="text-sm">Interaction</p>
+                
+                    <img src="./img/t6.png" class="bottomPart" alt="">
+                </li>
+
+            </ul>
+            </div>
+        </div>
+
+
+
+        <div class="rewardBreakdown mt-6">
+            <div id="servicesListWrapper">
+                <h4 class="font-semibold mb-2">Walk & Earn Rewards</h4>
+                <div class="owl-carousel owl-theme" id="rewardCarousel">
+                    <div class="singleRewardBox">
+                        <h5> <span>🌱</span> 10 Eco-Coins for 100,000 Steps</h5>
+                        <p>We will plant 1 tree for your 10 Eco-Coins</p>
+                    </div>
+            
+                    <div class="singleRewardBox">
+                        <h5> <span>💧</span> 10 Aqua Coins for 100,000 Steps</h5>
+                        <p>Each drop counts! Support clean water with your steps.</p>
+                    </div>
+            
+                    <div class="singleRewardBox">
+                        <h5> <span>🎈</span> 5 Grain Coins for 50,000 Steps</h5>
+                        <p>Walk to help provide food to those in need.</p>
+                    </div>
+            
+                </div>
+            </div>
+        </div>
+        
+
+
+        <div class="mb-6 mt-6">
+            <div class="stat-card new" id="ecoCoins">
+                <iframe src="https://lottie.host/embed/f219581c-303b-427b-bb97-f6d2d1059e7d/SrUPOGT0XZ.lottie"></iframe>
+                <div class="w-full">
+                    
+                    <div class="flex">
+                        <div class="stat-value text-primary" id="current-lbt">0.875</div>
+                        <p class="">EcoCoins</p>
+                    </div>
+
+                    <div class="stat-label fs-xs">10 EcoCoins = 1 Tree Planted</div>
+
+                    <div class="progress-bar mt-2">
+                        <div class="progress-fill" style="width: 14.5%"></div>
+                    </div>
+                    <div class="stat-desc text-sm">8,750 of 100,000 Steps</div>
+
+                </div>
+            </div>
+            <div class="stat-card new" id="aquaDrops">
+                <iframe src="https://lottie.host/embed/e5a2704b-f791-4ac1-855c-2d03d9f64f67/dQyGnjxuVO.lottie"></iframe>
+                <div class="w-full">
+                    <div class="flex">
+                        <div class="stat-value text-primary" id="current-litties">0.875</div>
+                        <p class=""> AquaDrops</p>
+                    </div>
+
+                    <div class="stat-label fs-xs">10 AquaDrops = 1 Bottle Clean Water</div>
+
+                    <div class="progress-bar mt-2">
+                        <div class="progress-fill" style="width: 14.5%"></div>
+                    </div>
+                    <div class="stat-desc text-sm">8,750 of 100,000 steps</div>
+                </div>
+            </div>
+
+            <div class="stat-card new" id="grainCoins">
+                <iframe src="https://lottie.host/embed/7b2c9015-623c-4b73-98bc-4e355637a054/itpKz5Ioow.lottie"></iframe>
+                <div class="w-full">
+
+                    <div class="flex">
+                        <div class="stat-value text-primary" id="people-met">1.75</div>
+                        <p class="">GrainCoins</p>
+                    </div>
+
+                    <div class="stat-label fs-xs">5 GrainCoins = 1 Lunch Donated</div>
+
+                    <div class="progress-bar mt-2">
+                        <div class="progress-fill" style="width: 27.5%"></div>
+                    </div>
+                    <div class="stat-desc text-sm">8,750 of 50,000 steps</div>
+
+                </div>
+            </div>
+
+            <div class="stat-card new" id="bloomCoin">
+            <iframe src="https://lottie.host/embed/1c0eba2e-2271-467f-9796-1854de4aa8ad/ae2KUSkuB4.lottie"></iframe>
+                <div class="w-full">
+
+                    <div class="flex">
+                        <div class="stat-value text-primary" id="bloomCoinVal">0.875</div>
+                        <p class="">BloomCoins</p>
+                    </div>
+
+                    <div class="stat-label fs-xs">Support women's rights and education</div>
+
+                    <div class="progress-bar mt-2">
+                        <div class="progress-fill" style="width: 14.5%"></div>
+                    </div>
+                    <div class="stat-desc text-sm">8,750 of 100,000 steps</div>
+
+                </div>
+            </div>
+
+            <div class="stat-card new" id="laboobsCoin">
+            <iframe src="https://lottie.host/embed/4624cfa9-7d6c-4657-bdad-2989b3d4e6bf/SzSJOqSbt7.lottie"></iframe>
+                <div class="w-full">
+
+                    <div class="flex">
+                        <div class="stat-value text-primary" id="laboobsVal">0.875</div>
+                        <p class="">Laboobs</p>
+                    </div>
+
+                    <div class="stat-label fs-xs">Earn Labubu Eco-Collections with every step.</div>
+
+                    <div class="progress-bar mt-2">
+                        <div class="progress-fill" style="width: 14.5%"></div>
+                    </div>
+                    <div class="stat-desc text-sm">8,750 of 10,0000 steps</div>
+
+                </div>
+            </div>
+
+
+        </div>
+
+
+        <!-- <div class="card mb-6">
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="font-semibold">
+                    Referral Progress
+                </h3>
+                <button class="btn btn-small btn-ghost">
+                    View All
+                </button>
+            </div>
+            <div class="mb-4">
+                <div class="flex justify-between text-sm mb-2">
+                    <span>This Month</span>
+                    <span>7 / 10 referrals</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 70%"></div>
+                </div>
+            </div>
+            <div class="flex justify-between items-center">
+                <div>
+                    <div class="text-white font-bold text-sm">350 Litties</div>
+                    <div class="text-xs text-white">Earned this month</div>
+                </div>
+                <div class="text-right">
+                    <div class="text-primary font-bold text-sm">3 more</div>
+                    <div class="text-xs text-white">For bonus reward</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-6">
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="font-semibold">
+
+                    Active Challenges
+                </h3>
+                <button class="btn btn-small btn-ghost">
+                    View All
+                </button>
+            </div>
+            <div class="list-item">
+                <div class="list-icon bg-warning text-white">
+                    <i class="fas fa-walking"></i>
+                </div>
+                <div class="flex-1">
+                    <div class="font-semibold text-sm">Daily 10K Challenge</div>
+                    <div class="text-sm text-white">8,750 / 10,000 steps</div>
+                    <div class="progress-bar mt-2">
+                        <div class="progress-fill" style="width: 87.5%"></div>
+                    </div>
+                </div>
+                <div class="text-white font-semibold ms-auto text-sm">₿50 Litties </div>
+            </div>
+        </div> -->
+
+
+        <div class="readerToHit mb-8" id="challenges">
+            
+            <div class="heading flex items-center justify-between">
+                <h5>Ongoing Challenges</h5>
+                <a href="challenges.html">View All</a>
+            </div>
+
+            <div id="servicesListWrapper" class="mt-2">
+                <div class="owl-carousel owl-theme" id="challengesCarousel">
+                    <div class="stat-card singleEvent">
+                        <img src="./img/1.jpg" alt="">
+                        <div class="text">
+                            <div class="joinedPeoples">
+                                <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+
+                                <p>100+ Peoples Joined</p>
+                            </div>
+                            <p>Social Challenges</p>
+                            <h6>Earn tokens together</h6>
+
+                            <a href="movement-details">
+                                <button class="btn btn-primary" type="button">View Details</button>
+                            </a>
+
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card singleEvent">
+                        <img src="./img/2.jpg" alt="">
+                        <div class="text">
+                        <div class="joinedPeoples">
+                                <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+
+                                <p>100+ Peoples Joined</p>
+                            </div>
+                        <p>Track Your Steps</p>
+                        <h6>Stay motivated daily</h6>
+                        <a href="movement-details">
+                                <button class="btn btn-primary" type="button">View Details</button>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card singleEvent">
+                        <img src="./img/3.jpg" alt="">
+                        <div class="text">
+                        <div class="joinedPeoples">
+                                <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+
+                                <p>100+ Peoples Joined</p>
+                            </div>
+                        <p>Safety First</p>
+                        <h6>Walk in groups</h6>
+                        <a href="movement-details">
+                                <button class="btn btn-primary" type="button">View Details</button>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card singleEvent">
+                        <img src="./img/4.jpg" alt="">
+                        <div class="text">
+                        <div class="joinedPeoples">
+                                <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+
+                                <p>100+ Peoples Joined</p>
+                            </div>
+                        <p>Eco-Friendly</p>
+                        <h6>Walk for a cause</h6>
+                        <a href="movement-details">
+                                <button class="btn btn-primary" type="button">View Details</button>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card singleEvent">
+                        <img src="./img/5.jpg" alt="">
+                        <div class="text">
+                        <div class="joinedPeoples">
+                                <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+
+                                <p>100+ Peoples Joined</p>
+                            </div>
+                        <p>Invite Friends</p>
+                        <h6>Grow our community</h6>
+                        <a href="movement-details">
+                                <button class="btn btn-primary" type="button">View Details</button>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card singleEvent">
+                        <img src="./img/6.jpg" alt="">
+                        <div class="text">
+                        <div class="joinedPeoples">
+                                <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+
+                                <p>100+ Peoples Joined</p>
+                            </div>
+                        <p>Fitness Together</p>
+                        <h6>Join the movement!</h6>
+                        <a href="movement-details">
+                                <button class="btn btn-primary" type="button">View Details</button>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                
+        </div>
+        
+        
+        <!-- Nearby Users -->
+        <div class="card mb-6">
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="font-semibold">
+                    Nearby Walkers
+                </h3>
+                <div class="flex gap-2">
+                    <button class="btn-small btn btn-ghost" onclick="toggleMapView('nearby-flags')">
+                        Walkers
+                    </button>
+                    <button class="btn-small btn btn-ghost" onclick="toggleMapView('nearby-trails')">
+                        Activity
+                    </button>
+                </div>
+            </div>
+            <div id="nearby-map" style="height: 250px; border-radius: 12px; overflow: hidden; position: relative; border: 1px solid rgba(255, 255, 255, 0.1);">
+                <div id="nearby-users" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; background: rgba(0, 0, 0, 0.7); z-index: 1000; backdrop-filter: blur(3px);">
+                    <div class="text-center p-4">
+                        <div class="inline-block p-4 bg-white bg-opacity-10 rounded-full mb-3">
+                            <i class="fas fa-walking text-white opacity-80" style="font-size: 24px;"></i>
+                        </div>
+                        <h4 class="text-white font-semibold mb-1">Discover Nearby Walkers</h4>
+                        <p class="text-sm text-white opacity-80 mb-3">Start walking to see other users in your area</p>
+                        <button class="btn btn-sm btn-primary" onclick="toggleWalking()">
+                            <i class="fas fa-shoe-prints mr-1"></i> Start Walking
+                        </button>
+                        <p class="text-xs text-white opacity-60 mt-3">Earn +1 Litties for each person you meet!</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-2 text-xs text-white text-center">
+                <i class="fas fa-info-circle"></i>
+                Real-time location of nearby walkers
+            </div>
+        </div>
+        
+        <!-- Active Challenges -->
+        <div class="card">
+            <h3 class="font-semibold mb-3">
+                Team Challenge – “Plant-a-Tree”
+            </h3>
+            <div class="list-item">
+                <div class="list-icon bg-warning text-white">
+                    <i class="fas fa-walking"></i>
+                </div>
+                <div class="flex-1">
+                    <div class="font-semibold text-sm">Sales & Marketing
+                    </div>
+                    <div class="text-sm text-white">52,000 / 100,000</div>
+                    <div class="progress-bar mt-2">
+                        <div class="progress-fill" style="width: 52.5%"></div>
+                    </div>
+                </div>
+                <div class="text-white font-semibold ms-auto text-sm"> 5.2 Eco Coins <span class="d-block">(0.52 Tree)</span>
+                </div>
+            </div>
+            <div class="list-item">
+                <div class="list-icon bg-primary text-white">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="flex-1">
+                    <div class="font-semibold text-sm">HR & Finance
+                    </div>
+                    <div class="text-sm text-white">43,000 / 100,000
+                    </div>
+                    <div class="progress-bar mt-2">
+                        <div class="progress-fill" style="width: 43.3%"></div>
+                    </div>
+                </div>
+                <div class="text-white font-semibold ms-auto text-sm">4.3 Eco Coins <span class="d-block">(0.43 Tree)</span> </div>
+            </div>
+            <div class="list-item">
+                <div class="list-icon bg-secondary text-white">
+                    <i class="fas fa-fire"></i>
+                </div>
+                <div class="flex-1">
+                    <div class="font-semibold text-sm">Logistics & Inventory
+                    </div>
+                    <div class="text-sm text-white ">32,500 / 100,000
+                    </div>
+                    <div class="progress-bar mt-2">
+                        <div class="progress-fill" style="width: 71.4%"></div>
+                    </div>
+                </div>
+                <div class="text-white font-semibold ms-auto text-sm">3.25 Eco Coins <span class="d-block">(0.33 Tree
+                    Tree)</span> </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>
+
+
+<!-- Offer Modal -->
+<div class="offer-modal-overlay" id="offerModal" aria-hidden="true">
+    <div class="offer-modal" role="dialog" aria-modal="true" aria-labelledby="offerTitle">
+      <button class="offer-close" id="offerClose" aria-label="Close">&times;</button>
+      <div class="offer-toast" id="offerToast">Copied!</div>
+  
+      <div class="offer-header">
+        <img id="offerIcon" alt="Offer">
+        <div>
+          <h3 id="offerTitle">Special Offer</h3>
+          <p id="offerSubtitle">Unlocked while walking</p>
+        </div>
+      </div>
+  
+      <div class="offer-body">
+        <div class="offer-code-row">
+          <div class="offer-code" id="offerCode">CODE123</div>
+          <button class="copy-btn" id="copyOfferCode">Copy</button>
+        </div>
+        <div class="offer-details" id="offerDetails">
+          <!-- dynamic details -->
+        </div>
+        <div class="offer-actions">
+          <a class="btn primary" id="offerCTA" href="#" target="_blank" rel="noopener">Use Offer</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+
+<div class="bottom-nav">
+    <a href="home.html" class="nav-item">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+    </a>
+
+    <a href="listing.html" class="nav-item">
+        <i class="fa-solid fa-list"></i>
+        <span>Listing</span>
+    </a>
+
+    <a href="index.html" class="nav-item active walk">
+        <img src="./img/walk.gif" alt="">
+        <span>Walk</span>
+    </a>
+  
+    <a href="deals.html" class="nav-item">
+        <i class="fa-solid fa-fire"></i>
+        <span>Deals</span>
+    </a>
+   
+    <a href="wallet.html" class="nav-item">
+        <i class="fas fa-wallet"></i>
+        <span>Wallet</span>
+    </a>
+
+</div>
+
+
+</div>
+
+    <script>
+
+
+
+        $(document).ready(function () {
+
+            $('#rewardCarousel').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: false,
+                autoplay: true,
+                autoplayTimeout: 4000,
+                smartSpeed:2000,
+                responsive: {
+                    0: {
+                        items: 1.7
+                    },
+                    600: {
+                        items: 1.7
+                    },
+                    1000: {
+                        items: 1.7
+                    }
+                }
+            });
+
+
+        });
+
+
+    /* =========================
+       Walk & Earn – Minimal JS
+       ========================= */
+    
+       $(function () {
+  /* ---------- Config ---------- */
+  const baseUrl = 'https://projectlbt.visulz.com/';
+  const ENV_CLASSES = 'forest1 forest2 forest3 forest4 cleanwater1 cleanwater2 cleanwater3 cleanwater4 foodSecurity1 foodSecurity2 foodSecurity3 foodSecurity4 billboard1 billboard2';
+  const STEP_THRESHOLD = 12;         // device motion sensitivity
+  const AJAX_SEND_INTERVAL = 10;     // send every N steps
+
+  /* ---------- Extra config for billboard rotation ---------- */
+  const BILLBOARD_CLASSES = 'billboard1 billboard2';
+  const BILLBOARD_INTERVAL_MS = 20000;
+
+  /* Billboard state */
+  let billboardTimer = null;
+  let billboardIndex = 0; // 0 => billboard1, 1 => billboard2
+
+  /* ---------- State ---------- */
+  let listening = false;
+  let lastStepTime = Date.now();
+  let lastSentStep = 0;
+
+  /* ==========================================================
+     🎁 GIFT SYSTEM — Config + helpers
+     ========================================================== */
+  // 1) Style injection (so you don't need extra CSS)
+ 
+
+  // 2) Configurable gift pool (edit freely or manage at runtime)
+  const GIFT_POOL = [
+  {
+    id: 'nike20',
+    text: '20% OFF',
+    title: 'Congratulations! 🎉',
+    subtitle: 'Exclusive for today',
+    code: 'WERN20',
+    details: 'Get 20% OFF on Nike Air Jordan. Valid today only. T&Cs apply.',
+    icon: './img/gift-nike.svg',
+    cta: { label: 'Shop Nike', href: 'https://www.nike.com' }
+  },
+  {
+    id: 'adidas15',
+    text: '15% OFF',
+    title: 'Congratulations! 🎉',
+    subtitle: 'Unlocked by your steps',
+    code: 'WERN15',
+    details: '15% OFF on select Adidas sneakers. Limited time.',
+    icon: './img/adidas.svg',
+    cta: { label: 'Shop Adidas', href: 'https://www.adidas.com' }
+  }
+];
+
+
+/* ---------- Confetti: burst + continuous loop ---------- */
+const CONFETTI_COLORS = ['#FF5757','#FFC857','#4ADE80','#60A5FA','#A78BFA','#F472B6'];
+let confettiInterval = null;
+
+function spawnConfettiBurst(count = 18) {
+  for (let i = 0; i < count; i++) {
+    const d = document.createElement('div');
+    d.className = 'confetti-piece';
+    d.style.left = (Math.random() * 100) + 'vw';
+    d.style.background = CONFETTI_COLORS[i % CONFETTI_COLORS.length];
+
+    const fall = 1.4 + Math.random()*1.6; // 1.4s – 3s
+    d.style.transition = `transform ${fall}s cubic-bezier(.2,.6,.2,1), top ${fall}s linear`;
+
+    document.body.appendChild(d);
+
+    // kick off fall
+    requestAnimationFrame(() => {
+      d.style.top = '110vh';
+      d.style.transform = `translateY(100vh) rotate(${360 + Math.random()*360}deg)`;
+    });
+
+    setTimeout(() => d.remove(), (fall*1000) + 350);
+  }
+}
+
+function startConfetti() {
+  if (confettiInterval) return;
+  // initial burst for delight
+  spawnConfettiBurst(80);
+  // small, regular bursts until stopped
+  confettiInterval = setInterval(() => spawnConfettiBurst(12), 350);
+}
+
+function stopConfetti() {
+  if (confettiInterval) {
+    clearInterval(confettiInterval);
+    confettiInterval = null;
+  }
+  // optional: clean up any leftovers immediately
+  // document.querySelectorAll('.confetti-piece').forEach(el => el.remove());
+}
+
+/* ---------- Custom Offer Modal (smooth + copy + close) ---------- */
+function openOfferModal(gift) {
+  const $overlay = $('#offerModal');
+  $('#offerIcon').attr('src', gift.icon || './img/gift.svg');
+  $('#offerTitle').text(gift.title || 'Special Offer');
+  $('#offerSubtitle').text(gift.subtitle || 'Unlocked while walking');
+  $('#offerCode').text(gift.code || 'CODE');
+  $('#offerDetails').text(gift.details || '');
+  const cta = gift.cta || {};
+  $('#offerCTA').attr('href', cta.href || '#').text(cta.label || 'Use Offer');
+
+  $overlay.addClass('show').attr('aria-hidden', 'false');
+  // start continuous confetti while modal is shown
+  startConfetti();
+  // focus for accessibility
+  setTimeout(() => $('#copyOfferCode').trigger('focus'), 120);
+}
+
+function closeOfferModal() {
+  $('#offerModal').removeClass('show').attr('aria-hidden', 'true');
+  // stop confetti immediately on close
+  stopConfetti();
+}
+
+(function bindOfferModalEvents(){
+  $('#offerClose').on('click', closeOfferModal);
+  $('#offerModal').on('click', function(e){
+    if (e.target === this) closeOfferModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if ($('#offerModal').hasClass('show') && e.key === 'Escape') closeOfferModal();
+  });
+
+  $('#copyOfferCode').on('click', async function(){
+    const code = $('#offerCode').text().trim();
+    try {
+      await navigator.clipboard.writeText(code);
+    } catch {
+      const ta = document.createElement('textarea');
+      ta.value = code; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy'); ta.remove();
+    }
+    const $toast = $('#offerToast');
+    $toast.addClass('show');
+    setTimeout(()=> $toast.removeClass('show'), 1100);
+  });
+})();
+
+/* ---------- Hook gift click -> modal (continuous confetti) ---------- */
+function showGiftReward(gift) {
+  // Open custom modal & start continuous confetti (handled in openOfferModal)
+  openOfferModal(gift);
+}
+
+
+
+  // Runtime helpers you can call from console or code
+  window.addGift = (g) => { if (g?.id) GIFT_POOL.push(g); };
+  window.forceGift = (id) => {
+    const g = GIFT_POOL.find(x => x.id === id);
+    if (g) spawnGift(g);
+  };
+  function pickRandomGift() {
+    return GIFT_POOL[Math.floor(Math.random() * GIFT_POOL.length)];
+  }
+
+  // 3) Lightweight confetti
+  function launchConfetti(durationMs = 1800, count = 120) {
+    const colors = ['#FF5757','#FFC857','#4ADE80','#60A5FA','#A78BFA','#F472B6'];
+    const pieces = [];
+    for (let i = 0; i < count; i++) {
+      const d = document.createElement('div');
+      d.className = 'confetti-piece';
+      d.style.left = (Math.random() * 100) + 'vw';
+      d.style.background = colors[i % colors.length];
+      d.style.transform = `rotate(${Math.random()*360}deg)`;
+      d.style.transition = `transform ${1 + Math.random()*1.5}s cubic-bezier(.2,.6,.2,1),
+                            top ${1 + Math.random()*1.5}s linear`;
+      document.body.appendChild(d);
+      pieces.push(d);
+      setTimeout(() => {
+        d.style.top = '110vh';
+        d.style.transform = `translateY(100vh) rotate(${360 + Math.random()*360}deg)`;
+      }, 10);
+    }
+    setTimeout(() => pieces.forEach(p => p.remove()), durationMs + 500);
+  }
+
+  // 4) Spawner / removal
+  let currentGiftEl = null;
+  let lastGiftAt = 0;
+  function removeGift() {
+    if (currentGiftEl) {
+      currentGiftEl.remove();
+      currentGiftEl = null;
+    }
+  }
+
+  function spawnGift(giftCfg) {
+    removeGift();
+    const now = Date.now();
+    if (now - lastGiftAt < 20000) return; // throttle min 10s
+    lastGiftAt = now;
+
+    const gift = giftCfg || pickRandomGift();
+    const host = document.getElementById('walkingScene');
+    if (!host) return;
+
+    const el = document.createElement('div');
+    el.className = 'gift-floater gift-sweep';
+    el.setAttribute('role', 'button');
+    el.setAttribute('aria-label', 'Tap to claim gift reward');
+    el.innerHTML = `
+      ${gift.icon ? `<img src="${gift.icon}" alt="gift">` : ''}
+      <div class="g-text">${gift.text}</div>
+    `;
+    el.addEventListener('animationend', removeGift, { once: true });
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      removeGift();
+      showGiftReward(gift);
+    });
+    host.appendChild(el);
+    currentGiftEl = el;
+  }
+
+  /* ---------- Utilities ---------- */
+  function showNotification(message, type = 'success') {
+    const n = document.createElement('div');
+    n.className = `notification ${type}`;
+    n.textContent = message;
+    if (type === 'error') n.style.background = 'var(--error)';
+    else if (type === 'warning') n.style.background = 'var(--warning)';
+    else if (type === 'info') n.style.background = 'var(--primary)';
+    document.body.appendChild(n);
+    setTimeout(() => n.remove(), 3000);
+  }
+
+  function selectedCause() {
+    return localStorage.getItem('selectedCause') || ''; // "1".."5"
+  }
+
+  function setSelectedCause(id) {
+    localStorage.setItem('selectedCause', id);
+  }
+
+  function resetSceneClasses() {
+    $('#walkingScene')
+      .removeClass(ENV_CLASSES + ' ' + BILLBOARD_CLASSES)
+      .attr('class', 'walkingAnimation');
+    $('#videoScene').hide();
+    $('#walkingScene').show();
+    $('.new.anim').hide();
+    $('.new.noAnim').show();
+    removeGift();
+  }
+
+  function toggleCardsForCause(causeId) {
+    $('#ecoCoins, #aquaDrops, #grainCoins, #bloomCoin, #laboobsCoin').addClass('hidden');
+    if (causeId === '1') $('#ecoCoins').removeClass('hidden');
+    else if (causeId === '2') $('#aquaDrops').removeClass('hidden');
+    else if (causeId === '3') $('#grainCoins').removeClass('hidden');
+    else if (causeId === '4') $('#bloomCoin').removeClass('hidden');
+    else if (causeId === '5') $('#laboobsCoin').removeClass('hidden');
+  }
+
+  function applyBillboardClass() {
+    // Remove both, then apply the current one
+    $('#walkingScene')
+      .removeClass(BILLBOARD_CLASSES)
+      .addClass(billboardIndex === 0 ? 'billboard1' : 'billboard2');
+
+    // Spawn a gift whenever billboard flips (only when listening + cause 3)
+    const causeId = selectedCause();
+    if (listening && causeId === '3') {
+      // To force a specific gift: spawnGift(GIFT_POOL.find(g => g.id === 'nike20'));
+      spawnGift(); // random from pool
+    }
+  }
+
+  function startBillboardRotation() {
+    if (billboardTimer) return; // Avoid duplicates
+
+    // Start with billboard1 immediately
+    billboardIndex = 0;
+    applyBillboardClass();     // also spawns a gift
+
+    billboardTimer = setInterval(() => {
+      billboardIndex = (billboardIndex + 1) % 2; // toggle 0/1
+      applyBillboardClass();                   // spawns on each flip
+    }, BILLBOARD_INTERVAL_MS);
+  }
+
+  function stopBillboardRotation() {
+    if (billboardTimer) {
+      clearInterval(billboardTimer);
+      billboardTimer = null;
+    }
+    $('#walkingScene').removeClass(BILLBOARD_CLASSES);
+    removeGift();
+  }
+
+  function updateVideoForCause(causeId) {
+    const walkingScene = $('#walkingScene');
+    const videoScene = $('#videoScene');
+    const video = $('#labubuVideo');
+
+    if (causeId === '4') {
+      walkingScene.hide();
+      videoScene.show();
+      video.find('source').attr('src', './img/women-empowerment.mp4');
+      video[0].load();
+    } else if (causeId === '5') {
+      walkingScene.hide();
+      videoScene.show();
+      video.find('source').attr('src', './img/labubus.mp4');
+      video[0].load();
+    } else {
+      videoScene.hide();
+      walkingScene.show();
+    }
+  }
+
+  /* ---------- Data/UI ---------- */
+  function updateUIFromSummary(data = {}) {
+    const steps = parseInt(data.total_steps) || 0;
+    $('#dynamicSteps').text(steps);
+    $('#dynamicMiles').text(data.total_miles || '0');
+    $('#dynamicLitties').text(data.total_litties || '0');
+    $('#stepProgressText').text(`${steps} / 10000`);
+    lastSentStep = steps;
+    localStorage.setItem('stepCount', steps);
+  }
+
+  function getStepLogs(causeId = '') {
+    const userId = $('#user_id').val();
+    const query = causeId ? `cause_type_id=${causeId}` : '';
+    $.get(`${baseUrl}api/get-step-details-by-causes?user_id=${userId}&${query}`, (res) => {
+      if (res.data?.summary) updateUIFromSummary(res.data.summary);
+      else updateUIFromSummary();
+    }).fail((err) => {
+      console.error('API request failed:', err);
+    });
+  }
+
+  function sendStepsToServer(steps) {
+    const causeId = selectedCause();
+    if (!causeId) {
+      showNotification('Please select a cause before walking. ⚠️', 'error');
+      stopStepDetection();
+      return;
+    }
+
+    $.post(`${baseUrl}api/lbt-walk-count`, { steps, cause_id: causeId }, (res) => {
+      showNotification('Steps updated to server 📡', 'success');
+      if (res.total_steps) {
+        updateEnvironment(res.total_steps);
+        getStepLogs(causeId);
+      }
+    }).fail((err) => {
+      console.error('Step sync failed', err);
+      // showNotification('Step sync failed 🚫', 'error');
+    });
+  }
+
+  function updateProgressHeaderPadding(causeId) {
+  $('.progressWrapper > .header2').toggleClass('pt-2', causeId === '4' || causeId === '5');
+}
+
+
+  /* ---------- Environment / Animation ---------- */
+  function updateEnvironment(steps) {
+    const causeId = selectedCause();
+    updateProgressHeaderPadding(causeId);
+    // Reset to base, then add env class
+    $('#walkingScene').removeClass().addClass('walkingAnimation');
+
+    let className = '';
+    if (causeId === '3') { // Food Security
+      className = steps >= 7000 ? 'foodSecurity1' :
+                  steps >= 4500 ? 'foodSecurity1' :
+                  steps >= 2000 ? 'foodSecurity1' : 'foodSecurity1';
+    } else if (causeId === '2') { // Clean Water
+      className = steps >= 7000 ? 'cleanwater4' :
+                  steps >= 4500 ? 'cleanwater3' :
+                  steps >= 2000 ? 'cleanwater2' : 'cleanwater1';
+    } else if (causeId === '1' || causeId === '4' || causeId === '5') { // Forest or placeholders
+      className = steps >= 7000 ? 'forest1' :
+                  steps >= 4500 ? 'forest1' :
+                  steps >= 2000 ? 'forest1' : 'forest1';
+    }
+    if (className) $('#walkingScene').addClass(className);
+
+    // Progress bar + desc
+    const progressPercent = Math.min((steps / 10000) * 100, 100);
+    $('.progress-fill').css('width', `${progressPercent}%`);
+    $('.stat-desc').text(`${steps.toLocaleString()} of 10,000 steps`);
+
+    // For causes 4/5 swap to video, else ensure walking scene
+    updateVideoForCause(causeId);
+
+    // Billboard only for cause 3
+    if (listening && causeId === '3') {
+      startBillboardRotation();
+    } else {
+      stopBillboardRotation();
+    }
+  }
+
+  /* ---------- Motion / Steps ---------- */
+  function motionHandler(event) {
+    const acc = event.accelerationIncludingGravity;
+    if (!acc) return;
+
+    const totalAcc = Math.sqrt(acc.x ** 2 + acc.y ** 2 + acc.z ** 2);
+    const now = Date.now();
+
+    if (totalAcc > STEP_THRESHOLD && now - lastStepTime > 300) {
+      let steps = parseInt($('#dynamicSteps').text()) || 0;
+      steps += 1;
+      lastStepTime = now;
+
+      $('#dynamicSteps, #stepCount').text(steps);
+      $('#stepProgressText').text(`${steps} / 10000`);
+      localStorage.setItem('stepCount', steps);
+
+      updateEnvironment(steps);
+
+      if (steps - lastSentStep >= AJAX_SEND_INTERVAL) {
+        lastSentStep = steps;
+        sendStepsToServer(steps);
+      }
+    }
+  }
+
+  function startStepDetection() {
+    if (listening) return;
+
+    // UI state
+    $('#startBtn').hide();
+    $('#stopBtn').show();
+    $('#walking-icon').hide();
+    $('#walk-screen').addClass('noBg');
+    $('#animationContainer').removeClass('hidden');
+
+    // Start listening
+    window.addEventListener('devicemotion', motionHandler);
+    listening = true;
+    localStorage.setItem('isWalking', 'true');
+    showNotification('Step tracking started! 🚶‍♂️', 'success');
+
+    // Billboard rotation only for Food Security (causeId === '3')
+    if (selectedCause() === '3') startBillboardRotation();
+    $('.new.anim').show();
+    $('.new.noAnim').hide();
+  }
+
+  function stopStepDetection() {
+    window.removeEventListener('devicemotion', motionHandler);
+    listening = false;
+
+    // UI state
+    $('#stopBtn').hide();
+    $('#startBtn').show();
+    $('#walking-icon').show();
+    $('#walk-screen').removeClass('noBg');
+    $('#animationContainer').addClass('hidden');
+
+    // Do NOT persist env classes; also clear walking flags
+    localStorage.removeItem('isWalking');
+    localStorage.removeItem('stepCount');
+    stopBillboardRotation();
+    showNotification('Pause walking to change the cause! ⏸️', 'warning');
+
+    $('.new.anim').hide();
+    $('.new.noAnim').show();
+  }
+
+  /* ---------- Modal ---------- */
+  function openCauseModal() {
+    localStorage.removeItem('selectedCause'); // do not auto-select a past choice
+    $('input[name="selectedCause"]').prop('checked', false);
+    $('.cause-option').removeClass('selected');
+    $('#proceedToWalk').prop('disabled', true);
+    $('#causeSelectionModal').addClass('show');
+  }
+
+  function closeCauseModal() {
+    $('#causeSelectionModal').removeClass('show');
+  }
+
+  /* ---------- Event Bindings ---------- */
+  // Start button ONLY opens modal
+  $('#startBtn').on('click', function (e) {
+    e.preventDefault();
+    openCauseModal();
+  });
+
+  // Stop button stops tracking
+  $('#stopBtn').on('click', function () {
+    stopStepDetection();
+  });
+
+  // Cause card click selects radio & enables proceed
+  $('.cause-option').on('click', function () {
+    $('.cause-option').removeClass('selected');
+    $(this).addClass('selected');
+
+    const radio = $(this).find('input[type="radio"]');
+    $('input[name="selectedCause"]').prop('checked', false);
+    radio.prop('checked', true);
+
+    $('#proceedToWalk').prop('disabled', false);
+  });
+
+  // Proceed from modal starts walking
+  $('#proceedToWalk').on('click', function () {
+    const chosen = $('input[name="selectedCause"]:checked').val(); // "1".."5"
+    if (!chosen) {
+      showNotification('Please select a cause before starting!', 'error');
+      return;
+    }
+
+    // Persist cause, update UI, pull logs
+    setSelectedCause(chosen);
+    toggleCardsForCause(chosen);
+    getStepLogs(chosen);
+
+    // Reset scene for a clean start, then set environment from current steps
+    resetSceneClasses();
+    const currentSteps = parseInt($('#dynamicSteps').text()) || 0;
+    updateEnvironment(currentSteps);
+
+    closeCauseModal();
+
+    // Motion permission flow
+    if (typeof DeviceMotionEvent?.requestPermission === 'function') {
+      DeviceMotionEvent.requestPermission().then((response) => {
+        if (response === 'granted') startStepDetection();
+        else showNotification('Motion permission denied 🚫', 'error');
+      });
+    } else {
+      startStepDetection();
+    }
+  });
+
+  // Modal close/cancel & outside click
+  $('#closeModal, #cancelModal').on('click', function () {
+    closeCauseModal();
+  });
+  $('#causeSelectionModal').on('click', function (e) {
+    if (e.target === this) closeCauseModal();
+  });
+
+  /* ---------- First Load Reset ---------- */
+  (function initOnLoad() {
+    resetSceneClasses();
+    localStorage.removeItem('isWalking');
+
+    const steps = 8750;
+    $('#dynamicSteps, #stepCount').text(steps);
+    $('#stepProgressText').text(`${steps} / 10000`);
+
+    const saved = selectedCause();
+    toggleCardsForCause(saved);
+
+    if (saved) getStepLogs(saved);
+  })();
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    // Initialize map when walk screen is shown
+    document.addEventListener('DOMContentLoaded', () => {
+            initMap();
+        });
+
+       // Map functionality
+        let nearbyMap;
+        let nearbyUserMarker;
+        let nearbyWalkers = [];
+        let trailLines = [];
+        let mapView = 'nearby-flags';
+        
+        function initMap() {
+            // Abu Dhabi coordinates
+            const abuDhabiCenter = [24.4539, 54.3773];
+            
+            // Initialize nearby map
+            nearbyMap = L.map('nearby-map', { 
+                zoomControl: false, 
+                attributionControl: false,
+                doubleClickZoom: false,
+                closePopupOnClick: false,
+                zoomSnap: 0.1
+            }).setView(abuDhabiCenter, 15);
+            
+            // Add tile layers with a more subtle style
+            const mapStyle = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png';
+            
+            L.tileLayer(mapStyle, {
+                maxZoom: 19,
+                subdomains: 'abcd',
+                minZoom: 12
+            }).addTo(nearbyMap);
+            
+            // Add user markers with pulse animation
+            const userIcon = L.divIcon({
+                className: 'user-marker pulse',
+                html: '<i class="fas fa-user"></i>',
+                iconSize: [32, 32],
+                iconAnchor: [16, 16]
+            });
+            
+            nearbyUserMarker = L.marker(abuDhabiCenter, { 
+                icon: userIcon,
+                zIndexOffset: 1000
+            }).addTo(nearbyMap);
+            
+            // Add initial content
+            updateNearbyWalkers();
+            
+            // Set initial view
+            toggleMapView('nearby-flags');
+            
+            // Update maps periodically
+            setInterval(updateNearbyWalkers, 10000);
+        }
+        
+        function addNearbyWalkers() {
+            // Clear existing walkers and trails
+            nearbyWalkers.forEach(walker => nearbyMap.removeLayer(walker));
+            nearbyWalkers = [];
+            trailLines.forEach(line => nearbyMap.removeLayer(line));
+            trailLines = [];
+            
+            // Sample walker locations with more realistic paths
+            const walkerData = [
+                { 
+                    id: 1, 
+                    name: 'Alex', 
+                    path: [
+                        [24.453, 54.376], [24.4535, 54.3765], [24.454, 54.377], [24.4545, 54.3775],
+                        [24.455, 54.378], [24.4555, 54.3785], [24.456, 54.379], [24.4565, 54.3795]
+                    ],
+                    distance: '120m',
+                    steps: 2450
+                },
+                { 
+                    id: 2, 
+                    name: 'Sarah', 
+                    path: [
+                        [24.452, 54.375], [24.4525, 54.3755], [24.453, 54.376], [24.4535, 54.3765],
+                        [24.454, 54.377], [24.4545, 54.3775], [24.455, 54.378]
+                    ],
+                    distance: '180m',
+                    steps: 3200
+                },
+                { 
+                    id: 3, 
+                    name: 'Mike', 
+                    path: [
+                        [24.456, 54.379], [24.4555, 54.3785], [24.455, 54.378], [24.4545, 54.3775],
+                        [24.454, 54.377], [24.4535, 54.3765], [24.453, 54.376]
+                    ],
+                    distance: '250m',
+                    steps: 4100
+                }
+            ];
+            
+            // Add walker markers and paths
+            walkerData.forEach((walker, index) => {
+                const isActive = Math.random() > 0.3; // 70% chance of being active
+                const walkerIcon = L.divIcon({
+                    className: `walker-marker ${isActive ? 'active' : ''}`,
+                    html: `<div class="marker-container">
+                        <i class="fas fa-walking"></i>
+                        ${isActive ? '<div class="pulse-ring"></div>' : ''}
+                    </div>`,
+                    iconSize: [32, 32],
+                    iconAnchor: [16, 16],
+                    popupAnchor: [0, -16]
+                });
+                
+                // Get current position (last in path)
+                const currentPos = walker.path[walker.path.length - 1];
+                
+                // Create marker
+                const marker = L.marker(currentPos, { 
+                    icon: walkerIcon,
+                    zIndexOffset: 100 + index
+                }).bindPopup(`
+                    <div class="walker-popup">
+                        <div class="font-semibold">${walker.name}</div>
+                        <div class="text-sm">${walker.distance} away</div>
+                        <div class="text-xs text-muted">${walker.steps.toLocaleString()} steps</div>
+                        ${isActive ? 
+                            '<div class="status-badge active">Active Now</div>' : 
+                            '<div class="status-badge">Inactive</div>'
+                        }
+                    </div>
+                `);
+                
+                // Add path line if in activity view
+                if (mapView === 'nearby-trails') {
+                    const line = L.polyline(walker.path, {
+                        color: isActive ? '#22c55e' : '#94a3b8',
+                        weight: 3,
+                        opacity: 0.8,
+                        dashArray: isActive ? null : '5, 5'
+                    });
+                    
+                    if (mapView === 'nearby-trails') {
+                        line.addTo(nearbyMap);
+                        trailLines.push(line);
+                    }
+                }
+                
+                marker.addTo(nearbyMap);
+                nearbyWalkers.push(marker);
+            });
+            
+            // Toggle the overlay message
+            const nearbyUsersOverlay = document.getElementById('nearby-users');
+            if (nearbyUsersOverlay) {
+                nearbyUsersOverlay.style.display = 'none';
+            }
+        }
+        
+        function updateNearbyWalkers() {
+            if (document.getElementById('walk-screen').classList.contains('hidden')) return;
+            
+            // Simulate walker movement
+            nearbyWalkers.forEach(marker => {
+                const latlng = marker.getLatLng();
+                const newLat = latlng.lat + (Math.random() * 0.001 - 0.0005);
+                const newLng = latlng.lng + (Math.random() * 0.001 - 0.0005);
+                marker.setLatLng([newLat, newLng]);
+            });
+        }
+        
+        
+        function toggleMapView(view) {
+            if (view === 'nearby-flags' || view === 'nearby-trails') {
+                // Toggle nearby map view
+                mapView = view;
+                const buttons = document.querySelectorAll('.card .btn-ghost');
+                
+                if (view === 'nearby-flags') {
+                    buttons[0].classList.add('active');
+                    buttons[1].classList.remove('active');
+                    addNearbyWalkers();
+                } else if (view === 'nearby-trails') {
+                    buttons[0].classList.remove('active');
+                    buttons[1].classList.add('active');
+                    nearbyWalkers.forEach(walker => nearbyMap.removeLayer(walker));
+                    nearbyWalkers = [];
+                    addNearbyWalkers();
+                }
+                
+                // Toggle the overlay message
+                const nearbyUsersOverlay = document.getElementById('nearby-users');
+                if (nearbyUsersOverlay) {
+                    nearbyUsersOverlay.style.display = 'none';
+                }
+                
+                // Force update the map size
+                if (nearbyMap) {
+                    nearbyMap.invalidateSize();
+                }
+            }
+        }
+
+        
+        $('#challengesCarousel').owlCarousel({
+            loop:true,
+            margin:15,
+            nav:false,
+            dots:false,
+            autoplay:false,
+            responsive:{
+                0:{
+                    items:1.8
+                },
+                600:{
+                    items:1.8
+                },
+                1000:{
+                    items:1.8
+                }
+            }
+        })
+    </script>
+    
+
+</body>
+</html>

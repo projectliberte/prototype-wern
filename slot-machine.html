@@ -1,0 +1,685 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Liberté - Walk, Earn, Refer & Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v6.7.2/css/pro.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <!-- Add SweetAlert2 JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <link rel="stylesheet" href="./css/style.css">
+
+    <style>
+        .slotMachine .reward{
+            width: 100%;
+            max-width: 100%;
+            border-radius:15px;
+            transition: all 0.5s ease;
+        }
+    
+        .slotMachine .reward.winner {
+            opacity: 1;
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.6);
+            animation: winnerGlow 2s ease-in-out infinite;
+        }
+    
+        @keyframes winnerGlow {
+            0%, 100% { box-shadow: 0 10px 30px rgba(255, 215, 0, 0.6); }
+            50% { box-shadow: 0 15px 40px rgba(255, 215, 0, 0.9); }
+        }
+    
+        .slot-machine-frame {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            padding: 20px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+            text-align: center;
+        }
+    
+        .light .slot-machine-frame{
+            background: rgba(0, 0, 0, 0.05);
+            border-color:rgba(0, 0, 0, 0.05);
+        }
+    
+        .slot-reels-container {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            background:url('.//img/machine.png');
+            background-size: 100%;
+        }
+    
+        .slot-reel {
+            width: 80px;
+            height: 100px;
+            background: linear-gradient(0deg, #757575, #dadada, #ffffff, #dadada, #666666);
+            /* border: 3px solid #FFD700; */
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: inset 0 4px 8px rgba(0, 0, 0, 0.1);
+            z-index: -1;
+        }
+    
+        .reel-display {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: bold;
+            color: #333;
+            transition: all 0.3s ease;
+        }
+    
+        .reel-display.spinning {
+            animation: spin-numbers 0.1s linear infinite;
+        }
+    
+        @keyframes spin-numbers {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-20px); }
+        }
+    
+        .spin-button {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            border: none;
+            border-radius: 50px;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #000;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+            margin: 20px 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+    
+        .spin-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.6);
+        }
+    
+        .spin-button:disabled {
+            background: rgba(255, 255, 255, 0.3);
+            color: rgba(255, 255, 255, 0.6);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+    
+        .game-info h3 {
+            color: white;
+            margin-bottom: 5px;
+            font-size: 22px;
+        }
+    
+        .game-info p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+        }
+    
+        .attempts-counter {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            padding: 10px;
+            margin: 10px 0;
+            color: white;
+            font-weight: bold;
+        }
+    
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+    
+        .modal {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: slideUp 0.4s ease-out;
+        }
+    
+        .modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 35px;
+            color: #000;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    
+        .modal-close:hover {
+            background: #f0f0f0;
+            color: #666;
+        }
+    
+        .modal-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+    
+        .modal-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+    
+        .modal-message {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+    
+        .modal.success {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+        }
+    
+        .modal.success .modal-title,
+        .modal.success .modal-message {
+            color: white;
+        }
+    
+        .modal.error {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+            color: white;
+        }
+    
+        .modal.error .modal-title,
+        .modal.error .modal-message {
+            color: white;
+        }
+    
+        .modal.jackpot {
+            background: linear-gradient(135deg, #FFD700, #FFA500);
+            color: #000;
+            animation: jackpotPulse 2s ease-in-out infinite;
+            left:45%
+        }
+    
+        .modal.jackpot .modal-title,
+        .modal.jackpot .modal-message {
+            color: #000;
+        }
+    
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    
+        @keyframes slideUp {
+            from { 
+                transform: translateY(50px); 
+                opacity: 0; 
+            }
+            to { 
+                transform: translateY(0); 
+                opacity: 1; 
+            }
+        }
+    
+        .win-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            max-width: 300px;
+        }
+    
+        .jackpot-message {
+            background: linear-gradient(135deg, #FFD700, #FFA500) !important;
+            color: #000 !important;
+            font-size: 24px !important;
+            animation: jackpotPulse 1s ease-in-out infinite;
+        }
+    
+        @keyframes jackpotPulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+    
+        /* Light mode styles */
+     
+    
+        .light .game-info h3,
+        .light .game-info p {
+            color: #333;
+        }
+    
+        .light .attempts-counter {
+            background: rgba(0, 0, 0, 0.1);
+            color: #333;
+        }
+    </style>
+
+    <script>
+
+  // Apply saved theme ASAP (before header loads)
+  (function () {
+      const isLight = localStorage.getItem('lightMode') === 'true';
+      document.querySelector('.app-container')?.classList.toggle('light', isLight);
+    })();
+    
+    $(function () {
+      $("#includedHeader").load("header.html", function () {
+        // After header is in the DOM, sync the toggle
+        const isLight = localStorage.getItem('lightMode') === 'true';
+        $('.app-container').toggleClass('light', isLight);
+        $('#modeSwitcher').prop('checked', isLight);
+    
+        // Delegated handler (works even if header is reloaded later)
+        $(document).off('change.modeSwitcher')
+          .on('change.modeSwitcher', '#modeSwitcher', function () {
+            const on = this.checked;
+            $('.app-container').toggleClass('light', on);
+            localStorage.setItem('lightMode', on ? 'true' : 'false');
+          });
+    
+        // User menu toggle (delegated)
+        $(document).off('click.userBtn')
+          .on('click.userBtn', '#user', function (e) {
+            e.stopPropagation();
+            $('#userMenu').toggleClass('active');
+          });
+    
+        // Close on outside click
+        $(document).off('click.userMenuClose')
+          .on('click.userMenuClose', function () {
+            $('#userMenu').removeClass('active');
+          });
+    
+        // Keep clicks inside menu from bubbling
+        $(document).off('click.userMenuInside')
+          .on('click.userMenuInside', '#userMenu', function (e) {
+            e.stopPropagation();
+          });
+      });
+    });
+
+
+    </script>
+
+</head>
+
+<body>
+<div class="app-container">
+    
+<div id="dashboard-screen" class="screen">
+            
+<div class="header header2">
+    <a href="https://projectlbt.visulz.com/">
+        <button class="header-back text-white">
+            <i class="fas fa-arrow-left text-white"></i>
+        </button>
+    </a>
+    <div class="header-title text-white">Win Rewards</div>
+    <div class="dropdown">
+        <div class="rounded-full flex items-center justify-center loggedUser" id="user">
+            <img src="./img/user-img.webp" class="profile-pic" alt="">
+        </div>
+
+        <div class="moreMenu" id="userMenu">
+            <a href="profile.html">Profile</a>
+            <a href="refer.html">Refer & Earn</a>
+            <a href="community.html">Community</a>
+           <a href="safety.html">Safety</a>
+                                <a href="corporate-benefits.html">Corporate Benefits</a>
+            <a href="onboard.html">Logout</a>
+
+            <li>
+                <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" id="modeSwitcher">
+                    Light Mode
+                </div>
+            </li>
+        </div>
+    </div>
+</div>
+
+<div class="p-4">
+
+<div class="slotMachine">
+    <!-- Reward Banner (Shows when user wins 777) -->
+    <img src=".//img/reward-iphone.png" class="reward" id="rewardBanner" alt="">
+
+    <!-- Game Info -->
+    
+
+
+    <!-- Slot Machine Frame -->
+    <div class="slot-machine-frame">
+
+        <div class="game-info">
+            <h3>Slot Machine Challenge</h3>
+            <p>Each spin gives you a chance at the jackpot!</p>
+        </div>
+
+        <!-- Slot Reels -->
+        <div class="slot-reels-container">
+            <div class="slot-reel">
+                <div class="reel-display" id="reel1">7</div>
+            </div>
+            <div class="slot-reel">
+                <div class="reel-display" id="reel2">7</div>
+            </div>
+            <div class="slot-reel">
+                <div class="reel-display" id="reel3">7</div>
+            </div>
+        </div>
+
+        <!-- Spin Button -->
+        <button class="spin-button" id="spinButton" onclick="spin()">
+            🎲 SPIN NOW!
+        </button>
+        
+        <p class="mt-4" id="spinsLeft">10/10 Spin left</p>
+    </div>
+</div>
+
+<script>
+let attempts = 0;
+let spinsLeft = 10;
+let isSpinning = false;
+let hasWon = false;
+
+// Possible slot symbols
+const symbols = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
+
+function getRandomSymbol() {
+    return symbols[Math.floor(Math.random() * symbols.length)];
+}
+
+function spin() {
+    if (isSpinning || hasWon || spinsLeft <= 0) {
+        return;
+    }
+
+    isSpinning = true;
+    attempts++;
+    spinsLeft--;
+    document.getElementById('spinsLeft').textContent = `${spinsLeft}/10 Spin left`;
+    document.getElementById('spinButton').disabled = true;
+    document.getElementById('spinButton').textContent = 'SPINNING...';
+
+    // Add spinning animation to all reels
+    const reels = ['reel1', 'reel2', 'reel3'];
+    reels.forEach(reelId => {
+        document.getElementById(reelId).classList.add('spinning');
+    });
+
+    // Simulate spinning with random numbers
+    const spinInterval = setInterval(() => {
+        reels.forEach(reelId => {
+            document.getElementById(reelId).textContent = getRandomSymbol();
+        });
+    }, 100);
+
+    // Stop spinning after 2 seconds and show final result
+    setTimeout(() => {
+        clearInterval(spinInterval);
+        
+        // Remove spinning animation
+        reels.forEach(reelId => {
+            document.getElementById(reelId).classList.remove('spinning');
+        });
+
+        // Generate final result
+        // Increase chance of winning 777 slightly (but still rare)
+        let finalResult = [];
+        const jackpotChance = Math.random();
+        
+        if (jackpotChance < 0.05) { // 5% chance of jackpot
+            finalResult = ['7', '7', '7'];
+        } else {
+            // Generate random result
+            finalResult = [
+                getRandomSymbol(),
+                getRandomSymbol(), 
+                getRandomSymbol()
+            ];
+        }
+
+        // Display final result
+        reels.forEach((reelId, index) => {
+            document.getElementById(reelId).textContent = finalResult[index];
+        });
+
+        // Check for win
+        setTimeout(() => {
+            checkResult(finalResult);
+        }, 500);
+
+    }, 2000);
+}
+
+function checkResult(result) {
+    isSpinning = false;
+    
+    if (result[0] === '7' && result[1] === '7' && result[2] === '7') {
+        // JACKPOT! User wins the iPhone
+        hasWon = true;
+        showJackpotWin();
+        
+        // Make reward banner glow and stand out
+        const rewardBanner = document.getElementById('rewardBanner');
+        rewardBanner.classList.add('winner');
+        
+        // Update button
+        document.getElementById('spinButton').textContent = '🎉 YOU WON!';
+        document.getElementById('spinButton').style.background = 'linear-gradient(135deg, #4CAF50, #45a049)';
+        
+    } else {
+        // Show "Oops try again" message
+        showMessage('Oops! Try again!');
+        
+        // Check if spins are left
+        if (spinsLeft > 0) {
+            // No win, enable spinning again
+            document.getElementById('spinButton').disabled = false;
+            document.getElementById('spinButton').textContent = '🎲 TRY AGAIN!';
+        } else {
+            // No spins left
+            document.getElementById('spinButton').disabled = true;
+            document.getElementById('spinButton').textContent = 'NO SPINS LEFT';
+            showMessage('Game Over! No spins remaining.');
+        }
+    }
+}
+
+function showJackpotWin() {
+    showModal({
+        type: 'jackpot',
+        icon: '🎉',
+        title: 'JACKPOT!',
+        message: 'Congratulations! You hit 777 and won the grand prize!',
+        autoClose: true,
+        showCloseButton: true
+    });
+    
+    // Play success sound if available
+    try {
+        // You can add sound effect here if needed
+        console.log('🎉 JACKPOT WON! 🎉');
+    } catch (e) {
+        // Sound not available
+    }
+}
+
+function showMessage(message, type = 'error') {
+    if (message === 'Oops! Try again!') {
+        showModal({
+            type: 'error',
+            icon: '😅',
+            title: 'Oops!',
+            message: 'Better luck next time! Keep spinning!',
+            autoClose: true,
+            duration: 2500,
+            showCloseButton: true
+        });
+    } else if (message === 'Game Over! No spins remaining.') {
+        showModal({
+            type: 'error',
+            icon: '🎮',
+            title: 'Game Over',
+            message: 'You\'ve used all your spins. Thanks for playing!',
+            autoClose: true,
+            showCloseButton: true
+        });
+    } else {
+        showModal({
+            type: type,
+            icon: '💬',
+            title: 'Notice',
+            message: message,
+            autoClose: true,
+            duration: 3000,
+            showCloseButton: true
+        });
+    }
+}
+
+function showModal(options) {
+    const overlay = document.createElement('div');
+    overlay.className = 'modal-overlay';
+    
+    const modal = document.createElement('div');
+    modal.className = `modal ${options.type}`;
+    
+    modal.innerHTML = `
+        ${options.showCloseButton ? '<button class="modal-close" onclick="closeModal(this)">×</button>' : ''}
+        <div class="modal-icon">${options.icon}</div>
+        <div class="modal-title">${options.title}</div>
+        <div class="modal-message">${options.message}</div>
+    `;
+    
+    overlay.appendChild(modal);
+    document.body.appendChild(overlay);
+    
+    // Auto close if specified
+    if (options.autoClose && options.duration) {
+        setTimeout(() => {
+            if (overlay.parentNode) {
+                document.body.removeChild(overlay);
+            }
+        }, options.duration);
+    }
+    
+    // Close on overlay click (only for closable modals)
+    if (options.showCloseButton) {
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) {
+                closeModal(overlay.querySelector('.modal-close'));
+            }
+        });
+    }
+}
+
+function closeModal(button) {
+    const overlay = button.closest('.modal-overlay');
+    if (overlay) {
+        document.body.removeChild(overlay);
+    }
+}
+
+// Initialize the game
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('Slot Machine Game Loaded - Try to get 777 to win the iPhone!');
+});
+</script>
+
+</div>
+
+</div>
+
+<div class="bottom-nav">
+    <a href="home.html" class="nav-item">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+    </a>
+
+    <a href="listing.html" class="nav-item">
+        <i class="fa-solid fa-list"></i>
+        <span>Listing</span>
+    </a>
+
+    <a href="index.html" class="nav-item active">
+        <i class="fas fa-walking"></i>
+        <span>Walk</span>
+    </a>
+   
+    <a href="deals.html" class="nav-item">
+        <i class="fa-solid fa-fire"></i>
+        <span>Deals</span>
+    </a>
+   
+    <a href="wallet.html" class="nav-item">
+        <i class="fas fa-wallet"></i>
+        <span>Wallet</span>
+    </a>
+
+</div>
+
+
+</div>
+
+
+
+</body>
+</html>
+<!-- DEBUG-VIEW ENDED 5 APPPATH/Views/Web/includes/footer.php -->

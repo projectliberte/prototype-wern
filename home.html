@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Liberté - Walk, Earn, Refer & Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v6.7.2/css/pro.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <!-- Add SweetAlert2 JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <link rel="stylesheet" href="./css/style.css?v=1">
+    <link rel="stylesheet" href="./css/home.css?v=2">
+
+    <script>
+        // Apply saved theme ASAP (before header loads)
+        (function () {
+          const isLight = localStorage.getItem('lightMode') === 'true';
+          document.querySelector('.app-container')?.classList.toggle('light', isLight);
+        })();
+        
+        $(function () {
+          $("#includedHeader").load("header.html", function () {
+            // After header is in the DOM, sync the toggle
+            const isLight = localStorage.getItem('lightMode') === 'true';
+            $('.app-container').toggleClass('light', isLight);
+            $('#modeSwitcher').prop('checked', isLight);
+        
+            // Delegated handler (works even if header is reloaded later)
+            $(document).off('change.modeSwitcher')
+              .on('change.modeSwitcher', '#modeSwitcher', function () {
+                const on = this.checked;
+                $('.app-container').toggleClass('light', on);
+                localStorage.setItem('lightMode', on ? 'true' : 'false');
+              });
+        
+            // User menu toggle (delegated)
+            $(document).off('click.userBtn')
+              .on('click.userBtn', '#user', function (e) {
+                e.stopPropagation();
+                $('#userMenu').toggleClass('active');
+              });
+        
+            // Close on outside click
+            $(document).off('click.userMenuClose')
+              .on('click.userMenuClose', function () {
+                $('#userMenu').removeClass('active');
+              });
+        
+            // Keep clicks inside menu from bubbling
+            $(document).off('click.userMenuInside')
+              .on('click.userMenuInside', '#userMenu', function (e) {
+                e.stopPropagation();
+              });
+          });
+        });
+    </script>
+        
+
+</head>
+
+<body>
+    <div class="app-container">
+
+        <div id="dashboard-screen" class="screen">
+
+            <!-- Life Insurance Modal -->
+            <div id="insuranceModal" class="c-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="liTitle">
+                <div class="c-modal__backdrop" data-close></div>
+            
+                <div class="c-modal__dialog li-dialog" tabindex="-1">
+                <button class="c-modal__close" type="button" aria-label="Close" data-close>&times;</button>
+            
+                <article class="li-card">
+                    <header class="li-brand">
+                    <span class="li-badge"><i class="fa-solid fa-shield-check"></i></span>
+                    <span class="li-brand-text">Wern</span>
+                    </header>
+            
+                    <h2 id="liTitle" class="li-title">Life Insurance Integration</h2>
+                    <p class="li-sub">Earn coverage through your daily steps.</p>
+            
+                    <p class="li-phase">
+                        Phase 2 Year 2026, stay tunned. 
+                    </p>
+            
+                    <div class="li-divider" aria-hidden="true">
+                    <span class="li-spark">*</span>
+                    </div>
+            
+                    <div class="li-bottom">
+                    <div class="li-pill">
+                        <strong>Soon</strong>
+                        <small>V1.0</small>
+                    </div>
+            
+                    <div class="li-meta">
+                        <p class="li-meta-title">Phase 60% complete</p>
+                        <div class="li-progress"><span style="width:60%"></span></div>
+                        <p class="li-meta-sub">Stay tuned for integration updates.</p>
+                    </div>
+                    </div>
+            
+                    <div class="li-actions">
+                    <button class="neo-cta" type="button" data-close>Notify Me</button>
+                    </div>
+                </article>
+                </div>
+            </div>
+
+
+            <div id="featureModal" class="c-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="featureTitle">
+                <div class="c-modal__backdrop" data-close></div>
+              
+                <div class="c-modal__dialog neo" tabindex="-1">
+
+                  <div class="modalHeader">
+                    <h5>WERN</h5>
+                    <button class="c-modal__close" type="button" aria-label="Close" data-close>&times;</button>
+                  </div>
+              
+                  <!-- ambient glows -->
+                  <span class="neo-bg neo-bg-1" aria-hidden="true"></span>
+                  <span class="neo-bg neo-bg-2" aria-hidden="true"></span>
+              
+                  <div class="neo-content">
+
+                    <div class="row">
+                        <!-- Left: hero -->
+
+                        <div class="neo-hero">
+                            <section>
+                                <h2 class="neo-title">Coming Soon</h2>
+    
+                                <div class="neo-quarter" aria-hidden="true">
+                                <svg viewBox="0 0 160 160" class="neo-quarter-ring">
+                                    <defs>
+                                    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%"  stop-color="#22c55e"/>
+                                        <stop offset="100%" stop-color="#60a5fa"/>
+                                    </linearGradient>
+                                    </defs>
+                                    <circle cx="80" cy="80" r="66" class="ring-bg"></circle>
+                                    <circle cx="80" cy="80" r="66" class="ring-fg"></circle>
+                                </svg>
+                                <div class="neo-quarter-text">
+                                    <div class="q">Phase 2</div>
+                                    <div class="y">2026</div>
+                                </div>
+                                </div>
+                            </section>
+                            <p class="neo-sub">This feature will lauch <b>Phase 2 of project.</b></p>
+                            <p class="text-sm subText">Stay Tuned: Master the Art of Talent Acquisition: Liberte ATS <p>
+                        </div>
+                       
+                        <div class="rightSide">
+
+                            <div class="amazingFeatures">
+                                <h5>Some Amazing Features</h5>
+
+                                <ul>
+                                    <li>Feature 1</li>
+                                    <li>Feature 2</li>
+                                    <li>Feature 3</li>
+                                    <li>Feature 4</li>
+                                </ul>
+                            </div>
+                        </div>
+                       
+                    </div>
+                   
+              
+                    <!-- Right: feature card + CTA -->
+                    <aside class="neo-side">
+                     
+                      <div class="neo-card">
+                        <div class="neo-card-art">
+                          <!-- populated by JS -->
+                          <img id="featureIcon" src="" alt="">
+                        </div>
+                        <div class="neo-card-meta">
+                          <small>Feature</small>
+                          <h4 id="featureTitle">Community Challenges</h4>
+                        </div>
+                      </div>
+              
+                      <button class="neo-cta" id="notifyBtn" type="button">Notify Me</button>
+                    </aside>
+                  </div>
+                </div>
+              </div>
+              
+  
+
+            <!-- Splash Screen -->
+            <div id="splash-screen" class="screen flex flex-col items-center justify-center text-center p-6">
+                <div class="mb-4" style="width: 200px; height: 200px;">
+                    <svg version="1.1" id="Layer_1" xmlns="http://www.w3.org/2000/svg"
+                        xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 561.6 529.92"
+                        style="width: 100%; height: 100%;">
+                        <style type="text/css">
+                            .st0 {
+                                fill: #003B4C;
+                            }
+
+                            .st1 {
+                                fill: #22C55E;
+                            }
+
+                            .st2 {
+                                fill: #F59E0B;
+                            }
+                        </style>
+                        <g>
+                            <path class="st0 svg-elem-1"
+                                d="M285.68,323.33c8.11,0.02,15.97,1.64,23.69,3.6c6.48,1.65,12.66,4.37,18.68,7.32c5.01,2.46,10.06,4.85,14.94,7.56c6.28,3.48,12.24,7.47,18.17,11.53c7.53,5.15,14.39,11.11,21.2,17.1c4.9,4.31,9.37,9.14,13.88,13.88c4.06,4.26,8.03,8.63,11.84,13.11c3.05,3.58,5.86,7.37,8.68,11.13c3.01,4.02,6.06,8.02,8.81,12.21c3.8,5.79,7.5,11.67,10.94,17.68c3.8,6.63,7.3,13.43,10.84,20.21c1.4,2.68,2.74,5.42,3.76,8.26c0.86,2.38,1.48,4.91,1.73,7.43c0.67,6.68-1.3,12.78-4.72,18.46c-3.09,5.13-7.72,8.22-13.14,10.59c-4.22,1.84-8.51,2.27-12.89,1.78c-5.73-0.64-10.83-2.97-15.39-6.62c-3.72-2.98-6.17-6.87-8.45-10.88c-4.26-7.48-8.27-15.12-12.57-22.58c-2.42-4.2-5.2-8.19-7.86-12.26c-2.74-4.21-5.34-8.52-8.33-12.55c-3.99-5.38-8.21-10.59-12.48-15.74c-3-3.61-6.16-7.1-9.44-10.47c-4.78-4.9-9.58-9.84-15.07-13.95c-6.88-5.15-13.82-10.27-21.68-13.9c-4.45-2.06-9.11-3.49-14.04-3.7c-5.92-0.25-11.24,1.55-15.63,5.52c-3.66,3.31-7.12,6.86-10.54,10.43c-2.64,2.75-5.1,5.68-7.63,8.54c-4.01,4.53-7.99,9.1-12.04,13.6c-1.49,1.65-3.16,3.14-4.7,4.75c-2.43,2.53-4.77,5.14-7.23,7.63c-2.13,2.15-4.39,4.19-6.6,6.26c-2.95,2.78-5.78,5.7-8.9,8.28c-5.46,4.52-11.09,8.84-16.67,13.22c-2.07,1.62-4.19,3.17-6.28,4.75c-0.32,0.24-0.65,0.47-0.98,0.67c-5.99,3.66-11.86,7.51-17.99,10.92c-7.24,4.03-14.63,7.79-22.37,10.85c-5.34,2.11-10.58,4.45-15.92,6.57c-7.31,2.89-14.79,3.19-22.32,1c-3.44-1-6.34-3.08-8.95-5.41c-3.54-3.16-6.29-6.97-7.9-11.52c-2.65-7.47-2.22-14.8,1.29-21.85c3.39-6.8,8.76-11.7,15.55-14.99c4.45-2.15,8.99-4.11,13.51-6.11c6.94-3.07,13.5-6.87,20.14-10.51c5.11-2.8,9.87-6.13,14.72-9.33c5.33-3.52,10.61-7.18,15.29-11.42c5.36-4.86,11.32-9.07,16.07-14.64c2.83-3.32,6.34-6.06,9.29-9.29c5.32-5.82,10.41-11.85,15.67-17.73c5.42-6.05,11.07-11.89,16.34-18.06c2.73-3.2,5.9-5.88,9.13-8.42c7.19-5.68,14.97-10.35,24.37-11.48C278.91,324.34,282.29,323.8,285.68,323.33z">
+                            </path>
+                            <path class="st0 svg-elem-2"
+                                d="M242.83,206.7c10.55,0.07,20.35,1.11,29.9,4.11c7.95,2.5,15.54,5.76,22.51,10.39c3.32,2.21,6.82,4.13,10.17,6.29c5.29,3.42,10.51,6.94,15.77,10.4c2.46,1.62,4.93,3.25,7.45,4.78c0.65,0.39,1.33,1.21,2.36,0.49c0.17-0.12,1.19,0.51,1.36,0.96c0.42,1.18,1.29,1.74,2.3,2.26c5.17,2.67,10.17,5.73,15.53,7.97c9.11,3.81,18.6,4.92,28.39,2.6c7.03-1.67,12.92-5.28,18.29-9.91c3.01-2.6,6.04-5.18,8.89-7.95c3.37-3.27,6.5-6.78,9.83-10.1c3.57-3.56,7.39-6.86,12.13-8.76c3.1-1.24,6.3-2.22,9.73-2.27c4.43-0.07,8.8,0.31,12.94,1.94c4.06,1.6,7.6,4.07,10.63,7.19c4.83,4.97,7.14,10.91,7.35,17.9c0.23,7.66-2.6,14.12-6.58,20.37c-4.24,6.65-9.59,12.36-15.29,17.68c-7.58,7.06-15.44,13.85-24.26,19.37c-5.2,3.26-10.66,6.03-16.25,8.61c-5.1,2.36-10.38,4.09-15.74,5.6c-9.71,2.72-19.65,3.45-29.68,2.69c-7.59-0.57-15.02-2.01-22.25-4.46c-2.19-0.74-4.5-1.15-6.62-2.03c-3.67-1.53-7.32-3.15-10.82-5.02c-5.62-3-11.18-6.14-16.63-9.42c-3.75-2.26-7.28-4.89-10.93-7.32c-3.11-2.08-6.24-4.14-9.39-6.15c-3.49-2.23-7.02-4.4-10.54-6.59c-1.06-0.66-2.06-1.52-3.5-1.09c-0.28,0.08-0.9-0.17-1.01-0.42c-1.16-2.65-3.86-3.19-6.06-4.27c-3.07-1.5-6.34-2.61-9.54-3.83c-5.22-1.99-10.61-2.71-16.2-2.49c-3.74,0.15-7.01,1.38-10.13,3.24c-4.81,2.88-8.68,6.77-11.57,11.55c-2.97,4.91-5.93,9.83-8.14,15.16c-1.16,2.79-2.27,5.61-3.29,8.45c-1.99,5.55-3.84,11.15-5.87,16.69c-1.78,4.87-4.64,9.13-8.48,12.58c-6.54,5.85-14.22,8.12-23,6.98c-6.6-0.85-11.96-3.97-16.4-8.58c-5.61-5.84-7.59-13.13-7.33-21.13c0.13-4.05,1.19-7.89,2.47-11.67c1.37-4.08,2.83-8.13,4.4-12.14c1.54-3.93,3.37-7.76,4.89-11.7c1.99-5.14,4.59-9.98,7.17-14.81c2.7-5.05,5.93-9.81,8.96-14.68c1.22-1.96,2.4-3.95,3.8-5.77c3.25-4.22,6.67-8.29,10.49-12.06c3.61-3.56,7.58-6.58,11.76-9.38c1.59-1.06,3.18-2.2,4.93-2.92c6.63-2.73,13.24-5.43,20.29-7.12C229.12,207.2,236.27,207.16,242.83,206.7z">
+                            </path>
+                            <path class="st1 svg-elem-3"
+                                d="M314.65,136.58c0.36,5.61-1.35,10.85-3.02,16.11c-1.11,3.5-2.23,7.02-4.38,10.04c-2.76,3.89-5.77,7.58-9.65,10.48c-2.16,1.61-4.14,3.48-6.32,5.05c-3.91,2.81-8.34,4.66-12.76,6.46c-5.93,2.41-12.24,2.84-18.53,3.24c-1.64,0.1-3.32-0.3-4.98-0.52c-1.42-0.19-2.83-0.56-4.25-0.67c-6.51-0.52-12.29-3.06-17.98-6.06c-3.24-1.71-5.76-4.23-8.48-6.53c-3.16-2.67-6.17-5.48-8.44-8.98c-1.38-2.13-2.83-4.23-4.1-6.43c-0.67-1.16-0.98-2.52-1.53-3.76c-3.32-7.45-4.51-15.21-4.02-23.35c0.27-4.39,0.45-8.75,1.51-13.05c0.64-2.57,1.44-5.02,2.88-7.28c0.97-1.53,1.61-3.29,2.33-4.97c0.83-1.92,1.94-3.61,3.43-5.13c1.44-1.47,2.51-3.3,3.95-4.77c1.88-1.92,3.82-3.87,6.01-5.4c3.91-2.73,7.99-5.23,12.08-7.68c2.83-1.69,5.98-2.67,9.26-3.03c3.73-0.41,7.47-0.95,11.21-0.96c4.46-0.02,8.92,0.46,13.38,0.73c2.52,0.15,4.79,1.13,7.06,2.12c2.34,1.02,4.74,1.91,7,3.08c1.83,0.94,3.53,2.15,5.2,3.36c2.58,1.87,5.19,3.72,7.57,5.82c1.27,1.12,2.07,2.76,3.13,4.13c0.71,0.92,1.49,1.8,2.28,2.66c0.8,0.86,1.92,1.54,2.43,2.54c1.57,3.03,3.03,6.14,4.31,9.3c1.96,4.83,2.98,9.93,3.37,15.11C314.82,130.99,314.65,133.79,314.65,136.58z">
+                            </path>
+                            <path class="st2 svg-elem-4"
+                                d="M459.51,133.75c-0.1,4.08-3.34,6.93-6.27,7.73c-1.46,0.4-2.96,0.8-4.46,0.89c-4.86,0.31-9.12,2.43-13.21,4.69c-4.5,2.49-7.99,6.27-11.21,10.31c-2.64,3.32-4.3,7.03-5.38,11.08c-1.01,3.77-2.17,7.5-3.22,11.26c-0.96,3.44-3.85,5.85-7.17,6.08c-3.77,0.27-6.69-2.1-8.02-5.27c-0.37-0.87-0.62-1.83-0.74-2.76c-0.74-5.86-2.86-11.32-5.38-16.56c-1.32-2.73-3.5-5.15-5.69-7.31c-2.24-2.21-4.61-4.33-7.23-6.19c-4.24-3-8.83-4.67-13.92-5.23c-2.94-0.32-5.87-0.64-8.42-2.42c-2.6-1.82-3.78-5.15-2.78-8.22c1.13-3.45,3.48-5.41,7.06-6.01c2.83-0.47,5.66-0.96,8.45-1.62c1.68-0.4,3.33-1.07,4.91-1.79c1.95-0.89,3.89-1.86,5.71-2.99c5.42-3.37,9.09-8.34,12.34-13.71c1.6-2.64,2.45-5.5,3.24-8.44c0.94-3.53,2.06-7.02,3.18-10.5c0.79-2.45,2.46-4.14,5.04-4.61c2.91-0.54,5.68-0.2,7.38,2.6c0.94,1.54,1.67,3.25,2.22,4.97c1.15,3.65,1.75,7.51,3.25,11c2.25,5.24,4.73,10.43,9.18,14.36c6.64,5.86,14.18,9.56,23.02,10.63c3.22,0.39,5.97,1.84,7.31,5.07C459.08,131.73,459.24,132.76,459.51,133.75z">
+                            </path>
+                        </g>
+                    </svg>
+                </div>
+
+                <h1 class="font-display text-primary mb-3">WERN App</h1>
+                <p class="text-white mb-2 text-lg">Walk, Earn, Refer & Connect</p>
+                <p class="text-muted mb-8 text-sm">Building safer communities together</p>
+                <div class="loading-spinner"></div>
+            </div>
+
+
+
+            <!-- Claim Modal -->
+            <div id="claimModal" class="claim-modal" aria-hidden="true">
+                <div class="claim-modal__backdrop" data-dismiss="claim-modal"></div>
+                <div class="claim-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="claimModalTitle">
+                    <button class="claim-modal__close" type="button" data-dismiss="claim-modal"
+                        aria-label="Close">&times;</button>
+                    <div class="claim-modal__body">
+                        <img src="./img/bitcoin.png" alt="">
+                        <h5><b id="claimPoints">0</b> Litties for <b id="claimDayLabel"></b>.</h5>
+                        <p class="claim-modal__text">
+                            “Congratulations! The Litties have been deposited into your wallet.”
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+
+           
+
+            <div id="includedHeader"></div>
+
+
+            <div class="p-4">
+
+                <div class="welcomeMsg mb-4">
+                    <div class="left">
+                        <h3 class="font-semibold text-white">Good Afternoon, Isabell!</h3>
+                        <p class="text-sm text-white">Ready to earn some rewards?</p>
+                    </div>
+
+
+                    <div class="right">
+                        <a href="weather.html">
+                            <img src="./img/cloud.png" alt="">
+                            <h5>
+                                <div id="weather" style="font-size: 20px;">24.0°C</div>
+                            </h5>
+                        </a>
+                    </div>
+                </div>
+
+
+                <div class="communityChallenges">
+                    <div class="owl-carousel owl-theme" id="communityChallenges">
+
+                        <a href="challenges.html">
+                            <img src="./img/s3.png" class="w-full" alt="">
+                        </a>
+
+                        <a href="challenges.html">
+                            <img src="./img/s4.png" class="w-full" alt="">
+                        </a>
+
+                        <a href="challenges.html">
+                            <img src="./img/s5.png" class="w-full" alt="">
+                        </a>
+
+                        <a href="challenges.html">
+                            <img src="./img/s6.png" class="w-full" alt="">
+                        </a>
+
+                        <a href="challenges.html">
+                            <img src="./img/s7.png" class="w-full" alt="">
+                        </a>
+
+                    </div>
+                </div>
+
+
+
+
+                <div class="liberteServices">
+                    <div class="heading mb-4">
+                        <h3 class="font-semibold mb-0">Liberté Services</h3>
+                        <span id="toggleView" class="text-sm">View All</span>
+                    </div>
+
+                    <div id="servicesList">
+
+                        <div class="singleService">
+                            <a href="index.html">
+                                <img src="./img/walk-and-earn.png" alt="">
+                                <small>Walk & Earn</small>
+                            </a>
+                        </div>
+
+                        <div class="singleService">
+                            <a href="wallet.html">
+                                <img src="./img/wallet.png" alt="">
+                                <small>Wallet</small>
+                            </a>
+                        </div>
+                        
+
+                     
+                        <div class="singleService">
+                            <a href="refer.html">
+                            <img src="./img/refer-and--earn.png" alt="">
+                            <small>Refer & Earn</small>
+                            </a>
+                        </div>
+                        
+                        
+                            <div class="singleService">
+                                <a href="community.html">
+                                <img src="./img/community.png" class="new" alt="">
+                                <small>Community</small>
+                                </a>
+                            </div>
+                        
+                        
+                            <div class="singleService">
+                                <a href="safety.html">
+                                <img src="./img/safety.png" class="new" alt="">
+                                <small>Safety</small>
+                                </a>
+                            </div>
+
+                        
+                       
+                            <div class="singleService">
+                                <img src="./img/job.png" alt="">
+                                <small>Job Portal</small>
+                            </div>
+                       
+                        
+                            <div class="singleService">
+                                <img src="./img/freelancer.png" alt="">
+                                <small>Freelance</small>
+                            </div>
+                       
+                        
+                            <div class="singleService">
+                                <img src="./img/stock-market.png" alt="">
+                                <small>Stocks</small>
+                            </div>
+                        
+                       
+                            <div class="singleService">
+                                <img src="./img/nft.png" alt="">
+                                <small>NFT</small>
+                            </div>
+                        
+                        
+                            <div class="singleService">
+                                <img src="./img/life-insurance.png" alt="">
+                                <small>Life Insurance</small>
+                            </div>
+                        
+                        
+                            <div class="singleService">
+                                <img src="./img/buy-and-sell.png" alt="">
+                                <small>Buy & Sell</small>
+                            </div>
+                        
+                        
+                            <div class="singleService">
+                                <img src="./img/social-media.png" alt="">
+                                <small>Social Media</small>
+                            </div>
+                        
+                    </div>
+                </div>
+
+
+                <div id="servicesListWrapper" class="mb-4">
+                    <div class="offerItems">
+
+                        <h3 class="font-semibold mb-3">Latest Arrivals</h3>
+
+                        <div class="owl-carousel owl-theme" id="offerCarousel">
+                            <div class="singleOffer">
+                                <video width="100%" height="100%" autoplay muted loop>
+                                    <source src="./img/apple-watch.mp4" type="video/mp4">
+                                    <source src="./img/apple-watch.mp4" type="video/ogg">
+                                    Your browser does not support the video tag.
+                                </video>
+
+                                <div class="bottomPart">
+                                    <div class="text">
+
+                                        <div class="firstSection">
+                                            <div class="rewards">
+                                                <div class="singleReward">
+                                                    <img src="./img/view.png" alt=""> 1 Littie
+                                                </div>
+            
+                                                <div class="singleReward">
+                                                    <img src="./img/like.png" alt=""> 2 Litties
+                                                </div>
+            
+                                                <div class="singleReward">
+                                                    <img src="./img/comment.png" alt=""> 5 Litties
+                                                </div>
+            
+                                                <div class="singleReward">
+                                                    <img src="./img/rate.png" alt=""> 10 Litties
+                                                </div>
+
+                                                <div class="singleReward">
+                                                    <img src="./img/send.png" alt=""> 15 Litties
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="flex justify-between items-center">
+                                            <h4>Apple Watch Series 10</h4>
+                                            <p class="remaining">
+                                                <i class="fa fa-clock"></i> 4.4k Remaining
+                                            </p>
+                                        </div>
+                                        
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="singleOffer">
+                                <img src="./img/offer2.png" class="w-full" alt="">
+
+                                <div class="bottomPart">
+                                    <div class="text">
+
+                                        <div class="firstSection flex justify-between items-center">
+                                            
+                                            <div class="rewards">
+                                                <div class="singleReward">
+                                                    <img src="./img/view.png" alt=""> 1 Littie
+                                                </div>
+            
+                                                <div class="singleReward">
+                                                    <img src="./img/like.png" alt=""> 2 Littie
+                                                </div>
+            
+                                                <div class="singleReward">
+                                                    <img src="./img/comment.png" alt=""> 5 Littie
+                                                </div>
+            
+                                                <div class="singleReward">
+                                                    <img src="./img/rate.png" alt=""> 10 Littie
+                                                </div>
+
+                                                <div class="singleReward">
+                                                    <img src="./img/send.png" alt=""> 15 Litties
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="flex justify-between items-center">
+                                            <h4>Ipad Pro 2025</h4>
+                                            <p class="remaining">
+                                                <i class="fa fa-clock"></i> 4.4k Remaining
+                                            </p>
+                                        </div>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="singleOffer">
+                                <video width="100%" height="100%" autoplay muted loop>
+                                    <source src="./img/apple-watch.mp4" type="video/mp4">
+                                    <source src="./img/apple-watch.mp4" type="video/ogg">
+                                    Your browser does not support the video tag.
+                                </video>
+
+                                <div class="bottomPart">
+                                    <div class="text">
+
+                                        <div class="firstSection">
+                                            <div class="rewards">
+                                                <div class="singleReward">
+                                                    <img src="./img/view.png" alt=""> 1 Littie
+                                                </div>
+            
+                                                <div class="singleReward">
+                                                    <img src="./img/like.png" alt=""> 2 Litties
+                                                </div>
+            
+                                                <div class="singleReward">
+                                                    <img src="./img/comment.png" alt=""> 5 Litties
+                                                </div>
+            
+                                                <div class="singleReward">
+                                                    <img src="./img/rate.png" alt=""> 10 Litties
+                                                </div>
+
+                                                <div class="singleReward">
+                                                    <img src="./img/send.png" alt=""> 15 Litties
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="flex justify-between items-center">
+                                            <h4>Apple Watch Series 10</h4>
+                                            <p class="remaining">
+                                                <i class="fa fa-clock"></i> 4.4k Remaining
+                                            </p>
+                                        </div>
+                                        
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="singleOffer">
+                                <img src="./img/offer2.png" class="w-full" alt="">
+
+                                <div class="bottomPart">
+                                    <div class="text">
+
+                                        <div class="firstSection flex justify-between items-center">
+                                            
+                                            <div class="rewards">
+                                                <div class="singleReward">
+                                                    <img src="./img/view.png" alt=""> 1 Littie
+                                                </div>
+            
+                                                <div class="singleReward">
+                                                    <img src="./img/like.png" alt=""> 2 Littie
+                                                </div>
+            
+                                                <div class="singleReward">
+                                                    <img src="./img/comment.png" alt=""> 5 Littie
+                                                </div>
+            
+                                                <div class="singleReward">
+                                                    <img src="./img/rate.png" alt=""> 10 Littie
+                                                </div>
+
+                                                <div class="singleReward">
+                                                    <img src="./img/send.png" alt=""> 15 Litties
+                                                </div>
+                                            </div>
+
+                                        </div>
+
+                                        <div class="flex justify-between items-center">
+                                            <h4>Ipad Pro 2025</h4>
+                                            <p class="remaining">
+                                                <i class="fa fa-clock"></i> 4.4k Remaining
+                                            </p>
+                                        </div>
+                                        
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <a href="refer.html">
+                    <img src="./img/refer3.png" class="w-full mb-4" alt="" />
+                </a>
+
+
+               
+
+
+
+                <div id="servicesListWrapper" class="mb-4">
+                    <div class="offerItems">
+
+                        <div class="owl-carousel owl-theme" id="offerCarousel3">
+                            <div class="singleOffer">
+                                <img src="./img/ai-slider.png" class="w-full" alt="">
+                            </div>
+
+                            <div class="singleOffer">
+                                <img src="./img/ai-slider-1.png" class="w-full" alt="">
+                            </div>
+
+                            <div class="singleOffer">
+                                <img src="./img/ai-slider-2.png" class="w-full" alt="">
+                            </div>
+
+                            <div class="singleOffer">
+                                <img src="./img/ai-slider-3.png" class="w-full" alt="">
+                            </div>
+
+                            <div class="singleOffer">
+                                <img src="./img/ai-slider-4.png" class="w-full" alt="">
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="rewardWrapper mb-6">
+                    
+
+                    <!-- Daily Rewards Carousel Container -->
+                    <div class="winnDailyRewards reward-slide-1">
+                        <h5>Win a AED 500 <br> Yacht Trip Gift Card!</h5>
+                        <p class="text-sm mb-2">Claim Daily Rewards in the next 7 days and earn an entry into Prize
+                            Draw each day!</p>
+                        <p class="text-sm mb-0">1 Lucky winner will get a <br> $ 500 Yacht Trip Gift Card!</p>
+                    </div>
+
+                    <div class="dailyCheckins">
+                        <div class="singleCheckins">
+                            <i class="fa-regular fa-calendar-days text-warning"></i>
+                            <span>
+                                Daily
+                                <small class="text-sm">Checkin</small>
+                            </span>
+                        </div>
+
+                        <div class="singleCheckins">
+                            <i class="fa-regular fa-clock text-success"></i>
+                            <span>
+                                <small class="text-sm">Time left</small>
+                                <div id="dayEndTimer">09:10:30</div>
+                            </span>
+                        </div>
+
+                        <a href="reward">
+                            <button class="btn btn-accent" id="claimBtn" type="button">Claim</button>
+                        </a>
+                    </div>
+
+                    <div class="daysChecked">
+                        <ul>
+                            <li class="checked"> <span><i class="fa fa-check"></i></span> <small>Day 1</small></li>
+
+                            <li class="current"> <span>5</span> <small>Day 2</small></li>
+                            <li> <span>10</span> <small>Day 3</small></li>
+                            <li> <span>10</span> <small>Day 4</small></li>
+                            <li> <span>15</span> <small>Day 5</small></li>
+                            <li><span>15</span> <small>Day 6</small></li>
+                            <li><span>20</span> <small>Day 7</small></li>
+                        </ul>
+
+                        <div class="flex getReminder mt-4">
+                            <p>Check in reminder</p>
+
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="enableReminder"
+                                    checked>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dailyRewardList">
+                        <h5>Smart Rewards</h5>
+
+                        <div id="servicesListWrapper">
+                            <div class="owl-carousel owl-theme" id="dailyRewards">
+                                <a href="reward.html">
+                                    <div class="dailyRewardsSingle">
+                                        <img src="./img/reward1.png" class="w-full" alt="" />
+
+                                        <h5>Spin & Win</h5>
+                                        <button class="btn btn-accent" type="button">Spin</button>
+                                    </div>
+                                </a>
+
+                                <a href="slot-machine.html">
+                                    <div class="dailyRewardsSingle">
+                                        <img src="./img/reward2.png" class="w-full" alt="" />
+
+                                        <h5>Win a Smart Watch</h5>
+                                        <button class="btn btn-accent" type="button">Play</button>
+                                    </div>
+                                </a>
+
+                                <a href="water-intake.html">
+                                    <div class="dailyRewardsSingle">
+                                        <img src="./img/reward3.png" class="w-full" alt="" />
+
+                                        <h5>Water Goals</h5>
+                                        <button class="btn btn-accent" type="button">Start</button>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+
+
+                <div class="insurenceBox card mb-6">
+                    <div class="left">
+                        <h5>Protection in your hands Insurance</h5>
+                        <p>Start your liberte life insurance up to 100k coverage!</p>
+                        <button class="btn btn-primary" type="button">Get Insured</button>
+                    </div>
+                    <img src="./img/investment1.png" alt="">
+                </div>
+
+
+                <div class="promoSection mb-6" id="servicesListWrapper">
+                    <div class="owl-carousel owl-theme" id="promoCarousel">
+                        <a href="restaurants.html">
+                            <img src="./img/promo1.png" alt="">
+                        </a>
+                        <a href="apple-watch.html">
+                            <img src="./img/promo2.png" alt="">
+                        </a>
+                        <a href="restaurants.html">
+                            <img src="./img/promo1.png" alt="">
+                        </a>
+                        <a href="apple-watch.html">
+                            <img src="./img/promo2.png" alt="">
+                        </a>
+                    </div>
+                </div>
+
+                <div class="socialList card mb-6">
+                    <div class="left">
+                        <h5>Earn by being engaged</h5>
+                        <p>Earn 10 Liberté coins by following one social media channel!</p>
+                        <ul>
+                            <li>
+                                <a href="https://www.facebook.com/PliberteOfficial" class="fa-brands fa-facebook-f" target="_blank"></a>
+                            </li>
+                            <li>
+                                <a href="https://www.instagram.com/projectliberteofficial/ 
+                                " class="fa-brands fa-instagram" target="_blank"></a>
+                            </li>
+                            <li>
+                                <a href="https://www.tiktok.com/@projectliberteofficial 
+                                " class="fa-brands fa-tiktok" target="_blank"></a>
+                            </li>
+                            <li>
+                                <a href="https://twitter.com/projectliberteofficial 
+                                " class="fa-brands fa-twitter" target="_blank"></a>
+                            </li>
+                            <li>
+                                <a href="https://discord.gg/ACBFk6MwK6 " class="fa-brands fa-discord" target="_blank"></a>
+                            </li>
+                        </ul>
+                    </div>
+                    <img src="./img/social-.png" alt="">
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <div class="bottom-nav">
+            <a href="home.html" class="nav-item active">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="listing.html" class="nav-item">
+                <i class="fa-solid fa-list"></i>
+                <span>Listing</span>
+            </a>
+
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-walking"></i>
+                <span>Walk</span>
+            </a>
+
+            <a href="deals.html" class="nav-item">
+                <i class="fa-solid fa-fire"></i>
+                <span>Deals</span>
+            </a>
+
+            <a href="wallet.html" class="nav-item">
+                <i class="fas fa-wallet"></i>
+                <span>Wallet</span>
+            </a>
+
+        </div>
+
+
+    </div>
+
+    <script>
+        $(document).ready(function () {
+
+            setTimeout(() => {
+                $('#splash-screen').hide();
+            }, 2000);
+
+            // Initialize Winner Daily Rewards Carousel
+            $('#winnDailyRewardsCarousel').owlCarousel({
+                items: 1,
+                loop: true,
+                autoplay: false,
+                autoplayTimeout: 4000,
+                smartSpeed: 2000,
+                nav: false,
+                dots: false,
+                smartSpeed: 600,
+                responsive: {
+                    0: {
+                        nav: false,
+                        dots: false
+                    },
+                    768: {
+                        nav: false,
+                        dots: false
+                    }
+                }
+            });
+
+
+            $('#rewardCarousel').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: false,
+                autoplay: true,
+                autoplayTimeout: 4000,
+                smartSpeed: 2000,
+                responsive: {
+                    0: {
+                        items: 1.7
+                    },
+                    600: {
+                        items: 1.7
+                    },
+                    1000: {
+                        items: 1.7
+                    }
+                }
+            });
+
+
+            $('#dailyRewards').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: true,
+                autoplayTimeout: 4000,
+                smartSpeed: 2000,
+                responsive: {
+                    0: {
+                        items: 2.4
+                    },
+                    600: {
+                        items: 2.4
+                    },
+                    1000: {
+                        items: 2.4
+                    }
+                }
+            });
+
+            $('#dailyRewards2').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: true,
+                autoplayTimeout: 4000,
+                smartSpeed: 2000,
+                responsive: {
+                    0: {
+                        items: 2.4
+                    },
+                    600: {
+                        items: 2.4
+                    },
+                    1000: {
+                        items: 2.4
+                    }
+                }
+            });
+
+
+            $('#offerCarousel').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: false,
+                autoplayTimeout: 4000,
+                smartSpeed: 2000,
+                responsive: {
+                    0: {
+                        items: 1.1
+                    },
+                    600: {
+                        items: 1.1
+                    },
+                    1000: {
+                        items: 1.1
+                    }
+                }
+            });
+
+
+            $('#offerCarousel2').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: false,
+                autoplayTimeout: 4000,
+                smartSpeed: 2000,
+                responsive: {
+                    0: {
+                        items: 1.1
+                    },
+                    600: {
+                        items: 1.1
+                    },
+                    1000: {
+                        items: 1.1
+                    }
+                }
+            });
+
+
+            $('#offerCarousel3').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: false,
+                autoplayTimeout: 4000,
+                smartSpeed: 2000,
+                responsive: {
+                    0: {
+                        items: 1.1
+                    },
+                    600: {
+                        items: 1.1
+                    },
+                    1000: {
+                        items: 1.1
+                    }
+                }
+            });
+
+
+            $('#promoCarousel').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: false,
+                autoplayTimeout: 4000,
+                smartSpeed: 2000,
+                responsive: {
+                    0: {
+                        items: 2.2
+                    },
+                    600: {
+                        items: 2.2
+                    },
+                    1000: {
+                        items: 2.2
+                    }
+                }
+            });
+
+
+
+            $('#communityChallenges').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: true,
+                autoplayTimeout: 4000,
+                smartSpeed: 2000,
+                responsive: {
+                    0: {
+                        items: 1
+                    },
+                    600: {
+                        items: 1
+                    },
+                    1000: {
+                        items: 1
+                    }
+                }
+            });
+
+
+        });
+
+
+
+        $(function () {
+            let claimAutoCloseTimer = null;
+
+            // Make clicked day "current"
+            $('.daysChecked ul').on('click', 'li', function () {
+                $('.daysChecked li').removeClass('current');
+                $(this).addClass('current');
+            });
+
+            // Claim button -> set header .active (3s) + open modal (auto-close in 3s)
+            $('#claimBtn').on('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const $current = $('.daysChecked li.current');
+                if (!$current.length) return;
+
+                // header active for 3s
+                const $header = $('.header');
+                $header.addClass('active');
+                setTimeout(() => $header.removeClass('active'), 3000);
+
+                // fill modal content
+                const points = parseInt($current.find('span').first().text().trim(), 10) || 0;
+                const dayLabel = $current.find('small').first().text().trim() || 'Selected Day';
+                $('#claimPoints').text(points);
+                $('#claimDayLabel').text(dayLabel);
+
+                openClaimModal(); // also triggers coin flight (hooked below)
+            });
+
+
+            // Close via ✕, Cancel, or backdrop
+            $(document).on('click', '[data-dismiss="claim-modal"]', function () {
+                closeClaimModal();
+            });
+
+            // ESC key
+            $(document).on('keydown', function (e) {
+                if (e.key === 'Escape' && $('#claimModal').hasClass('is-open')) {
+                    closeClaimModal();
+                }
+            });
+
+            // Modal open/close
+            window.openClaimModal = function () {
+                clearTimeout(claimAutoCloseTimer);
+                $('#claimModal').addClass('is-open').attr('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+
+                // launch flying coins toward wallet
+                flyCoinsToWallet();
+
+                // auto-close after 3s
+                claimAutoCloseTimer = setTimeout(closeClaimModal, 3000);
+            };
+
+            window.closeClaimModal = function () {
+                clearTimeout(claimAutoCloseTimer);
+                $('#claimModal').removeClass('is-open').attr('aria-hidden', 'true');
+                document.body.style.overflow = '';
+            };
+
+            // ---- Coins flight utility ----
+            // ---- Coins flight utility (smooth, 2.5s) ----
+            function flyCoinsToWallet(options = {}) {
+                const {
+                    startEl = document.querySelector('#claimModal .claim-modal__dialog'),
+                        endEl = document.querySelector('.wallet-ico') || document.querySelector('.coin'),
+                        count = 12,
+                        maxScatter = 70, // initial scatter radius (px)
+                        duration = 2500, // <-- smooth 2.5s total travel time
+                        spreadDelay = 400 // stagger coin launches (ms)
+                } = options;
+
+                if (!startEl || !endEl) return;
+
+                const startRect = startEl.getBoundingClientRect();
+                const endRect = endEl.getBoundingClientRect();
+
+                const startX = startRect.left + startRect.width / 2;
+                const startY = startRect.top + startRect.height / 2;
+                const endX = endRect.left + endRect.width / 2;
+                const endY = endRect.top + endRect.height / 2;
+
+                for (let i = 0; i < count; i++) {
+                    const coin = document.createElement('span');
+                    coin.className = 'flying-coin';
+                    document.body.appendChild(coin);
+
+                    // Randomized start scatter
+                    const angle = Math.random() * Math.PI * 2;
+                    const r = Math.random() * maxScatter;
+                    const sx = startX + Math.cos(angle) * r;
+                    const sy = startY + Math.sin(angle) * r;
+
+                    coin.style.left = sx + 'px';
+                    coin.style.top = sy + 'px';
+
+                    // Vector to destination
+                    const dx = endX - sx;
+                    const dy = endY - sy;
+
+                    // Per-coin stagger
+                    const delay = Math.random() * spreadDelay;
+
+                    // Build a curved mid control point:
+                    // - halfway along the path
+                    // - with upward lift
+                    // - with small lateral offset for organic arcs
+                    const halfX = sx + dx * 0.5;
+                    const halfY = sy + dy * 0.5;
+
+                    // Perpendicular unit vector to (dx, dy)
+                    const len = Math.hypot(dx, dy) || 1;
+                    const ux = -dy / len; // perp x
+                    const uy = dx / len; // perp y
+
+                    const lateral = (Math.random() * 60 - 30); // -30..30 px sideways
+                    const lift = 80 + Math.random() * 70; // 80..150 px upward
+
+                    const midX = halfX + ux * lateral;
+                    const midY = halfY - lift; // minus = up
+
+                    // If WAAPI is available, animate with keyframes for extra smoothness
+                    const supportsWAAPI = typeof coin.animate === 'function';
+
+                    if (supportsWAAPI) {
+                        // small pop-in before flight so coins don't teleport
+                        coin.animate(
+                            [{
+                                    transform: 'translate(-50%, -50%) scale(0.9)',
+                                    opacity: 0.0,
+                                    offset: 0
+                                },
+                                {
+                                    transform: 'translate(-50%, -50%) scale(1.05)',
+                                    opacity: 1.0,
+                                    offset: 0.12
+                                }
+                            ], {
+                                duration: 220,
+                                easing: 'cubic-bezier(.2,.6,.2,1)',
+                                delay
+                            }
+                        );
+
+                        const flight = coin.animate(
+                            [{
+                                    transform: `translate(calc(-50% + ${sx - sx}px), calc(-50% + ${sy - sy}px)) scale(1)`,
+                                    opacity: 1,
+                                    offset: 0
+                                },
+                                {
+                                    transform: `translate(calc(-50% + ${midX - sx}px), calc(-50% + ${midY - sy}px)) scale(1.07)`,
+                                    opacity: 1,
+                                    offset: 0.6
+                                },
+                                {
+                                    transform: `translate(calc(-50% + ${endX - sx}px), calc(-50% + ${endY - sy}px)) scale(0.8)`,
+                                    opacity: 0.95,
+                                    offset: 1
+                                }
+                            ], {
+                                duration, // 2.5s smooth flight
+                                easing: 'cubic-bezier(.22,.72,.12,1)', // creamy ease
+                                delay, // per-coin stagger
+                                fill: 'forwards'
+                            }
+                        );
+
+                        flight.onfinish = () => {
+                            coin.remove();
+                            // gentle wallet pulse for the last few coins
+                            if (i >= count - 3) {
+                                endEl.classList.add('wallet-pulse');
+                                setTimeout(() => endEl.classList.remove('wallet-pulse'), 600);
+                            }
+                        };
+                    } else {
+                        // Fallback: CSS transitions (still set to 2.5s)
+                        coin.style.transition =
+                            `transform ${duration}ms cubic-bezier(.22,.72,.12,1), opacity ${duration}ms ease ${delay}ms`;
+                        // set start position immediately
+                        coin.style.transform = 'translate(-50%, -50%) scale(1)';
+                        coin.style.opacity = '1';
+
+                        // next frame -> set end transform along a lifted arc approximation
+                        requestAnimationFrame(() => {
+                            // animate to mid first (optional). Simpler fallback: go straight to end with lift baked into Y.
+                            coin.style.transform =
+                                `translate(calc(-50% + ${endX - sx}px), calc(-50% + ${endY - sy - lift * 0.4}px)) scale(0.8)`;
+                            coin.style.opacity = '0.95';
+                        });
+
+                        setTimeout(() => {
+                            coin.remove();
+                            if (i >= count - 3) {
+                                endEl.classList.add('wallet-pulse');
+                                setTimeout(() => endEl.classList.remove('wallet-pulse'), 600);
+                            }
+                        }, delay + duration + 50);
+                    }
+                }
+            }
+
+
+        });
+
+
+        const toggleBtn = document.getElementById('toggleView');
+        const servicesList = document.getElementById('servicesList');
+
+        toggleBtn.addEventListener('click', () => {
+            servicesList.classList.toggle('show-all');
+            toggleBtn.textContent = servicesList.classList.contains('show-all') ?
+                'View Less' :
+                'View All';
+        });
+
+
+        (function () {
+  // 1) Content per feature (icon + bullets + optional tagline)
+  const FEATURE_CONTENT = {
+    'Job Portal': {
+      icon: './img/job.png',
+      tagline: 'Master the art of talent acquisition with Liberte ATS.',
+      features: [
+        'Smart job matching & recommendations',
+        'One-click application & resume parse',
+        'In-app interviews & scheduling',
+        'ATS pipeline with status tracking'
+      ]
+    },
+    'Freelance': {
+      icon: './img/freelancer.png',
+      tagline: 'Find gigs, manage clients, get paid—fast.',
+      features: [
+        'Gig marketplace with escrow',
+        'Portfolio & rating system',
+        'Proposal templates & contracts',
+        'Time tracking & invoices'
+      ]
+    },
+    'Stocks': {
+      icon: './img/stock-market.png',
+      tagline: 'Track, learn, and simulate trades safely.',
+      features: [
+        'Realtime watchlists & alerts',
+        'Paper trading simulator',
+        'Curated learn modules',
+        'Insights & market news'
+      ]
+    },
+    'NFT': {
+      icon: './img/nft.png',
+      tagline: 'Collect and showcase eco-impact NFTs.',
+      features: [
+        'Wallet connect & profiles',
+        'Launchpad for drops',
+        'On-chain proof of impact',
+        'Social gallery & sharing'
+      ]
+    },
+    'Life Insurance': {
+      icon: './img/life-insurance.png',
+      tagline: 'Protection that grows with your goals.',
+      features: [
+        'Instant quotes & comparisons',
+        'Smart needs calculator',
+        'Digital KYC onboarding',
+        'Claims status tracking'
+      ]
+    },
+    'Buy & Sell': {
+      icon: './img/buy-and-sell.png',
+      tagline: 'A safe, local marketplace for the community.',
+      features: [
+        'Verified profiles & chat',
+        'Meet-up safety prompts',
+        'Price guidance & escrow',
+        'Pickup / delivery options'
+      ]
+    },
+    'Social Media': {
+      icon: './img/social-media.png',
+      tagline: 'Earn by being engaged—share your impact.',
+      features: [
+        'Shorts, posts & challenges',
+        'Creator rewards & tiers',
+        'Community moderation tools',
+        'Link-in-bio profile'
+      ]
+    }
+  };
+
+  const modal   = document.getElementById('featureModal');
+  const dialog  = modal.querySelector('.c-modal__dialog');
+  const titleEl = document.getElementById('featureTitle');           // right-card title
+  const iconEl  = document.getElementById('featureIcon');            // right-card icon
+  const listEl  = modal.querySelector('.amazingFeatures ul');        // bullets
+  const subText = modal.querySelector('.subText');                   // tagline under hero
+  const subLine = modal.querySelector('.neo-sub');                   // hero subline
+  let lastFocusedEl = null;
+
+  // Ensure hidden by default even if HTML has is-open
+  document.addEventListener('DOMContentLoaded', () => {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+  });
+
+  function renderBullets(items = []) {
+    listEl.innerHTML = items.map(t => `<li>${t}</li>`).join('');
+  }
+
+  function openModal(label) {
+    lastFocusedEl = document.activeElement;
+
+    // Pull content for clicked feature
+    const data = FEATURE_CONTENT[label] || {};
+    titleEl.textContent = label || 'Feature';
+    iconEl.src = data.icon || '';
+    iconEl.alt = label ? `${label} icon` : 'Feature icon';
+
+    // Texts
+    subText.textContent = data.tagline || 'More details coming soon.';
+    subLine.innerHTML = `This feature will launch in <b>Phase 2</b>`; // keep your hero message
+
+    renderBullets(data.features || ['Coming soon']);
+
+    // Show modal
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    dialog.focus();
+
+    // handlers
+    document.addEventListener('keydown', onKeydown);
+    document.addEventListener('focus', trapFocus, true);
+  }
+
+  function closeModal() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    document.removeEventListener('keydown', onKeydown);
+    document.removeEventListener('focus', trapFocus, true);
+    if (lastFocusedEl?.focus) lastFocusedEl.focus();
+  }
+
+  function onKeydown(e) {
+    if (e.key === 'Escape') { e.preventDefault(); closeModal(); }
+    if (e.key === 'Tab') {
+      const focusables = dialog.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])');
+      if (!focusables.length) return;
+      const first = focusables[0], last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  }
+  function trapFocus(e) {
+    if (!modal.classList.contains('is-open')) return;
+    if (!dialog.contains(e.target)) { e.stopPropagation(); dialog.focus(); }
+  }
+
+  // Close on backdrop / X / any [data-close]
+  modal.addEventListener('click', (e) => {
+    if (e.target.matches('[data-close]')) closeModal();
+  });
+
+  // Click handler for tiles WITHOUT <a> (upcoming)
+  document.addEventListener('click', (e) => {
+    const tile = e.target.closest('#servicesList .singleService');
+    if (!tile) return;
+    if (tile.querySelector('a')) return; // let linked tiles navigate
+    const label = (tile.querySelector('small')?.textContent || '').trim();
+    if (!FEATURE_CONTENT[label]) return; // only for upcoming ones
+    openModal(label);
+  });
+
+  // Optional: “Notify Me” micro-feedback
+  document.addEventListener('click', (e) => {
+    if (e.target && e.target.id === 'notifyBtn') {
+      e.target.textContent = 'We’ll notify you ✅';
+      e.target.disabled = true;
+      setTimeout(() => modal.querySelector('[data-close]')?.click(), 900);
+    }
+  });
+})();
+
+
+
+(function(){
+  const modal  = document.getElementById('insuranceModal');
+  const dialog = modal.querySelector('.c-modal__dialog');
+  let lastFocus = null;
+
+  // keep hidden by default
+  document.addEventListener('DOMContentLoaded', () => {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden','true');
+  });
+
+  function openInsuranceModal(){
+    lastFocus = document.activeElement;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    dialog.focus();
+    document.addEventListener('keydown', onKeydown);
+  }
+  function closeInsuranceModal(){
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    document.removeEventListener('keydown', onKeydown);
+    if(lastFocus?.focus) lastFocus.focus();
+  }
+  function onKeydown(e){
+    if(e.key === 'Escape') { e.preventDefault(); closeInsuranceModal(); }
+  }
+
+  // close on backdrop / buttons with data-close
+  modal.addEventListener('click', (e) => {
+    if (e.target.matches('[data-close]')) closeInsuranceModal();
+  });
+
+  // trigger: the card with class "insurenceBox"
+  const insuranceCard = document.querySelector('.insurenceBox');
+  if (insuranceCard){
+    insuranceCard.style.cursor = 'pointer';
+    insuranceCard.addEventListener('click', openInsuranceModal);
+  }
+})();
+
+    </script>
+
+
+</body>
+
+</html>

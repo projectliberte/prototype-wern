@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Liberté - Walk, Earn, Refer & Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v6.7.2/css/pro.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/details.css">
+
+    <script>
+        $(document).ready(function () {
+            const savedTheme = localStorage.getItem('lightMode');
+            const isLightMode = savedTheme === 'true';
+
+            // Apply saved theme on page load
+            if (isLightMode) {
+                $('.app-container').addClass('light');
+                $('#modeSwitcher').prop('checked', true);
+            } else {
+                $('.app-container').removeClass('light');
+                $('#modeSwitcher').prop('checked', false);
+            }
+
+            // Handle mode switcher toggle
+            $('#modeSwitcher').on('change', function () {
+                const isChecked = $(this).is(':checked');
+
+                if (isChecked) {
+                    // Switch to light mode
+                    $('.app-container').addClass('light');
+                    localStorage.setItem('lightMode', 'true');
+                } else {
+                    // Switch to dark mode
+                    $('.app-container').removeClass('light');
+                    localStorage.setItem('lightMode', 'false');
+                }
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const userBtn = document.getElementById("user");
+            const userMenu = document.getElementById("userMenu");
+
+            userBtn.addEventListener("click", function (e) {
+                e.stopPropagation(); // Prevent click from reaching body
+                userMenu.classList.toggle("active");
+            });
+
+            // Close menu when clicking outside
+            document.body.addEventListener("click", function () {
+                userMenu.classList.remove("active");
+            });
+
+            // Prevent closing when clicking inside the menu
+            userMenu.addEventListener("click", function (e) {
+                e.stopPropagation();
+            });
+        });
+
+ 
+    </script>
+
+</head>
+
+<body>
+    <div class="app-container">
+
+        <div class="screen">
+
+            <div class="header" style="background: transparent !important;">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h5 class="logo mb-0">
+                            <img src="./img/wern-logo.svg" alt="">
+                            WERN
+                        </h5>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <a href="wallet">
+                            <span class="coin">
+
+                                <i class="fas fa-wallet wallet-ico"></i> 511 ₿
+                                <!-- <small>Litties</small> -->
+                            </span>
+                        </a>
+
+                        <a href="notification.html">
+                            <button class="btn-icon btn-ghost" type="button">
+                                <i class="fas fa-bell"></i>
+                            </button>
+                        </a>
+
+
+                        <div class="dropdown">
+                            <div class="rounded-full flex items-center justify-center loggedUser" id="user">
+                                <img src="./img/user-img.webp" class="profile-pic" alt="">
+                            </div>
+
+                            <div class="moreMenu" id="userMenu">
+                                <a href="profile.html">Profile</a>
+                                <a href="refer.html">Refer & Earn</a>
+                                <a href="community.html">Community</a>
+                               <a href="safety.html">Safety</a>
+                                <a href="corporate-benefits.html">Corporate Benefits</a>
+                                <a href="onboard.html">Logout</a>
+
+                                <li>
+                                    <div class="form-check form-switch">
+                                        <input class="form-check-input" type="checkbox" role="switch" id="modeSwitcher">
+                                        Light Mode
+                                    </div>
+                                </li>
+                            </div>
+
+
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="productDetails p-4">
+
+                <div class="topArea flex items-center justify-between mb-4">
+                    <button class="btn btn-primary" type="button">AED.2657 <del>AED.3657</del> </button>
+                    <div class="flex items-center gap-2">
+                        <span>-50%</span>
+
+                        <i class="fa-regular fa-share-nodes"></i>
+                    </div>
+                </div>
+
+                <div class="owl-carousel owl-theme" id="productImages">
+                    <div class="singleImage">
+                        <img src="https://png.pngtree.com/png-clipart/20250518/original/pngtree-elegant-yellow-summer-dress-with-flared-skirt-on-transparent-background-png-image_21019819.png" alt="">
+                        <h2 class="overlayText">Namshi</h2>
+
+                        <i class="fa fa-lock" id="locked"></i>
+                    </div>
+                </div>
+
+
+                <div class="giftBox">
+                    <small>Namshi Yello Dress <img src="./img/gift.png" alt=""> </small>
+                </div>
+                
+
+                <div class="mb-4 mt-4">
+                    <div class="flex justify-between text-sm mb-2 progress">
+                        <span> <small> <i class="fa-solid fa-shoe-prints"></i> Walk 2000 Steps to Unlock</small> <small> <i class="fa fa-clock"></i> 20 Hours Left</small> </span>
+                        <span>3 Items Left</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 70%"></div>
+                    </div>
+                </div>
+
+
+<h2>Balloon Sleeves Dress</h2>
+<p> Shop the latest Namshi Balloon Sleeves Dress — a stylish full-length outfit with a flattering waist tie and elegant balloon sleeves. Perfect for both casual outings and special occasions. </p>
+
+
+                <h6 class="colors">
+                    Choose your colour 
+
+                    <span>
+                        <small><i class="fa-solid fa-circle" style="color:white;border:1px solid #ddd"></i> White</small>
+                        <small><i class="fa-solid fa-circle" style="color:black"></i> Black</small>
+                    </span>
+                </h6>
+
+                <div class="meta">
+                    <div class="box">
+                        2.3k <img src="./img/view.png" alt="">
+                    </div>
+
+                    <div class="box">
+                        1.3k <img src="./img/like.png" alt="">
+                    </div>
+
+                    <div class="box">
+                        2.4k <img src="./img/comment.png" alt="">
+                    </div>
+
+                    <div class="box">
+                        4.9 <img src="./img/rate.png" alt="">
+                    </div>
+                </div>
+
+
+                <div class="policies card mb-4">
+                    <div class="singlePolicies">
+                        <img src="./img/warranty.png" alt="">
+                        <p class="text-sm">1 Year <br>
+                            Warranty</p>
+                    </div>
+                    <div class="singlePolicies">
+                        <img src="./img/replacement.png" alt="">
+                        <p class="text-sm">7 Day <br>
+                            Replacement</p>
+                    </div>
+
+                    <div class="singlePolicies">
+                        <img src="./img/shipping.png" alt="">
+                        <p class="text-sm">Free <br>
+                            Shipping</p>
+                    </div>
+                </div>
+
+
+                <div class="companyDetails card flex items-center justify-between">
+                    <div class="left">
+                        <p>Company Name</p>
+                        <img src="https://wp.logos-download.com/wp-content/uploads/2019/11/Namshi_Logo.png?dl"  class="companyLogo" alt="">
+                    </div>
+                    <div class="right">
+                        <span class="rating"><i class="fa fa-star"></i> 4.9</span>
+
+                        <span class="soldItmes">200+ Unit Sold</span>
+                    </div>
+                </div>
+
+
+
+                <!-- Tabs -->
+                <div class="productTabs mt-8" id="productTabs">
+                    <div class="tab-header" role="tablist" aria-label="Product details">
+                    <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-desc" id="tab-desc-btn">
+                        Description
+                    </button>
+                    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-spec" id="tab-spec-btn">
+                        Specification
+                    </button>
+                    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-rev" id="tab-rev-btn">
+                        Reviews
+                    </button>
+                    </div>
+                
+                    <div class="tab-panels">
+                    <!-- Description -->
+<section class="tab-panel active" id="tab-desc" role="tabpanel" aria-labelledby="tab-desc-btn" tabindex="0">
+    <h5 class="mt-0">Namshi Balloon Sleeves Dress</h5>
+    <p>Designed in a premium polyester blend, this mustard-yellow dress combines comfort with elegance. The flowing silhouette and waist belt give a flattering fit while keeping it versatile for multiple occasions.</p>
+    
+    <h6>Product Highlights</h6>
+    <p>- Color: Mustard Yellow<br>
+       - Material: Premium polyester blend<br>
+       - Design: Balloon sleeves with waist belt<br>
+       - Length: Full-length dress<br>
+       - Fit: Relaxed and comfortable
+    </p>
+    
+    <h6>Price & Offer</h6>
+    <p><span style="text-decoration: line-through;">AED 299.00</span> <strong>AED 199.00</strong> (30% OFF)</p>
+    
+    <h6>Rewards</h6>
+    <p>Earn Litties on purchase:<br>
+       - 2 Littie 👍<br>
+       - 4 Littie 💙<br>
+       - 7 Littie 🌟<br>
+       - 12 Littie ✨
+    </p>
+    
+    <h6>Special Unlock</h6>
+    <p>Unlock this dress at <strong>2000 steps</strong> and get a chance for a daily free gift.</p>
+</section>
+                
+<!-- Specification -->
+<section class="tab-panel" id="tab-spec" role="tabpanel" aria-labelledby="tab-spec-btn" tabindex="0">
+    <ul class="spec-list">
+        <li><span>Brand</span><b>Namshi</b></li>
+        <li><span>Product</span><b>Balloon Sleeves Dress</b></li>
+        <li><span>Color</span><b>Mustard Yellow</b></li>
+        <li><span>Material</span><b>Premium Polyester Blend</b></li>
+        <li><span>Sleeves</span><b>Balloon Style</b></li>
+        <li><span>Fit</span><b>Relaxed with Waist Tie</b></li>
+        <li><span>Length</span><b>Full-Length</b></li>
+        <li><span>Available Sizes</span><b>S, M, L, XL</b></li>
+        <li><span>Warranty</span><b>7-Day Return Policy</b></li>
+    </ul>
+</section>
+
+<!-- Reviews -->
+<section class="tab-panel" id="tab-rev" role="tabpanel" aria-labelledby="tab-rev-btn" tabindex="0">
+    <div class="reviews-summary">
+        <div class="stars">
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-solid fa-star"></i>
+            <i class="fa-regular fa-star"></i>
+        </div>
+        <b>4.3 out of 5</b>
+        <small>3,540+ verified ratings</small>
+    </div>
+
+    <div class="review-card">
+        <div class="review-head">
+            <b>Sara</b>
+            <span class="stars sm">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                <i class="fa-regular fa-star"></i>
+            </span>
+        </div>
+        <p>Beautiful dress! The fabric feels premium, and the waist tie gives a very flattering shape. Perfect for dinner outings and office wear.</p>
+        <small class="muted">Verified Purchase · 4 days ago</small>
+    </div>
+
+    <div class="review-card">
+        <div class="review-head">
+            <b>Aisha</b>
+            <span class="stars sm">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                <i class="fa-solid fa-star"></i>
+            </span>
+        </div>
+        <p>I love it! True to size, very comfortable, and I received many compliments. Definitely worth the price after discount.</p>
+        <small class="muted">Verified Purchase · 1 week ago</small>
+    </div>
+
+    <button class="btn btn-primary full mt-3">Add Review</button>
+</section>
+
+                    </div>
+                </div>
+  
+
+
+                <div class="bannerForth mt-8">
+                    <div class="heading flex items-center justify-between">
+                        <h5>Related Product</h5>
+                        <p>
+                            <span>20x <img src="./img/co.png" alt=""></span>
+                            <a href="#">View All</a>
+                        </p>
+                    </div>
+
+                    <div id="servicesListWrapper">
+                        <div class="owl-carousel owl-theme brandsPromo4" id="brandsPromo4">
+                            <div class="singleBanner">
+                                <img src="./img/banner-9.png" alt="">
+                                <div class="card-body">
+                                    <h5>iPhone 16 Pro Max</h5>
+                                    <p>Start from <span>AED.5699</span> </p>
+                                </div>
+                            </div>
+
+                            <div class="singleBanner">
+                                <img src="./img/banner-10.png" alt="">
+                                <div class="card-body">
+                                    <h5>Smart Watch Ultra </h5>
+                                    <p>Start from <span>AED.1465</span> </p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+            </div>
+
+
+
+        </div>
+
+        <div class="bottom-nav">
+            <a href="home.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="listing.html" class="nav-item">
+                <i class="fa-solid fa-list"></i>
+                <span>Listing</span>
+            </a>
+
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-walking"></i>
+                <span>Walk</span>
+            </a>
+
+            <a href="deals.html" class="nav-item">
+                <i class="fa-solid fa-fire"></i>
+                <span>Deals</span>
+            </a>
+
+            <a href="wallet.html" class="nav-item">
+                <i class="fas fa-wallet"></i>
+                <span>Wallet</span>
+            </a>
+        </div>
+
+    </div>
+
+</body>
+
+<script>
+    
+    $('#productImages').owlCarousel({
+        loop:true,
+        margin:10,
+        nav:false,
+        dots:true,
+        autoplay:false,
+        responsive:{
+            0:{
+                items:1
+            },
+            600:{
+                items:1
+            },
+            1000:{
+                items:1
+            }
+        }
+    });
+
+
+
+    (function () {
+    const tabsWrap = document.getElementById('productTabs');
+    if (!tabsWrap) return;
+
+    const btns = tabsWrap.querySelectorAll('.tab-btn');
+    const panels = tabsWrap.querySelectorAll('.tab-panel');
+
+    function activate(idx) {
+      btns.forEach((b,i) => {
+        const active = i === idx;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      panels.forEach((p,i) => p.classList.toggle('active', i === idx));
+    }
+
+    btns.forEach((btn, i) => {
+      btn.addEventListener('click', () => activate(i));
+      // keyboard support
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') activate((i + 1) % btns.length);
+        if (e.key === 'ArrowLeft')  activate((i - 1 + btns.length) % btns.length);
+      });
+    });
+
+    // default: Description
+    activate(0);
+  })();
+
+
+  $('.brandsPromo4').owlCarousel({
+        loop: true,
+        margin: 15,
+        nav: false,
+        dots: true,
+        autoplay: false,
+        autoplayTimeout: 4000,
+        smartSpeed: 2000,
+        responsive: {
+            0: {
+                items: 2.3
+            },
+            600: {
+                items: 2.3
+            },
+            1000: {
+                items: 2.3
+            }
+        }
+    });
+
+</script>
+
+</html>

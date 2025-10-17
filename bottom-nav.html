@@ -1,0 +1,124 @@
+
+<!-- DEBUG-VIEW START 1 APPPATH/Views/Web/includes/header.php -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Liberté - Walk, Earn, Refer & Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v6.7.2/css/pro.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <!-- Add SweetAlert2 JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/walk.css">
+
+    <style>
+        .app-container.noBg{
+            background-position: 100% 150%;
+        }
+    </style>
+
+    <script>
+
+        $(document).ready(function() {
+            // Check localStorage for saved theme preference
+            const savedTheme = localStorage.getItem('lightMode');
+            const isLightMode = savedTheme === 'true';
+            
+            // Apply saved theme on page load
+            if (isLightMode) {
+                $('.app-container').addClass('light');
+                $('#modeSwitcher').prop('checked', true);
+            } else {
+                $('.app-container').removeClass('light');
+                $('#modeSwitcher').prop('checked', false);
+            }
+            
+            // Handle mode switcher toggle
+            $('#modeSwitcher').on('change', function() {
+                const isChecked = $(this).is(':checked');
+                
+                if (isChecked) {
+                    // Switch to light mode
+                    $('.app-container').addClass('light');
+                    localStorage.setItem('lightMode', 'true');
+                } else {
+                    // Switch to dark mode
+                    $('.app-container').removeClass('light');
+                    localStorage.setItem('lightMode', 'false');
+                }
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+        const userBtn = document.getElementById("user");
+        const userMenu = document.getElementById("userMenu");
+
+        userBtn.addEventListener("click", function (e) {
+            e.stopPropagation(); // Prevent click from reaching body
+            userMenu.classList.toggle("active");
+        });
+
+        // Close menu when clicking outside
+        document.body.addEventListener("click", function () {
+            userMenu.classList.remove("active");
+        });
+
+        // Prevent closing when clicking inside the menu
+        userMenu.addEventListener("click", function (e) {
+            e.stopPropagation();
+        });
+    });
+
+
+
+    </script>
+
+
+
+</head>
+
+<body>
+    <div class="bottom-nav">
+        <a href="home.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+    
+        <a href="listing.html" class="nav-item">
+            <i class="fa-solid fa-list"></i>
+            <span>Listing</span>
+        </a>
+    
+        <a href="index.html" class="nav-item active walk">
+            <img src="./img/walk.gif" alt="">
+            <span>Walk</span>
+        </a>
+      
+        <a href="deals.html" class="nav-item">
+            <i class="fa-solid fa-fire"></i>
+            <span>Deals</span>
+        </a>
+       
+        <a href="wallet.html" class="nav-item">
+            <i class="fas fa-wallet"></i>
+            <span>Wallet</span>
+        </a>
+    
+    </div>
+</body>
+</html>

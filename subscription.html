@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Liberté - Walk, Earn, Refer & Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v6.7.2/css/pro.min.css">   
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <!-- Add SweetAlert2 JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/subscription.css">
+
+    <script>
+        (function () {
+      const isLight = localStorage.getItem('lightMode') === 'true';
+      document.querySelector('.app-container')?.classList.toggle('light', isLight);
+    })();
+    
+    $(function () {
+      $("#includedHeader").load("header.html", function () {
+        // After header is in the DOM, sync the toggle
+        const isLight = localStorage.getItem('lightMode') === 'true';
+        $('.app-container').toggleClass('light', isLight);
+        $('#modeSwitcher').prop('checked', isLight);
+    
+        // Delegated handler (works even if header is reloaded later)
+        $(document).off('change.modeSwitcher')
+          .on('change.modeSwitcher', '#modeSwitcher', function () {
+            const on = this.checked;
+            $('.app-container').toggleClass('light', on);
+            localStorage.setItem('lightMode', on ? 'true' : 'false');
+          });
+    
+        // User menu toggle (delegated)
+        $(document).off('click.userBtn')
+          .on('click.userBtn', '#user', function (e) {
+            e.stopPropagation();
+            $('#userMenu').toggleClass('active');
+          });
+    
+        // Close on outside click
+        $(document).off('click.userMenuClose')
+          .on('click.userMenuClose', function () {
+            $('#userMenu').removeClass('active');
+          });
+    
+        // Keep clicks inside menu from bubbling
+        $(document).off('click.userMenuInside')
+          .on('click.userMenuInside', '#userMenu', function (e) {
+            e.stopPropagation();
+          });
+      });
+    });
+
+        function selectPlan(selectedCard) {
+            // Remove selected class from all cards
+            document.querySelectorAll('.plan-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked card
+            selectedCard.classList.add('selected');
+        }
+
+        function startFreeTrial() {
+            Swal.fire({
+                title: 'Start Free Trial?',
+                text: 'You will get 7 days free access to all premium features!',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#FFD700',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes, start trial!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire(
+                        'Trial Started!',
+                        'Your 7-day free trial has begun. Enjoy premium features!',
+                        'success'
+                    )
+                }
+            })
+        }
+
+        // Add interactive animations
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.plan-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    if (!this.classList.contains('selected')) {
+                        this.style.transform = 'translateY(-3px)';
+                        this.style.boxShadow = '0 8px 25px rgba(0,0,0,0.2)';
+                    }
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = 'none';
+                });
+            });
+        });
+    </script>
+
+</head>
+
+<body>
+    <div class="app-container">
+
+        <div id="dashboard-screen" class="screen">
+
+            <div id="includedHeader"></div>
+
+           <!-- Subscription Content (tabs version) -->
+            <div class="subscription-content">
+                <!-- Diamond / Lottie -->
+                <div class="diamond-icon">
+                <iframe src="https://lottie.host/embed/7e54700a-1441-4833-b766-f7bd855a628a/CWIc0fIc0O.lottie"></iframe>
+                <div class="sparkle sparkle1">✦</div>
+                <div class="sparkle sparkle2">✦</div>
+                </div>
+            
+                <!-- Title -->
+                <div class="title-text">
+                <div class="title-main">Upgrade Your Plan</div>
+                <div class="title-sub">7 day free trial</div>
+                </div>
+            
+                <!-- Plan Tabs -->
+                <div class="plan-tabs" role="tablist" aria-label="Plan selector">
+                <button class="plan-tab active" role="tab" aria-selected="true" data-target="#tab-free" data-plan="Free" data-price="$0">
+                    <span class="name">Free</span>
+                    <span class="price">$0</span>
+                </button>
+                <button class="plan-tab" role="tab" aria-selected="false" data-target="#tab-pro" data-plan="Pro" data-price="$5.99/yr">
+                    <span class="name">Pro</span>
+                    <span class="price">$5.99/yr</span>
+                </button>
+                <button class="plan-tab" role="tab" aria-selected="false" data-target="#tab-elite" data-plan="Elite" data-price="$11.99/yr">
+                    <span class="name">Elite</span>
+                    <span class="price">$11.99/yr</span>
+                </button>
+                </div>
+            
+                <!-- Tab Panels -->
+                <div class="tab-panels">
+                <!-- FREE -->
+                <div id="tab-free" class="tab-pane active" role="tabpanel">
+                    <div class="plan-card free">
+                    <div class="plan-name">Free <span class="tier">— Starter “Just Walk”</span></div>
+                    <div class="plan-tagline">Walk, earn Litties, start your impact.</div>
+                    <div class="plan-meta">
+                        <span class="pill"> <img src="./img/gift.png" alt=""> 1 Littie / 1,000 steps</span>
+                        <span class="pill"><img src="./img/gift.png" alt=""> Daily cap: 50 Litties</span>
+                        <span class="pill"><img src="./img/gift.png" alt=""> Ads supported</span>
+                    </div>
+                    <ul class="plan-features">
+                        <li>Basic safety pins & community challenges</li>
+                        <li>View-only social feed</li>
+                        <li>Basic environmental attribution (e.g., CO₂ offset)</li>
+                        <li>Simple impact badges (e.g., Eco Starter)</li>
+                        <li class="list-note">Occasional FREE digital “Mystery Box” for new users</li>
+                        <li class="list-note">Monthly “Spin-to-Win” with small perks</li>
+                    </ul>
+                    <div class="micro">Best for getting started.</div>
+                    </div>
+                </div>
+            
+                <!-- PRO -->
+                <div id="tab-pro" class="tab-pane" role="tabpanel">
+                    <div class="plan-card pro">
+                    <div class="badge-corner">POPULAR</div>
+                    <div class="plan-name">Pro <span class="tier">— Lifestyle + Impact Boost</span></div>
+                    <div class="plan-price">$5.99 <small>/ year</small></div>
+                    <div class="plan-tagline">More rewards, deeper insights, ad-free.</div>
+                    <div class="plan-meta">
+                        <span class="pill"><img src="./img/gift.png" alt=""> 1.5× reward multiplier</span>
+                        <span class="pill"><img src="./img/gift.png" alt=""> Daily cap: 100 Litties</span>
+                        <span class="pill"><img src="./img/gift.png" alt=""> Ad-free</span>
+                        <span class="pill"><img src="./img/gift.png" alt=""> Priority support</span>
+                    </div>
+                    <ul class="plan-features">
+                        <li>Interactive social map</li>
+                        <li>Full Carbon Footprint dashboard & eco-badges</li>
+                        <li>Personal analytics: trends, streaks & Impact Score</li>
+                        <li class="highlight">Monthly “Secret Box” drops (blind-box perks)</li>
+                        <li>Occasional “Buy 1 Get Mystery Free” challenge bonuses</li>
+                        <li>Access to Premium Challenges</li>
+                        <li>Safety Toolkit (weather alerts)</li>
+                    </ul>
+                    <div class="micro">Great value for everyday walkers who love surprises.</div>
+                    </div>
+                </div>
+            
+                <!-- ELITE -->
+                <div id="tab-elite" class="tab-pane" role="tabpanel">
+                    <div class="plan-card elite">
+                    <div class="plan-name">Elite <span class="tier">— Leader + Ambassador</span></div>
+                    <div class="plan-price">$11.99 <small>/ year</small></div>
+                    <div class="plan-tagline">Lead challenges, unlock pro-level perks & events.</div>
+                    <div class="plan-meta">
+                        <span class="pill"><img src="./img/gift.png" alt=""> 2× reward multiplier</span>
+                        <span class="pill"><img src="./img/gift.png" alt=""> Daily cap: 200 Litties</span>
+                        <span class="pill"><img src="./img/gift.png" alt=""> Create & host custom challenges</span>
+                    </div>
+                    <ul class="plan-features">
+                        <li>Exclusive Elite challenges & perks</li>
+                        <li>Personalized heatmaps; Carbon & Kindness Score comparisons (city-wide)</li>
+                        <li>Safety Beacon + SOS Mode</li>
+                        <li>Early access to new features</li>
+                        <li class="highlight">“Golden Mystery Box” limited series (digital + physical)</li>
+                        <li>Seasonal Event-Themed mystery packs</li>
+                        <li>Trade & gift mystery badges/packs with Elite members</li>
+                        <li>Ambassador fast-track & concierge support</li>
+                    </ul>
+                    <div class="micro">For power users, leaders, and brand collaborators.</div>
+                    </div>
+                </div>
+                </div>
+            
+                <!-- CTA + Trial -->
+                <button id="purchaseBtn" class="cta-button">
+                <i class="fas fa-bolt"></i> Purchase Pro — $5.99/yr
+                </button>
+            
+                <div style="text-align:center;">
+                <a href="#" class="compare-link" onclick="startFreeTrial()">Try Pro free for 7 days</a>
+                </div>
+            </div>
+  
+
+        </div>
+
+        <div class="bottom-nav">
+            <a href="home.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="listing.html" class="nav-item">
+                <i class="fa-solid fa-list"></i>
+                <span>Listing</span>
+            </a>
+
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-walking"></i>
+                <span>Walk</span>
+            </a>
+
+            <a href="deals.html" class="nav-item">
+                <i class="fa-solid fa-fire"></i>
+                <span>Deals</span>
+            </a>
+
+            <a href="wallet.html" class="nav-item">
+                <i class="fas fa-wallet"></i>
+                <span>Wallet</span>
+            </a>
+        </div>
+
+    </div>
+
+</body>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+    const tabs = document.querySelectorAll('.plan-tab');
+    const panels = document.querySelectorAll('.tab-pane');
+    const purchaseBtn = document.getElementById('purchaseBtn');
+
+    function setActive(tab){
+      // buttons
+      tabs.forEach(t => { t.classList.remove('active'); t.setAttribute('aria-selected','false'); });
+      tab.classList.add('active'); tab.setAttribute('aria-selected','true');
+
+      // panels
+      panels.forEach(p => p.classList.remove('active'));
+      const targetSel = tab.getAttribute('data-target');
+      const panel = document.querySelector(targetSel);
+      if(panel) panel.classList.add('active');
+
+      // CTA update
+      const planName = tab.getAttribute('data-plan');
+      const price = tab.getAttribute('data-price');
+      purchaseBtn.innerHTML = `<i class="fas fa-bolt"></i> Purchase ${planName} — ${price}`;
+      purchaseBtn.dataset.plan = planName;
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => setActive(tab));
+    });
+
+    // default active (Free)
+    setActive(document.querySelector('.plan-tab.active') || tabs[0]);
+
+    // Purchase handler (you can wire to your checkout)
+    purchaseBtn.addEventListener('click', () => {
+      const plan = purchaseBtn.dataset.plan || 'Pro';
+      Swal.fire({
+        title: `Purchase ${plan}?`,
+        text: 'Proceed to checkout',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#FFD700',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Continue'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          // TODO: redirect to your payment/plan route
+          // window.location.href = `/checkout?plan=${encodeURIComponent(plan.toLowerCase())}`;
+          Swal.fire('Great!', `${plan} selected. Redirecting to checkout...`, 'success');
+        }
+      });
+    });
+  });
+</script>
+
+</html>

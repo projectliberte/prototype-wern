@@ -1,0 +1,2052 @@
+
+<!-- DEBUG-VIEW START 1 APPPATH/Views/Web/includes/header.php -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Liberté - Walk, Earn, Refer & Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v6.7.2/css/pro.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <!-- Add SweetAlert2 JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/walk.css">
+
+
+    <script>
+        // Apply saved theme ASAP (before header loads)
+        (function () {
+          const isLight = localStorage.getItem('lightMode') === 'true';
+          document.querySelector('.app-container')?.classList.toggle('light', isLight);
+        })();
+        
+        $(function () {
+          $("#includedHeader").load("header.html", function () {
+            // After header is in the DOM, sync the toggle
+            const isLight = localStorage.getItem('lightMode') === 'true';
+            $('.app-container').toggleClass('light', isLight);
+            $('#modeSwitcher').prop('checked', isLight);
+        
+            // Delegated handler (works even if header is reloaded later)
+            $(document).off('change.modeSwitcher')
+              .on('change.modeSwitcher', '#modeSwitcher', function () {
+                const on = this.checked;
+                $('.app-container').toggleClass('light', on);
+                localStorage.setItem('lightMode', on ? 'true' : 'false');
+              });
+        
+            // User menu toggle (delegated)
+            $(document).off('click.userBtn')
+              .on('click.userBtn', '#user', function (e) {
+                e.stopPropagation();
+                $('#userMenu').toggleClass('active');
+              });
+        
+            // Close on outside click
+            $(document).off('click.userMenuClose')
+              .on('click.userMenuClose', function () {
+                $('#userMenu').removeClass('active');
+              });
+        
+            // Keep clicks inside menu from bubbling
+            $(document).off('click.userMenuInside')
+              .on('click.userMenuInside', '#userMenu', function (e) {
+                e.stopPropagation();
+              });
+          });
+        });
+    </script>
+
+<style>
+    .profilePage .topPart {
+        padding: 15px;
+        position: relative;
+    }
+
+    .profilePage .topPart::before {
+        content: "";
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        bottom: 0px;
+        left: 0px
+    }
+
+
+    .profilePage .topPart .profile-pic {
+        width: 70px;
+        height: 70px;
+        object-fit: cover;
+        border-radius: 50%;
+    }
+
+    .profilePage .topPart h5 {
+        font-size: 18px;
+        font-weight: 500;
+    }
+
+
+    .app-container{
+        background: rgba(0, 105, 134, 1) !important;
+    }
+
+
+    /* Profile Header */
+    .profile-header {
+        padding: 20px;
+        text-align: center;
+        position: relative;
+        /* overflow: hidden; */
+    }
+
+    .profile-header::after{
+        content: '';
+        position: absolute;
+        height: 70%;
+        left: 0px;
+        bottom: 0px;
+        width: 100%;
+        background: linear-gradient(180deg, #006986, #006986);
+        z-index: 1;
+        border-top-left-radius: 50%;
+        border-top-right-radius: 50%;
+    }
+
+    .profile-header::before {
+            content: '';
+            position: absolute;
+            top: -65px;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg class="border shadow-md dark:border-slate-700" viewBox="0 0 541.2 541.2" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="width: 541.2px; height: 541.2px;"><rect class="bg" id="bg" x="0" y="0" width="541.2" height="541.2" fill="%23ffffff"></rect><g transform="rotate(0 270.6 270.6)"><path id="-1" d="M -370.60 -24.12 S -195.30 -55.12 0.00 -24.12 175.30 -63.12 370.60 -24.12 545.90 -68.12 741.20 -24.12 837.80 -59.12 1111.80 -24.12 h 110 V 741.2 H -370.60 Z" fill="%231BA4FF"></path><path id="0" d="M -370.60 30.00 S -349.00 2.94 0.00 30.00 175.30 1.00 370.60 30.00 545.90 -16.00 741.20 30.00 899.80 -3.00 1111.80 30.00 h 110 V 741.2 H -370.60 Z" fill="%231c97f2"></path><path id="1" d="M -370.60 84.12 S -195.30 57.06 0.00 84.12 173.60 57.06 370.60 84.12 545.90 32.12 741.20 84.12 834.80 36.12 1111.80 84.12 h 110 V 741.2 H -370.60 Z" fill="%231d8ae5"></path><path id="2" d="M -370.60 138.24 S -240.00 111.18 0.00 138.24 175.30 95.24 370.60 138.24 545.90 111.18 741.20 138.24 916.50 111.18 1111.80 138.24 h 110 V 741.2 H -370.60 Z" fill="%231e7dd8"></path><path id="3" d="M -370.60 192.36 S -195.30 165.30 0.00 192.36 175.30 165.30 370.60 192.36 545.90 146.36 741.20 192.36 916.50 162.36 1111.80 192.36 h 110 V 741.2 H -370.60 Z" fill="%231f70cb"></path><path id="4" d="M -370.60 246.48 S -237.00 219.42 0.00 246.48 175.30 204.48 370.60 246.48 509.20 214.48 741.20 246.48 759.80 219.42 1111.80 246.48 h 110 V 741.2 H -370.60 Z" fill="%232063be"></path><path id="5" d="M -370.60 300.60 S -195.30 273.54 0.00 300.60 77.60 271.60 370.60 300.60 530.20 248.60 741.20 300.60 916.50 273.54 1111.80 300.60 h 110 V 741.2 H -370.60 Z" fill="%232156b1"></path><path id="6" d="M -370.60 354.72 S -225.00 327.66 0.00 354.72 175.30 327.66 370.60 354.72 545.90 327.66 741.20 354.72 916.50 327.66 1111.80 354.72 h 110 V 741.2 H -370.60 Z" fill="%232249a4"></path><path id="7" d="M -370.60 408.84 S -195.30 355.84 0.00 408.84 175.30 381.78 370.60 408.84 412.20 371.84 741.20 408.84 916.50 357.84 1111.80 408.84 h 110 V 741.2 H -370.60 Z" fill="%23233c97"></path><path id="8" d="M -370.60 462.96 S -378.00 435.90 0.00 462.96 175.30 430.96 370.60 462.96 512.20 435.90 741.20 462.96 893.80 435.90 1111.80 462.96 h 110 V 741.2 H -370.60 Z" fill="%23242f8a"></path><path id="9" d="M -370.60 517.08 S -266.00 490.02 0.00 517.08 175.30 478.08 370.60 517.08 545.90 479.08 741.20 517.08 898.80 482.08 1111.80 517.08 h 110 V 741.2 H -370.60 Z" fill="%23252 2d"></path></g></svg>');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.8;
+            z-index: 1;
+        }
+
+    .profile-header-content {
+        position: relative;
+        z-index: 2;
+    }
+
+    .user-avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        border: 3px solid rgba(255, 255, 255, 0.3);
+        margin: 0 auto 5px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 40px;
+        color: #999;
+    }
+
+    .user-avatar img{
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .user-name {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 0px;
+    }
+
+    .profile-edit-link {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.8);
+        cursor: pointer;
+    }
+
+    /* Tier Section */
+.tier-section {
+    padding: 0;
+    background: linear-gradient(135deg, #8B4513 0%, #a95e15 50%, #aa500f 100%);
+    margin: 0 20px;
+    border-radius: 12px;
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    min-height: 100px;
+}
+
+.tier-section .progress-fill{
+    background: #000000;
+}
+
+.tier-left {
+    background: rgba(0,0,0,0.3);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-width: 120px;
+    height: 100%;
+}
+
+.tier-left img{
+    width:50px
+}
+
+.tier-badge-text {
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 5px;
+    text-align: center;
+}
+
+.tier-icon {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(45deg, #CD7F32, #B8860B);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    border: 2px solid rgba(255,255,255,0.2);
+}
+
+.tier-main {
+    flex: 1;
+    padding: 0px 15px;
+    color: white;
+}
+
+.tier-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.tier-name {
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.tier-count {
+    font-size: 14px;
+    color: rgba(255,255,255,0.9);
+    font-weight: 500;
+}
+
+.tier-time {
+    font-size: 14px;
+    color: rgba(255,255,255,0.9);
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+.tier-progress {
+    font-size: 11px;
+    color: rgba(255,255,255,0.8);
+    line-height: 1.3;
+}
+
+.tier-right-decoration {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 60px;
+    height: 100%;
+    background: linear-gradient(45deg, rgba(0,0,0,0.2), rgba(0,0,0,0.1));
+    transform: skewX(-15deg);
+    transform-origin: top;
+}
+
+    /* Cards Section */
+    .cards-section {
+        padding: 20px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+
+    .card {
+        background: #2a2a2a;
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: transform 0.2s;
+    }
+
+    .card:hover {
+        transform: translateY(-2px);
+    }
+
+    .card-icon {
+        width: 50px;
+        height: 50px;
+        background: #333;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 15px;
+        font-size: 20px;
+        color: #666;
+        border: 2px dashed #444;
+    }
+
+    .voucher-icon {
+        background: linear-gradient(45deg, #FF6B6B, #FF8E8E);
+        border: none;
+        color: white;
+    }
+
+    .card-title {
+        font-size: 14px;
+        font-weight: 500;
+        color: #ccc;
+    }
+
+    /* Daily Streak Section */
+    .daily-streak-section {
+        background: rgba(255, 255, 255, 0.1);
+        margin: 20px;
+        border-radius: 12px;
+        padding: 20px;
+        margin-bottom: 30px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .streak-header {
+        display: flex;
+        justify-content: between;
+        align-items: center;
+        margin-bottom: 20px;
+    }
+
+    .streak-info {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .streak-icon {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(45deg, #ffc300, transparent);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 25px;
+    }
+
+    .streak-text {
+        font-size: 14px;
+    }
+
+    .streak-count {
+        font-size: 24px;
+        font-weight: bold;
+        margin-left: 5px;
+    }
+
+    .help-icon {
+        margin-left: auto;
+        width: 25px;
+        height: 25px;
+        border: 2px solid #ffffff78;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffffbd;
+        cursor: pointer;
+    }
+
+    .days-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 0px;
+        margin-bottom: 20px;
+        /* overflow-x: auto; */
+        padding-bottom: 5px;
+    }
+
+    .day-item.dates{
+        font-weight: 600;
+    }
+
+    .day-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        font-size: 12px;
+        border: 0.5px solid rgba(255, 255, 255, 0.2);
+        padding: 3px 2px;
+    }
+
+    .light .day-item{
+        border: 0.5px solid #c6c6c6;
+    }
+
+    .day-circle {
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 4px;
+        font-size: 14px;
+        font-weight: 600;
+        color: white;
+    }
+
+    .day-circle.inactive {
+        background: #ffffff4f;
+        color: #ffffffb8;
+        font-size: 12px;
+    }
+
+    .light .day-circle.inactive{
+        background: #ffffff4f;
+        color: #666;
+    }
+
+
+    .day-circle.missed {
+        background: #FF4757;
+        color: white;
+    }
+
+    .day-circle.achieved {
+        background: #2ECC71;
+        color: white;
+    }
+
+    .day-circle.current-achieved {
+        background: #4A90E2;
+        color: white;
+    }
+
+    .day-circle.missed::after {
+        content: '✕';
+        font-size: 16px;
+    }
+
+    .day-circle.achieved::after {
+        content: '✓';
+        font-size: 16px;
+    }
+
+    .day-date {
+        font-size: 10px;
+        color: #fff;
+        text-align: center;
+        line-height: 1.2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap:2px
+    }
+
+    .day-date br{
+        display: none;
+    }
+
+    .legend {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        font-size: 12px;
+    }
+
+    .legend-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        line-height: 1.2;
+    }
+
+    .legend-item span{
+        opacity: 0.8;
+    }
+
+    .legend-dot {
+        width: 20px;
+        height: 20px;
+        line-height: 20px;
+        border-radius: 50%;
+        text-align: center;
+    }
+
+    .legend-dot.green {
+        background: #2ECC71;
+    }
+
+    .legend-dot.blue {
+        background: #4A90E2;
+    }
+
+    .legend-dot.red {
+        background: #FF4757;
+    }
+
+    .legend-dot.gray {
+        background: #666;
+    }
+
+    .light .legend-dot{
+        color: #fff;
+    }
+
+    /* Menu Section */
+    .menu-section {
+        padding: 0 20px 30px;
+    }
+
+    .accordion-item {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        margin-bottom: 10px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(11px);
+    }
+
+    .accordion-item.active{
+        background: #00000075;
+    }
+
+    .light .accordion-item.active{
+        background: #0000000d;
+    }
+    
+
+    .accordion-header {
+        padding: 18px 20px;
+        display: flex;
+        align-items: center;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    /* .accordion-header:hover {
+        background: #333;
+    } */
+
+    .menu-icon {
+        width: 24px;
+        height: 24px;
+        margin-right: 15px;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+    }
+
+    .menu-text {
+        flex: 1;
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+    .notification-badge {
+        background: #FF4757;
+        color: white;
+        border-radius: 50%;
+        width: 20px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 600;
+        margin-right: 10px;
+    }
+
+    .menu-arrow {
+        color: #fff;
+        font-size: 14px;
+        transition: transform 0.3s ease;
+    }
+
+    .accordion-item.active .menu-arrow {
+        transform: rotate(90deg);
+    }
+
+    .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        border-top: 1px solid rgba(255, 255, 255, 0.2);
+        /* background: #333; */
+    }
+
+    .accordion-content.active {
+        max-height: 100%;
+    }
+
+    .accordion-body {
+        padding: 20px;
+        color: #ccc;
+        font-size: 14px;
+        line-height: 1.5;
+    }
+
+    .mobile-container{
+        background: url(./img/bg2.png), rgba(0, 105, 134, 1);
+        background-position: 0px;
+        background-repeat: no-repeat;
+    }
+
+    .form-input{
+        background-color: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        color: white;
+        padding: 10px;
+    }
+
+    .toggle-switch{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: white;
+        margin-bottom: 10px;
+    }
+
+    .badge1{
+        margin: 0 20px;
+    }
+
+    .badgesList{
+        background-color: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 10px;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        border-radius: 10px;
+        margin-bottom: 10px;
+    }
+
+
+    .badgesList .singleBadge{
+        text-align: center;
+        font-size: 10px;
+    }
+
+    .badgesList .singleBadge img{
+        width: 40px;
+        height: 40px;
+    }
+
+    .light .header .logo {
+        color: #fff !important;
+    }
+
+    .light .header .coin {
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        color: white;
+    }
+
+    .light .btn-ghost {
+        background: 1px solid rgba(0, 0, 0, 0.2) !important;
+        color: #fff !important;
+    }
+
+    .light .profile-header::after{
+        background: white;
+    }
+
+    .light div{
+        color:black
+    }
+
+    .light .mobile-container{
+        background:white !important
+    }
+
+    .light .tier-section {
+    padding: 0;
+    background: linear-gradient(135deg, #ffe9d9 0%, #ffe3c8 50%, #fff8f3 100%);
+    }
+
+    .light .tier-right-decoration {
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 60px;
+        height: 100%;
+        background: linear-gradient(45deg, rgb(0 0 0 / 9%), rgb(0 0 0 / 0%));
+        transform: skewX(-15deg);
+        transform-origin: top;
+        z-index: -4;
+    }
+
+    .light .badgesList{
+        background-color: rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .light .daily-streak-section{
+        background-color: rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .light .accordion-item{
+        background-color: rgba(0, 0, 0, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .light .help-icon{
+        border: 2px solid #4f4f4f78;
+        font-size: 14px;
+    }
+
+    .light .form-input{
+        background-color: transparent;
+        border: 1px solid #c1c1c1;
+        color:black
+    }
+
+    .light .form-select{
+        background-color: transparent;
+        border: 1px solid #c1c1c1;
+        color:black;
+        box-shadow:none
+    }
+
+    .accordion-content{
+        border-top: 1px solid #c1c1c1;
+    }
+
+    .impactPortfolio{
+        margin: 0 20px;
+    }
+
+    /* .impactPortfolio .wrap{
+        background-color: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 10px;
+        border-radius: 10px;
+    } */
+
+    .impactPortfolio .wrap ul{
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        padding:0px;
+        margin:0px;
+        gap:10px
+    }
+
+
+    .impactPortfolio .wrap ul li h6{
+        font-size: 18px;
+    }
+
+    .impactPortfolio .wrap ul li i{
+        font-style: normal;
+        font-size: 30px;
+    }
+
+    .light .impactPortfolio .wrap ul li {
+    list-style: none;
+    background-color: rgb(236 236 236);
+}
+    
+
+    /* Responsive adjustments */
+    @media (max-width: 480px) {
+        .mobile-container {
+            max-width: 100%;
+        }
+    }
+</style>
+
+</head>
+
+<body>
+<div class="app-container">
+
+<div id="dashboard-screen" class="screen">
+            
+
+<div id="includedHeader"></div>
+
+
+<div class="mobile-container">
+
+    <!-- Profile Header -->
+    <div class="profile-header">
+        <div class="profile-header-content">
+            <div class="user-avatar">
+                <img src="./img/user-img.webp" class="profile-pic" alt="">
+            </div>
+            <div class="user-name">Isabella Ferreira </div>
+            <div class="profile-edit-link">isabella134@gmail.com</div>
+        </div>
+    </div>
+
+
+    <!-- Tier Section -->
+    <div class="tier-section">
+        <div class="tier-left">
+            <div class="tier-badge-text">Bronze<br>Tier</div>
+            
+            <img src="./img/bronze.png" alt="">
+        </div>
+        <div class="tier-main">
+            <!-- <div class="tier-header">
+                <div class="tier-name">Bronze</div>
+                <div class="tier-count"></div>
+            </div> -->
+
+            <div class="mb-2">
+                <div class="flex justify-between text-sm mb-2">
+                    <span>Bronze</span>
+                    <span>1000/2000</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 50%"></div>
+                </div>
+            </div>
+
+            <div class="tier-time">Time Remaining 13h 11min</div>
+            <div class="tier-progress">Walk 1000 more steps to maintain Bronze Tier.</div>
+        </div>
+        <div class="tier-right-decoration"></div>
+    </div>
+
+
+
+    <div class="badgeEarned mt-4 mb-4">
+       
+       <div class="badge1">
+           <h5 class="mb-2">Your Badges</h5>
+           <div class="badgesList">        
+               <div class="singleBadge">
+                   <img src="./img/bronze.png" alt="">
+                   06/01/25
+               </div>
+   
+               <div class="singleBadge">
+                   <img src="./img/silver.png" alt="">
+                   09/01/25
+               </div>
+   
+               <div class="singleBadge">
+                   <img src="./img/gold.png" alt="">
+                   06/02/25
+               </div>
+   
+               <div class="singleBadge">
+                   <img src="./img/diamond.png" alt="">
+                   09/02/25
+               </div>
+
+               <div class="singleBadge">
+                   <img src="./img/bronze.png" alt="">
+                   15/02/25
+               </div>
+   
+           </div>
+       </div>
+   
+    </div>
+
+
+    <div class="impactPortfolio">
+        <h5 class="mb-2">Your Impact Portfolio</h5>
+
+        <div class="wrap">
+            <ul>
+                <li class="tree">
+                    <h6> 24</h6>
+                    <p class="text-sm">Trees Planted</p> 
+
+                    <img src="./img/t1.webp" class="bottomPart" alt="">
+
+                </li>
+
+
+                <li class="water">
+                    <h6> 34L</h6>
+                    <p class="text-sm">Water Donated</p>
+
+                    <img src="./img/t2.webp" class="bottomPart" alt="">
+                </li>
+
+                <li class="meals">
+                    <h6>15</h6>
+                    <p class="text-sm">Meals Provided</p>
+
+                    <img src="./img/t3.png" class="bottomPart" alt="">
+                
+                </li>
+
+
+                <li class="report">
+                    <h6> 8</h6>
+                    <p class="text-sm">Safety Reports</p>
+
+                    <img src="./img/t4.png" class="bottomPart" alt="">
+                
+                </li>
+
+
+                <li class="meals">
+                    <h6>124</h6>
+                    <p class="text-sm">Lives Touched</p> 
+
+                    <img src="./img/t5.png" class="bottomPart" alt="">
+                </li>
+
+                <li class="interaction">
+                    <h6> 123</h6>
+                    <p class="text-sm">Interaction</p>
+                
+                    <img src="./img/t6.png" class="bottomPart" alt="">
+                </li>
+
+            </ul>
+        </div>
+        
+    </div>
+
+
+    <!-- Daily Streak Section -->
+    <div class="daily-streak-section">
+        <div class="streak-header">
+            <div class="streak-info">
+                <div class="streak-icon">
+                    <i class="fad fa-fire-flame-curved"></i>
+                </div>
+                <div>
+                    <span class="streak-count">3</span>
+                    <span class="streak-text">Your Aug walking streak</span>
+                </div>
+            </div>
+            <div class="help-icon">
+                <i class="fal fa-question"></i>
+            </div>
+        </div>
+
+        <div class="days-grid">
+            <div class="day-item dates">S</div>
+            <div class="day-item dates">M</div>
+            <div class="day-item dates">T</div>
+            <div class="day-item dates">W</div>
+            <div class="day-item dates">T</div>
+            <div class="day-item dates">F</div>
+            <div class="day-item dates">S</div>
+            <!-- Week 1 -->
+            <div class="day-item">
+                <div class="day-circle achieved"></div>
+                <div class="day-date">01</div>
+            </div>
+            <div class="day-item">
+                <div class="day-circle achieved"></div>
+                <div class="day-date">02</div>
+            </div>
+            <div class="day-item">
+                <div class="day-circle missed"></div>
+                <div class="day-date">03</div>
+            </div>
+            <div class="day-item">
+                <div class="day-circle achieved"></div>
+                <div class="day-date">04</div>
+            </div>
+            <div class="day-item">
+                <div class="day-circle achieved"></div>
+                <div class="day-date">05</div>
+            </div>
+            <div class="day-item">
+                <div class="day-circle achieved"></div>
+                <div class="day-date">06</div>
+            </div>
+            <div class="day-item">
+                <div class="day-circle missed"></div>
+                <div class="day-date">07</div>
+            </div>
+            
+            <!-- Week 2 -->
+            <div class="day-item">
+                <div class="day-circle achieved"></div>
+                <div class="day-date">08</div>
+            </div>
+            <div class="day-item">
+                <div class="day-circle achieved"></div>
+                <div class="day-date">09</div>
+            </div>
+            <div class="day-item">
+                <div class="day-circle achieved"></div>
+                <div class="day-date">10</div>
+            </div>
+            <div class="day-item">
+                <div class="day-circle missed"></div>
+                <div class="day-date">11</div>
+            </div>
+            <div class="day-item">
+                <div class="day-circle achieved"></div>
+                <div class="day-date">12</div>
+            </div>
+            <div class="day-item">
+                <div class="day-circle achieved"></div>
+                <div class="day-date">13</div>
+            </div>
+            <div class="day-item">
+                <div class="day-circle achieved"></div>
+                <div class="day-date">14</div>
+            </div>
+            
+            <!-- Week 3 -->
+            <div class="day-item">
+                <div class="day-circle missed"></div>
+                <div class="day-date">15</div>
+            </div>
+            <div class="day-item">
+                <div class="day-circle achieved"></div>
+                <div class="day-date">16</div>
+            </div>
+            <div class="day-item">
+                <div class="day-circle achieved"></div>
+                <div class="day-date">17</div>
+            </div>
+            <div class="day-item">
+                <div class="day-circle achieved"></div>
+                <div class="day-date">18</div>
+            </div>
+            <div class="day-item">
+                <div class="day-circle achieved"></div>
+                <div class="day-date">19</div>
+            </div>
+            <div class="day-item">
+                <div class="day-circle inactive"><i class="fa fa-lock"></i></div>
+                <div class="day-date">20</div>
+            </div>
+            <div class="day-item">
+                <div class="day-circle inactive"><i class="fa fa-lock"></i></div>
+                <div class="day-date">21</div>
+            </div>
+            
+            <!-- Week 4 -->
+            <div class="day-item">
+                <div class="day-circle inactive"><i class="fa fa-lock"></i></div>
+                <div class="day-date">22</div>
+            </div>
+            <div class="day-item">
+                <div class="day-circle inactive"><i class="fa fa-lock"></i></div>
+                <div class="day-date">23</div>
+            </div>
+            <div class="day-item">
+                <div class="day-circle inactive"><i class="fa fa-lock"></i></div>
+                <div class="day-date">24</div>
+            </div>
+            <div class="day-item">
+                <div class="day-circle inactive"><i class="fa fa-lock"></i></div>
+                <div class="day-date">25</div>
+            </div>
+            <div class="day-item">
+                <div class="day-circle inactive"><i class="fa fa-lock"></i></div>
+                <div class="day-date">26</div>
+            </div>
+            <div class="day-item">
+                <div class="day-circle inactive"><i class="fa fa-lock"></i></div>
+                <div class="day-date">27</div>
+            </div>
+            <div class="day-item">
+                <div class="day-circle inactive"><i class="fa fa-lock"></i></div>
+                <div class="day-date">28</div>
+            </div>
+            
+            <!-- Week 5 -->
+            <div class="day-item">
+                <div class="day-circle inactive"><i class="fa fa-lock"></i></div>
+                <div class="day-date">29</div>
+            </div>
+            <div class="day-item">
+                <div class="day-circle inactive"><i class="fa fa-lock"></i></div>
+                <div class="day-date">30</div>
+            </div>
+            <div class="day-item">
+                <div class="day-circle inactive"><i class="fa fa-lock"></i></div>
+                <div class="day-date">31</div>
+            </div>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="legend-dot green">✓</div>
+                <span>Completed</span>
+            </div>
+        
+            <div class="legend-item">
+                <div class="legend-dot red">✕</div>
+                <span>Missed</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-dot gray"><i class="fa fa-lock"></i></div>
+                <span>Upcoming</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menu Section -->
+    <div class="menu-section">
+    <div class="accordion-item">
+                <div class="accordion-header">
+                    <div class="menu-icon">
+                        <i class="fad fa-bullseye-arrow"></i>
+                    </div>
+                    <div class="menu-text">Personal Goal</div>
+                    <div class="menu-arrow">
+                        <i class="fal fa-chevron-right"></i>
+                    </div>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <div class="form-group">
+                            <label class="form-label">Daily Step Goal</label>
+                            <input type="number" class="form-input" placeholder="Enter steps (e.g., 10000)" value="8000">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Activity Level</label>
+                            <select class="form-select">
+                                <option>Beginner</option>
+                                <option selected>Intermediate</option>
+                                <option>Advanced</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Weekly Goal</label>
+                            <input type="number" class="form-input" placeholder="Days per week" value="5">
+                        </div>
+                        <button class="btn btn-primary" type="button">Save Goals</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <div class="menu-icon">
+                        <i class="fad fa-bell"></i>
+                    </div>
+                    <div class="menu-text">Notifications</div>
+                    <!-- <div class="notification-badge">1</div> -->
+                    <div class="menu-arrow">
+                        <i class="fal fa-chevron-right"></i>
+                    </div>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <div class="toggle-switch">
+                            <span>Daily Goal Reminders</span>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="enableReminder" checked="">
+                            </div>
+                        </div>
+                        <div class="toggle-switch">
+                            <span>Achievement Notifications</span>
+                            <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" id="enableReminder" checked="">
+                </div>
+                        </div>
+                        <div class="toggle-switch">
+                            <span>Weekly Progress Report</span>
+                            <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" id="enableReminder" checked="">
+                </div>
+                        </div>
+                        <div class="toggle-switch">
+                            <span>Tier Status Updates</span>
+                            <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" id="enableReminder" checked="">
+                </div>
+                        </div>
+                        <div class="toggle-switch">
+                            <span>Community Challenges</span>
+                            <div class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" role="switch" id="enableReminder" checked="">
+                </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <div class="menu-icon">
+                        <i class="fad fa-chart-line-up"></i>
+                    </div>
+                    <div class="menu-text">Activity</div>
+                    <div class="menu-arrow">
+                        <i class="fal fa-chevron-right"></i>
+                    </div>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+                        <div class="form-group">
+                            <label class="form-label">View Period</label>
+                            <select class="form-select">
+                                <option>Last 7 Days</option>
+                                <option>Last 30 Days</option>
+                                <option>Last 3 Months</option>
+                                <option>This Year</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Activity Type</label>
+                            <select class="form-select">
+                                <option>All Activities</option>
+                                <option>Steps Only</option>
+                                <option>Calories Burned</option>
+                                <option>Distance Walked</option>
+                            </select>
+                        </div>
+                        <button class="btn-primary btn" type="button">View Detailed Report</button>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <div class="accordion-item">
+                <div class="accordion-header">
+                    <div class="menu-icon">
+                        <i class="fad fa-cog"></i>
+                    </div>
+                    <div class="menu-text">Account Settings</div>
+                    <div class="menu-arrow">
+                        <i class="fal fa-chevron-right"></i>
+                    </div>
+                </div>
+                <div class="accordion-content">
+                    <div class="accordion-body">
+
+                        <h5>Change Password</h5>
+
+                        <div class="form-group">
+                            <label class="form-label">Old Password</label>
+                            <input type="password" class="form-input" placeholder="">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">New Password</label>
+                            <input type="password" class="form-input" placeholder="">
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Confirm Password</label>
+                            <input type="number" class="form-input" placeholder="">
+                        </div>
+                    
+                        <button class="btn btn-primary" type="button">Change Password</button>
+                    </div>
+                </div>
+            </div>
+
+
+    </div>
+</div>
+
+<script>
+    // Accordion functionality
+    document.querySelectorAll('.accordion-header').forEach(header => {
+        header.addEventListener('click', function () {
+            const accordionItem = this.parentElement;
+            const content = accordionItem.querySelector('.accordion-content');
+            const isActive = accordionItem.classList.contains('active');
+
+            // Close all other accordions
+            document.querySelectorAll('.accordion-item').forEach(item => {
+                if (item !== accordionItem) {
+                    item.classList.remove('active');
+                    item.querySelector('.accordion-content').classList.remove('active');
+                }
+            });
+
+            // Toggle current accordion
+            if (isActive) {
+                accordionItem.classList.remove('active');
+                content.classList.remove('active');
+            } else {
+                accordionItem.classList.add('active');
+                content.classList.add('active');
+            }
+        });
+    });
+
+    // Card interactions
+    document.querySelectorAll('.card').forEach(item => {
+        item.addEventListener('click', function () {
+            console.log('Clicked:', this.querySelector('.card-title').textContent);
+            // Add your navigation logic here
+        });
+    });
+
+    // Edit profile click
+    document.querySelector('.profile-edit-link').addEventListener('click', function () {
+        console.log('Edit Profile clicked');
+    });
+
+    // Help icon click
+    document.querySelector('.help-icon').addEventListener('click', function () {
+        alert(
+            'Daily Streak Help:\n\nTrack your daily activity goals and maintain your streak! Different colored circles represent your achievement status for each day.');
+    });
+</script>
+
+</div>
+
+
+<div class="bottom-nav">
+    <a href="home.html" class="nav-item">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+    </a>
+
+    <a href="listing.html" class="nav-item">
+        <i class="fa-solid fa-list"></i>
+        <span>Listing</span>
+    </a>
+
+    <a href="index.html" class="nav-item">
+        <i class="fas fa-walking"></i>
+        <span>Walk</span>
+    </a>
+ 
+    <a href="deals.html" class="nav-item">
+        <i class="fa-solid fa-fire"></i>
+        <span>Deals</span>
+    </a>
+   
+    <a href="wallet.html" class="nav-item">
+        <i class="fas fa-wallet"></i>
+        <span>Wallet</span>
+    </a>
+
+</div>
+
+</div>
+
+    <script>
+
+    function handleLogout() {
+        localStorage.removeItem('isWalking');
+        localStorage.removeItem('stepCount');
+        localStorage.clear();
+
+        window.location.href = 'https://projectlbt.visulz.com/logout';
+    }
+
+
+        $(document).ready(function () {
+
+            $('#rewardCarousel').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: false,
+                autoplay: true,
+                autoplayTimeout: 4000,
+                smartSpeed:2000,
+                responsive: {
+                    0: {
+                        items: 1.7
+                    },
+                    600: {
+                        items: 1.7
+                    },
+                    1000: {
+                        items: 1.7
+                    }
+                }
+            });
+
+
+            $('#dailyRewards').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: true,
+                autoplayTimeout: 4000,
+                smartSpeed:2000,
+                responsive: {
+                    0: {
+                        items: 2.4
+                    },
+                    600: {
+                        items: 2.4
+                    },
+                    1000: {
+                        items: 2.4
+                    }
+                }
+            });
+
+            $('#dailyRewards2').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: true,
+                autoplayTimeout: 4000,
+                smartSpeed:2000,
+                responsive: {
+                    0: {
+                        items: 2.4
+                    },
+                    600: {
+                        items: 2.4
+                    },
+                    1000: {
+                        items: 2.4
+                    }
+                }
+            });
+
+
+            $('#offerCarousel').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: false,
+                autoplayTimeout: 4000,
+                smartSpeed:2000,
+                responsive: {
+                    0: {
+                        items: 1.1
+                    },
+                    600: {
+                        items: 1.1
+                    },
+                    1000: {
+                        items: 1.1
+                    }
+                }
+            });
+
+
+            $('#offerCarousel2').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: false,
+                autoplayTimeout: 4000,
+                smartSpeed:2000,
+                responsive: {
+                    0: {
+                        items: 1.1
+                    },
+                    600: {
+                        items: 1.1
+                    },
+                    1000: {
+                        items: 1.1
+                    }
+                }
+            });
+
+            
+            $('#offerCarousel3').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: false,
+                autoplayTimeout: 4000,
+                smartSpeed:2000,
+                responsive: {
+                    0: {
+                        items: 1.1
+                    },
+                    600: {
+                        items: 1.1
+                    },
+                    1000: {
+                        items: 1.1
+                    }
+                }
+            });
+
+            const $servicesList = $("#servicesList");
+
+            // Initialize carousel
+            $servicesList.owlCarousel({
+            loop: true,
+            margin: 15,
+            autoplay: true,
+            autoplayTimeout: 2000,
+            autoplayHoverPause: true,
+            responsive: {
+                0: { items: 4.2 },
+                600: { items: 4.2 },
+                1000: { items: 4.2 }
+            }
+            });
+
+            // Grid toggle
+            $('#gridSwitch').on('click', function () {
+            const wrapper = $('#servicesListWrapper');
+
+            if (wrapper.hasClass('grid-view')) {
+                // Switch to carousel
+                wrapper.removeClass('grid-view');
+                $servicesList.owlCarousel(); // Re-init if needed
+                $servicesList.trigger('refresh.owl.carousel');
+                $(this).removeClass('fa-list').addClass('fa-grid-2');
+            } else {
+                // Switch to grid
+                $servicesList.trigger('destroy.owl.carousel');
+                wrapper.addClass('grid-view');
+                $(this).removeClass('fa-grid-2').addClass('fa-list');
+            }
+            });
+        });
+
+
+        // function cycleWalkingBackground() {
+        //     const animationEl = document.querySelector('.walkingAnimation');
+        //     const classes = ['desert', 'forest', 'rain'];
+        //     let currentIndex = 0;
+
+        //     setInterval(() => {
+        //         animationEl.classList.remove(classes[currentIndex]);
+        //         currentIndex = (currentIndex + 1) % classes.length;
+        //         animationEl.classList.add(classes[currentIndex]);
+        //     }, 5000); 
+        // }
+
+
+
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.querySelector('.walkingAnimation.rain.animate');
+            const numberOfDrops = 100;
+
+            if (container) {
+                for (let i = 0; i < numberOfDrops; i++) {
+                const drop = document.createElement('div');
+                drop.classList.add('raindrop');
+                drop.style.left = Math.random() * 100 + "%";
+                drop.style.animationDuration = (Math.random() * 0.5 + 0.5) + "s";
+                drop.style.animationDelay = Math.random() * 2 + "s";
+                container.appendChild(drop);
+                }
+            }
+        });
+
+        // App State Management
+        let appState = {
+            currentScreen: 'splash-screen',
+            user: {
+                name: 'John Doe',
+                email: 'john.doe@example.com',
+                lbtBalance: 154.2,
+                littiesBalance: 2340,
+                totalSteps: 87450,
+                todaySteps: 8750,
+                level: 5,
+                referralCode: 'JOHN2024',
+                totalReferrals: 12,
+                activeReferrals: 8
+            },
+            walking: {
+                isActive: false,
+                startTime: null,
+                currentSteps: 0,
+                currentLBT: 0,
+                currentLitties: 0,
+                peopleMet: 0
+            },
+            notifications: []
+        };
+
+        // Initialize App
+        function initApp() {
+            // Load saved state from localStorage
+            const savedState = localStorage.getItem('liberte-app-state');
+            if (savedState) {
+                appState = { ...appState, ...JSON.parse(savedState) };
+            }
+
+            // Show splash screen for 3 seconds
+            // setTimeout(() => {
+            //     showScreen('onboarding-screen');
+            // }, 3000);
+
+            // Update UI with current state
+            // updateUI();
+        }
+
+        // Save state to localStorage
+        function saveState() {
+            localStorage.setItem('liberte-app-state', JSON.stringify(appState));
+        }
+
+        // Screen Navigation
+        // function showScreen(screenId) {
+        //     // Hide all screens
+        //     document.querySelectorAll('.screen').forEach(screen => {
+        //         screen.classList.add('hidden');
+        //     });
+
+        //     // Show target screen
+        //     document.getElementById(screenId).classList.remove('hidden');
+        //     appState.currentScreen = screenId;
+
+        //     // Update navigation active state
+        //     updateNavigation(screenId);
+            
+        //     // Save state
+        //     saveState();
+        // }
+
+        // Update Navigation Active State
+        function updateNavigation(screenId) {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Map screen IDs to navigation items
+            const screenNavMap = {
+                'dashboard-screen': 0,
+                'walk-screen': 1,
+                'refer-screen': 2,
+                'community-screen': 3,
+                'safety-screen': 4,
+                'wallet-screen': 5,
+                'profile-screen': 6
+            };
+
+            const navIndex = screenNavMap[screenId];
+            if (navIndex !== undefined) {
+                document.querySelectorAll('.nav-item')[navIndex].classList.add('active');
+            }
+        }
+
+        // Login Function
+        function login() {
+            showNotification('Welcome back, John! 🎉', 'success');
+            // showScreen('dashboard-screen');
+        }
+
+ 
+
+
+        // Walking Functions
+        function toggleWalking() {
+            const walkToggle = document.getElementById('walk-toggle');
+            const walkingIcon = document.getElementById('walking-icon');
+            const animationContainer = document.getElementById('animationContainer');
+            const walkingGif = document.querySelector('.walkingAnimation');
+            const walkScreen = document.getElementById('walk-screen');
+            const causeList = document.getElementById('causeList');
+            const dynamicName = document.getElementById('dynamicName');
+
+            // Fix corrupted state
+            if (typeof appState.walking.isActive !== 'boolean') {
+                appState.walking.isActive = false;
+            }
+
+            const selectedCause = causeList.value;
+
+            // Check if valid cause is selected
+            if (!appState.walking.isActive && selectedCause === "1") {
+                showNotification("Please select a cause before you start walking! 🌍", "error");
+                return;
+            }
+
+            if (!appState.walking.isActive) {
+                // START WALKING
+
+                // cycleWalkingBackground();
+
+                appState.walking.isActive = true;
+                appState.walking.startTime = Date.now();
+
+                walkToggle.innerHTML = '<i class="fas fa-pause"></i> Pause Walking';
+                walkToggle.style.background = 'rgb(239 68 68)';
+                walkToggle.style.color = '#fff';
+                walkToggle.style.border = '2px solid rgba(239, 68, 68, 0.3)';
+
+                walkingIcon.classList.add('hidden');
+                animationContainer.classList.remove('hidden');
+                walkingGif.classList.add('animate');
+                walkScreen.classList.add('noBg');
+
+                // Disable cause selection while walking
+                causeList.classList.add('cause-locked');
+
+                // Update #dynamicName
+                const selectedText = causeList.options[causeList.selectedIndex].textContent.trim();
+                dynamicName.textContent = selectedText.includes('🌱') ? "EcoCoins" :
+                                        selectedText.includes('💧') ? "AquaDrops" :
+                                        selectedText.includes('🌾') ? "GrainCoins" : "Littes";
+
+                startStepSimulation();
+                showNotification("Walking started! Earn tokens with every step! 👟", "success");
+            } else {
+                // STOP WALKING
+                appState.walking.isActive = false;
+
+                walkToggle.innerHTML = '<i class="fas fa-play"></i> Start Walking';
+                walkToggle.style.background = 'var(--secondary-dark)';
+                walkToggle.style.color = 'white';
+                walkToggle.style.border = '2px solid rgba(255,255,255,0.3)';
+
+                walkingIcon.classList.remove('hidden');
+                animationContainer.classList.add('hidden');
+                walkingGif.classList.remove('animate');
+                walkScreen.classList.remove('noBg');
+
+                // Enable cause selection when walking is paused
+                causeList.disabled = false;
+
+                stopStepSimulation();
+                showNotification("Walking paused. Great job! 💪", "warning");
+            }
+
+            saveState();
+        }
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const causeList = document.getElementById('causeList');
+
+            causeList.addEventListener('mousedown', (e) => {
+                if (causeList.classList.contains('cause-locked') && appState.walking.isActive) {
+                    e.preventDefault();
+                    showNotification("Pause walking to change the cause! ⏸️", "warning");
+                }
+            });
+        });
+
+
+  
+
+        let stepInterval;
+
+        function startStepSimulation() {
+            stepInterval = setInterval(() => {
+                if (appState.walking.isActive) {
+                    // Simulate steps (1-5 steps per second)
+                    const newSteps = Math.floor(Math.random() * 5) + 1;
+                    appState.walking.currentSteps += newSteps;
+                    appState.user.todaySteps += newSteps;
+                    
+                    // Calculate LBT (100 steps = 1 LBT)
+                    const newLBT = newSteps / 100;
+                    appState.walking.currentLBT += newLBT;
+                    appState.user.lbtBalance += newLBT;
+                    
+                    // Random proximity bonus (5% chance)
+                    if (Math.random() < 0.05) {
+                        appState.walking.currentLitties += 5;
+                        appState.user.littiesBalance += 5;
+                        appState.walking.peopleMet += 1;
+                        showNotification('You met someone nearby! +5 Litties! 👋', 'success');
+                        updateNearbyUsers();
+                    }
+                    
+                    // Update UI
+                    // updateWalkingStats();
+                    // updateDashboardStats();
+                }
+            }, 1000);
+        }
+
+        function stopStepSimulation() {
+            if (stepInterval) {
+                clearInterval(stepInterval);
+            }
+        }
+
+        // function updateWalkingStats() {
+        //     document.getElementById('current-steps').textContent = Math.floor(appState.walking.currentSteps);
+        //     document.getElementById('current-litties').textContent = Math.floor(appState.walking.currentLitties);
+        //     document.getElementById('people-met').textContent = appState.walking.peopleMet;
+        // }
+
+        // function updateDashboardStats() {
+        //     document.getElementById('lbt-balance').textContent = appState.user.lbtBalance.toFixed(1);
+        //     document.getElementById('litties-balance').textContent = appState.user.littiesBalance.toLocaleString();
+            
+        //     // Update steps in dashboard
+        //     const dashboardSteps = document.querySelector('#dashboard-screen #current-steps');
+        //     if (dashboardSteps) {
+        //         dashboardSteps.textContent = appState.user.todaySteps.toLocaleString();
+        //     }
+        // }
+
+        function updateNearbyUsers() {
+            const nearbyUsers = document.getElementById('nearby-users');
+            const users = [
+                'Sarah Al-Zahra', 'Ahmed Hassan', 'Fatima Al-Rashid', 
+                'Omar Khalil', 'Lisa Chen', 'Mike Rodriguez'
+            ];
+            
+            const randomUser = users[Math.floor(Math.random() * users.length)];
+            const distance = Math.floor(Math.random() * 50) + 10;
+            
+            nearbyUsers.innerHTML = `
+                <div class="list-item">
+                    <div class="list-icon bg-primary text-white">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="font-semibold">${randomUser}</div>
+                        <div class="text-sm text-white">${distance}m away • Walking</div>
+                    </div>
+                    <div class="badge badge-success">Nearby</div>
+                </div>
+            `;
+        }
+
+        // Referral Functions
+        function shareToWhatsApp() {
+            const message = `Hey! I'm earning rewards just by walking with Project Liberté! Join me using my code: ${appState.user.referralCode} 🚶‍♂️💰`;
+            const url = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            showNotification('WhatsApp share opened! 📱', 'success');
+        }
+
+        function shareToTwitter() {
+            const message = `I'm earning crypto rewards just by walking with @ProjectLiberte! Join the movement: ${appState.user.referralCode} #WalkToEarn #Crypto #Fitness`;
+            const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            showNotification('Twitter share opened! 🐦', 'success');
+        }
+
+        function shareToInstagram() {
+            showNotification('Copy your referral code and share on Instagram Stories! 📸', 'info');
+            copyReferralCode();
+        }
+
+        function shareToFacebook() {
+            const message = `I'm earning rewards by walking with Project Liberté! Join me: ${appState.user.referralCode}`;
+            const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}&quote=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            showNotification('Facebook share opened! 👥', 'success');
+        }
+
+        function shareToLinkedIn() {
+            const message = `Earning cryptocurrency rewards through daily walking with Project Liberté. Join the future of fitness: ${appState.user.referralCode}`;
+            const url = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}&summary=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            showNotification('LinkedIn share opened! 💼', 'success');
+        }
+
+        function copyReferralCode() {
+            navigator.clipboard.writeText(appState.user.referralCode).then(() => {
+                showNotification('Referral code copied to clipboard! 📋', 'success');
+            }).catch(() => {
+                showNotification('Failed to copy code. Please copy manually.', 'error');
+            });
+        }
+
+        // Safety Functions
+        function showReportModal(type) {
+            const modal = document.createElement('div');
+            modal.className = 'modal-overlay';
+            modal.innerHTML = `
+                <div class="modal">
+                    <h3 class="font-semibold mb-4">Report ${type.charAt(0).toUpperCase() + type.slice(1)} Issue</h3>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-input" rows="3" placeholder="Describe the issue..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Location</label>
+                        <input type="text" class="form-input" placeholder="Current location" value="Marina Walk, Abu Dhabi">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Upload Media</label>
+                        <input type="file" class="form-input">
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button class="btn btn-outline flex-1" onclick="closeModal()">Cancel</button>
+                        <button class="btn btn-accent flex-1" onclick="submitReport('${type}')">Submit Report</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function submitReport(type) {
+            showNotification(`${type.charAt(0).toUpperCase() + type.slice(1)} report submitted! +10 Litties earned! 🛡️`, 'success');
+            appState.user.littiesBalance += 10;
+            // updateDashboardStats();
+            closeModal();
+        }
+
+        function triggerSOS() {
+            showNotification('SOS Alert Sent! Nearby walkers and authorities have been notified! 🚨', 'error');
+        }
+
+        function closeModal() {
+            const modal = document.querySelector('.modal-overlay');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // Notification System
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            
+            if (type === 'error') {
+                notification.style.background = 'var(--error)';
+            } else if (type === 'warning') {
+                notification.style.background = 'var(--warning)';
+            } else if (type === 'info') {
+                notification.style.background = 'var(--primary)';
+            }
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // UI Update Functions
+        // function updateUI() {
+        //     // updateDashboardStats();
+        //     updateWalkingStats();
+        // }
+
+        // Placeholder Functions
+        function showNotifications() {
+            showNotification('Notifications feature coming soon! 🔔', 'info');
+        }
+
+
+
+       
+
+        function toggleMapLayer(layer) {
+            showNotification(`${layer.charAt(0).toUpperCase() + layer.slice(1)} layer toggled! 📍`, 'info');
+        }
+
+        function manageSafetyNetwork() {
+            showNotification('Safety network management coming soon! 🛡️', 'info');
+        }
+
+        function showEmergencyContacts() {
+            showNotification('Emergency contacts: Police: 999, Ambulance: 998 📞', 'info');
+        }
+
+        function showTransactionHistory() {
+            showNotification('Full transaction history coming soon! 📊', 'info');
+        }
+
+        function editProfile() {
+            showNotification('Profile editing coming soon! ✏️', 'info');
+        }
+
+        function shareProfile() {
+            showNotification('Profile sharing coming soon! 🔗', 'info');
+        }
+
+        function viewBadges() {
+            showNotification('Badge collection coming soon! 🏆', 'info');
+        }
+
+        function exportData() {
+            showNotification('Data export coming soon! 📁', 'info');
+        }
+
+        // Initialize app when page loads
+        document.addEventListener('DOMContentLoaded', initApp);
+
+        // Handle back button
+        window.addEventListener('popstate', (event) => {
+            if (event.state && event.state.screen) {
+                // showScreen(event.state.screen);
+            }
+        });
+
+        // Add some interactive animations
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('btn')) {
+                e.target.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    e.target.style.transform = '';
+                }, 150);
+            }
+        });
+
+        // Simulate some background activity
+        setInterval(() => {
+            if (Math.random() < 0.1) { // 10% chance every 5 seconds
+                const activities = [
+                    'New user joined your referral network! 🎉',
+                    'Safety report verified! +10 Litties earned! ✅',
+                    'Daily challenge progress updated! 📈',
+                    'Community milestone reached! 🏆'
+                ];
+                const activity = activities[Math.floor(Math.random() * activities.length)];
+                showNotification(activity, 'info');
+            }
+        }, 5000);
+    </script>
+<script>
+    $(document).ready(function () {
+        const basePath = 'https://projectlbt.visulz.com/'; // e.g., https://projectlbt.visulz.com/
+        const currentUrl = window.location.href;
+
+        $('.nav-item').each(function () {
+            const link = $(this).attr('href');
+
+            // For Home: match basePath or basePath + 'dashboard'
+            if ((currentUrl === basePath || currentUrl === basePath + 'dashboard' || currentUrl === basePath + 'dashboard/') && link === basePath + 'dashboard') {
+                $('.nav-item').removeClass('active');
+                $(this).addClass('active');
+            }
+            // For other links like walk, refer, etc.
+            else if (currentUrl.startsWith(link) && link !== basePath + 'dashboard') {
+                $('.nav-item').removeClass('active');
+                $(this).addClass('active');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
+<!-- DEBUG-VIEW ENDED 5 APPPATH/Views/Web/includes/footer.php -->

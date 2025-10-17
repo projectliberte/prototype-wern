@@ -1,0 +1,827 @@
+.header-back {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 8px;
+    border-radius: 50%;
+    transition: background 0.2s ease;
+}
+
+.header-back:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.header-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: white;
+    flex: 1;
+    text-align: center;
+    margin: 0 16px;
+}
+
+/* Tab Navigation */
+.tab-navigation {
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    padding: 0;
+    display: flex;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    position: sticky;
+    top: 0px;
+    z-index: 99;
+}
+
+.tab-button {
+    background: none;
+    flex: 1;
+    border: none;
+    color: rgba(255, 255, 255, 0.7);
+    padding: 16px 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 2px solid transparent;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+}
+
+.tab-button.active {
+    color: white;
+    border-bottom-color: var(--accent-color);
+    background: rgba(16, 185, 129, 0.1);
+}
+
+.tab-button:hover {
+    color: white;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.tab-content {
+    display: none;
+    padding: 16px;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Profile and Menu */
+.dropdown {
+    position: relative;
+}
+
+
+
+.profile-pic {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+
+.opacity-80 {
+    opacity: 0.8;
+}
+
+
+/* Enhanced Challenge Styles */
+.challenge-category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  
+}
+
+.light .challenge-category-card{
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.challenge-category-card {
+    background: var(--card-gradient);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 6px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid var(--border-color);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+
+.challenge-category-card.active {
+    border: 2px solid var(--accent-color);
+    box-shadow: 0 0 20px rgba(var(--accent-rgb), 0.3);
+    background: linear-gradient(90deg, #FFD700, #FFA500);
+    color: black;
+}
+
+.challenge-category-card.active .category-label{
+    color: black;
+}
+
+.category-icon {
+    font-size: 15px;
+    margin-bottom: 8px;
+    display: block;
+    color: var(--accent-color);
+    font-weight: 300;
+}
+
+.category-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: white;
+    line-height: 1.2;
+}
+
+.enhanced-challenge-card {
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    border: 1px solid rgba(255,255,255,0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.enhanced-challenge-card h5{
+    color: white !important;
+}
+
+.enhanced-challenge-card .performer-name{
+    color: white !important;
+}
+.enhanced-challenge-card .performer-name{
+    color: white !important;
+}
+
+
+
+.challenge-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.challenge-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.challenge-icon {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: white;
+}
+
+.challenge-details h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: white;
+    margin: 0 0 4px 0;
+}
+
+.challenge-details p {
+    font-size: 11px;
+    margin: 0;
+}
+
+.challenge-status {
+    font-size: 12px;
+    width: 25px;
+    height: 25px;
+    line-height: 25px;
+    text-align: center;
+    border-radius: 50%;
+    background: #f59e0b59;
+}
+
+.status-public {
+    color: #fff;
+    background: #10b981;
+}
+
+.status-private {
+    color: #f59e0b;
+}
+
+.challenge-progress {
+    margin: 12px 0;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 11px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #FFD700, #FFA500);
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+.challenge-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+}
+
+.challenge-stats {
+    display: flex;
+    gap: 16px;
+    font-size: 10px;
+}
+
+.challenge-stats span {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.challengeWrap{
+    position: fixed;
+    width: 375px;
+    text-align: center;
+    left: 50%;
+    bottom: 0px;
+    transform: translate(-50%, 0px);
+    max-width: 100%;
+    padding: 15px 0px;
+    background: linear-gradient(0deg, white, white, transparent);
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+
+.challenge-join-btn {
+    background: rgb(16 185 129);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+
+.challenge-tags {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.challenge-tag {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 500;
+}
+
+/* List Items */
+.list-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    margin-bottom: 0px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.list-item:last-child {
+    border-bottom: none;
+}
+
+.list-icon {
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-right: 0px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.flex-1 {
+    flex: 1;
+    margin-right: 10px;
+}
+
+/* Background Colors */
+.bg-warning {
+    background: #f59e0b;
+}
+
+.bg-secondary {
+    background: #6b7280;
+}
+
+
+.list-item .bg-primary {
+    background: rgba(255,255,255,0.2);
+}
+
+.bg-success {
+    background: #10b981;
+}
+
+/* Badges */
+.badge {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.badge-primary {
+    background: #10b981;
+    color: white;
+}
+
+.badge-warning {
+    background: #f59e0b;
+    color: white;
+}
+
+.badge-success {
+    background: #10b981;
+    color: white;
+}
+
+.badge-accent {
+    background: var(--accent-color);
+    color: white;
+}
+
+.light .badge-accent{
+    background: rgba(0, 0, 0, 0.1);
+    color: black;
+}
+
+/* Buttons */
+.btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+}
+
+.btn-ghost {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: translateY(-1px);
+}
+
+/* Modal Styles */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 10px;
+}
+
+.modal {
+    padding: 0px;
+    width: 100%;
+    max-width: 375px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 1px solid var(--border-color);
+    position: relative;
+    padding-bottom: 70px;
+}
+
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    padding-bottom: 0px;
+}
+
+.modal-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: black;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.modal-close:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+}
+
+/* Team Comparison Styles */
+.team-comparison {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0px;
+}
+
+.team-comparison h5{
+    font-size: 15px;
+    color: black;
+}
+
+.team-comparison .left{
+    padding-right: 10px;
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+.team-comparison .right{
+    padding-left: 10px;
+}
+
+.team-card {
+    background: var(--card-gradient);
+    /* border-radius: 12px; */
+    padding: 16px;
+    padding-bottom: 0px;
+    border: 1px solid var(--border-color);
+}
+
+.team-card.border{
+    border-right: 1px solid rgba(0, 0, 0, 0.1)
+}
+
+.team-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.team-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    color: white;
+}
+
+.team-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: black;
+}
+
+.team-stats {
+    margin: 16px 0;
+}
+
+.team-stats .stat-value{
+    color: black;
+    font-size: 12px;
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+.stat-label {
+    color: var(--text-secondary);
+}
+
+.stat-value {
+    color: white;
+    font-weight: 600;
+}
+
+.performance-indicators {
+    margin: 16px 0;
+}
+
+.indicator {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 11px;
+}
+
+.indicator-bar {
+    width: 60px;
+    height: 4px;
+    background: rgba(0, 0, 0, 0.1);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.indicator-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.3s ease;
+}
+
+.top-performers {
+    margin-top: 16px;
+}
+
+.performer-item {
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid rgb(0 0 0 / 10%);
+    font-size: 11px;
+}
+
+.performer-item:last-child {
+    border-bottom: none;
+}
+
+.performer-name {
+    color: black;
+    font-weight: 500;
+    display: block;
+}
+
+.performer-steps {
+    font-size: 14px;
+    font-weight: 700;
+    color: #FF9800;
+}
+
+/* Utility Classes */
+.mb-0 { margin-bottom: 0; }
+.mb-1 { margin-bottom: 4px; }
+.mb-2 { margin-bottom: 8px; }
+.mb-3 { margin-bottom: 12px; }
+.mb-4 { margin-bottom: 16px; }
+.mb-6 { margin-bottom: 24px; }
+.mt-2 { margin-top: 8px; }
+.ms-auto { margin-left: auto; }
+.text-end { text-align: right; }
+
+.flex {
+    display: flex;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.w-10 {
+    width: 40px;
+}
+
+.h-10 {
+    height: 40px;
+}
+
+.rounded-full {
+    border-radius: 50%;
+}
+
+#feed-tab .list-item{
+    align-items: flex-start;
+}
+
+.bg-gradient-primary {
+    background: linear-gradient(45deg, #063947, transparent);
+}
+
+.bg-gradient-secondary {
+    background:linear-gradient(45deg, #063947, transparent);
+}
+
+.bg-gradient-accent {
+    background: linear-gradient(45deg, #063947, transparent);
+}
+
+/* Community Feed */
+.communityFeed .list-item {
+    align-items: flex-start;
+    padding: 16px 0;
+}
+
+.communityFeed .w-10 {
+    margin-top: 2px;
+}
+
+/* Form Elements */
+.form-check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.form-check-input {
+    width: 16px;
+    height: 16px;
+}
+
+.pb-0{
+    padding-bottom: 0px !important;
+}
+
+
+.stats-grid.meansProvided{
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 0px !important;
+    position: relative;
+}
+
+.stats-grid.meansProvided::before{
+    content: '';
+    width: 300px;
+    height: 200px;
+    position: absolute;
+    top: -45%;
+    left: 14%;
+    background: #bd9457;
+    z-index: 0;
+    filter: blur(47px);
+    z-index: 0;
+    border-radius: 50%;
+}
+
+.stats-grid.meansProvided .card{
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header-title {
+        font-size: 16px;
+    }
+    
+    /* .card {
+        padding: 16px;
+        margin-bottom: 12px;
+    }
+
+    .team-comparison {
+        grid-template-columns: 1fr;
+        gap: 0px;
+    } */
+
+    .tab-button {
+        font-size: 10px;
+        padding: 12px 4px;
+    }
+}
+
+
+.card.featured{
+    background: linear-gradient(315deg, #e9bcb7 0%, #157793 74%);
+    color: white;
+    border: none !important;
+}
+
+.genderSplit .single{
+    background: rgb(176 176 176 / 12%);
+    padding: 3px;
+    border-radius: 7px;
+}
+
+.light .enhanced-challenge-card{
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+.light .status-public i{
+    color: white !important;
+}
+
+.light .card.featured h3{
+    color: white !important;
+}
+
+.light .card.featured p{
+    color: white !important;
+}
+
+.light .card.featured span{
+    color: white !important;
+}
+
+.light .enhanced-challenge-card h5{
+    color: black !important;
+}
+
+.light .enhanced-challenge-card .performer-name{
+    color: black !important;
+}
+
+.light .enhanced-challenge-card .performer-name small{
+    background: red;
+    color: white;
+    padding: 2px 5px;
+    border-radius: 10px;
+}
+
+.performer-name small{
+    background: red;
+    color: white;
+    padding: 2px 5px;
+    border-radius: 10px;
+}
+
+.light .list-item .bg-primary{
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.light .stats-grid.meansProvided::before{
+    opacity: 0.2;
+}
+
+.light .tab-button.active{
+    color: black;
+    background: transparent;
+}
+
+.light .tab-button{
+    color: black; 
+}
+
+.light .tab-navigation{
+    background: rgba(0, 0, 0, 0.1);
+}

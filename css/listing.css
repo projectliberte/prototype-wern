@@ -1,0 +1,740 @@
+.listingScreen .searchBox{
+    position: relative;
+}
+
+.listingScreen .searchBox input{
+    padding: 12px 20px;
+    padding-left: 30px;
+    border-radius: 10px;
+    background: rgba(255,255,255,0.2);
+    font-size: 12px;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: white;
+    width: 100%;
+    box-shadow: 3px 3px 5px #0000001a;
+}
+
+.listingScreen .searchBox input:focus{
+    outline: none;
+}
+
+.listingScreen .searchBox input:focus .fa-microphone{
+    display: none;
+}
+
+.listingScreen .searchBox input:focus .fa-qrcode{
+    display: none;
+}
+
+.listingScreen .searchBox input::placeholder{
+    color: white;
+}
+
+.listingScreen .searchBox .fa-search{
+    position: absolute;
+    left: 10px;
+    top: 13px;
+    font-size: 14px;
+}
+
+.listingScreen .searchBox .fa-microphone{
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 20px;
+}
+
+.listingScreen .searchBox .fa-qrcode{
+    position: absolute;
+    right: 45px;
+    top: 10px;
+    font-size: 20px;
+}
+
+.catagoryBox .catagories{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.catagoryBox .catagories .singleCatagory{
+    text-align: center;
+}
+
+.catagoryBox .catagories .singleCatagory img{
+    width: 65px;
+}
+
+.catagoryBox .catagories .singleCatagory p{
+    font-size: 12px;
+}
+.promoPosters .singleBanner p{
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+.promoPosters .singleBanner p span{
+    display: flex;
+    gap: 5px;
+    font-weight: 600;
+}
+
+.promoPosters .singleBanner p img{
+    height: 20px;
+    width: unset;
+}
+
+.promoPosters .owl-dots{
+    display: none;
+}
+
+.dealsAndOffers{
+    background: rgba(255, 255, 255, 0.3);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    position: relative;
+    padding-bottom: 0px;
+}
+
+.dealsAndOffers::before{
+    content: '';
+    width: 250px;
+    height: 250px;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(#c89ffd, transparent);
+    filter: blur(45px);
+}
+
+.dealsAndOffers .noon{
+    width: 120px;
+    z-index: 11;
+    position: relative;
+}
+
+.dealsAndOffers h2{
+    font-size: 25px;
+    margin-bottom:5px;
+    z-index: 11;
+    position: relative;
+   
+}
+
+.dealsAndOffers p{
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 11;
+    position: relative;
+}
+
+.dealsAndOffers p span{
+    display: flex;
+    gap: 5px;
+    font-weight: 600;
+}
+
+.dealsAndOffers p span img{
+    height: 20px;
+}
+
+.dealsAndOffers .products a{
+    color: white;
+}
+
+.dealsAndOffers .products{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    z-index: 11;
+    position: relative;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.dealsAndOffers .products .singleProd{
+    text-align: center;
+}
+
+.dealsAndOffers .products .singleProd p{
+    display: block;
+}
+
+.dealsAndOffers .products .singleProd img{
+    width: 100%;
+}
+
+.dealsAndOffers .products .singleProd h6{
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.dealsAndOffers .products .singleProd p{
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.dealsAndOffers .products .singleProd span{
+    background: rgba(255, 227, 227, 1);
+    color: rgba(235, 0, 27, 1);
+    padding: 3px 8px;
+    font-size: 12px;
+    border-radius: 15px;
+}
+
+.dealsAndOffers .btn{
+    width: calc(100% + 40px);
+    margin-left: -20px;
+    border-radius: 0;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    background: linear-gradient(340.76deg, #FF8C00 -33.33%, #FFE600 132.04%);
+    ;
+}
+
+.heading{
+    background: rgba(255, 255, 255, 0.2);
+    padding: 10px 20px;
+    width: calc(100% + 40px);
+    margin-left: -20px;
+    margin-bottom: 15px;
+}
+
+.heading p{
+    display: flex;
+}
+
+.heading span{
+    font-size: 12px;
+    display: flex;
+    font-weight: 700;
+}
+
+.heading span img{
+    height: 20px;
+    margin-left: 5px;
+}
+
+.heading a{
+    font-size: 12px;
+    color: white;
+    text-decoration: none;
+    margin-left: 10px;
+}
+
+.heading h5{
+    font-size: 18px;
+}
+
+.brandsPromo .singleBanner{
+    text-align: center;
+}
+
+.brandsPromo .singleBanner img{
+    margin: auto;
+    margin-bottom: 8px;
+    width: 66px !important;
+    height: 66px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid rgba(255,255,255,0.2);
+}
+
+.brandsPromo .singleBanner p span{
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.brandsPromo .singleBanner p img{
+    width: unset !important;
+    height: 16px;
+    border: none;
+    margin-bottom: 0px;
+    border-radius: 0px;
+    margin-top: 0;
+    margin:0px
+}
+
+.brandsPromo .singleBanner h6{
+    margin-bottom: 5px;
+    font-size: 12px;
+    opacity: 0.8;
+    line-height: 1.1;
+}
+
+.bannerSecond .singleBanner img{
+    height: 95px;
+    border-radius: 10px;
+    object-fit: cover;
+    object-position: left;
+}
+
+.owl-dots{
+    display: none;
+}
+
+.bannerForth .card-body{
+    background: rgba(255, 255, 255, 0.2);
+    padding: 10px;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+
+.bannerForth .card-body h5{
+    margin-bottom: 5px;
+    font-size: 16px;
+}
+
+.bannerForth .card-body p{
+    font-size: 12px;
+}
+
+.bannerForth .card-body p span{
+    background: linear-gradient(340.76deg, #FF8C00 -33.33%, #FFE600 132.04%);
+    padding: 4px 5px;
+    border-radius: 50px;
+    font-weight: 600;
+    margin-left: 5px;
+    color: black;
+}
+
+.header3{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.header3 h4{
+    font-size: 18px;
+}
+
+.header3 a{
+    font-size: 12px;
+    color: white;
+    text-decoration: none;
+}
+
+.freelancerBox{
+    margin-right: -15px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 15px;
+    border-top-left-radius: 15px;
+    border-bottom-left-radius: 15px;
+}
+
+.freelancerBox .singleFreelancer{
+    position: relative;
+}
+
+.freelancerBox .singleFreelancer span{
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #00ac07;
+    font-size: 12px;
+    padding: 2px 4px;
+    border-radius: 7px;
+    font-weight: 600;
+}
+
+.brandsPromo4 p{
+    overflow: hidden;
+   display: -webkit-box;
+   -webkit-line-clamp: 2; /* number of lines to show */
+           line-clamp: 2; 
+   -webkit-box-orient: vertical;
+}
+
+.brandsPromo4 .singleBanner .btn{
+    min-height: unset;
+    font-size: 12px;
+    padding: 10px 20px;
+    margin-top: 5px;
+}
+
+.light .heading{
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.light .heading a{
+    color: black;
+}
+
+.light .listingScreen .searchBox input{
+    color: black;
+    background: rgba(0, 0, 0, 0.05);
+    border-color: rgba(0, 0, 0, 0.05);
+}
+
+.light .listingScreen .searchBox i{
+    color: black;
+}
+
+.light .listingScreen .searchBox input::placeholder{
+    color: black;
+}
+
+.light .promoPosters .singleBanner p{
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.light .dealsAndOffers{
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.light .brandsPromo .singleBanner img{
+    border-color: rgba(0, 0, 0, 0.05);
+}
+
+.light .bannerForth .card-body{
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.light .header3 a{
+    color: black;
+}
+
+.dealsPage .singleDeal{
+    background: rgba(255, 255, 255, 0.2);
+    padding: 7px;
+    padding-top: 0px;
+    border-radius: 15px;
+}
+
+.dealsPage .singleDeal .topPart img{
+    margin-top: -25px;
+}
+
+.dealsPage .singleDeal .price{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.dealsPage .singleDeal .seats input{
+    width: 20px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.dealsPage .singleDeal .seats span{
+    margin: 0px 5px;
+    background: rgba(255, 255, 255, 0.3);
+    padding: 1px 7px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.dealsPage .singleDeal .price i{
+    color: #00ff9c;
+    margin-right: 3px;
+}
+
+.dealsPage .singleDeal ul{
+    padding: 0px;
+    margin: 0px;
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.dealsPage .singleDeal ul li{
+    list-style: none;
+    display: inline-block;
+    margin-right: 10px;
+}
+
+.dealsPage .singleDeal ul li p{
+    font-size: 12px;
+    opacity: 0.7;
+}
+
+.dealsPage .singleDeal ul li h6{
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.dealsPage .singleDeal ul li .btn{
+    min-height: unset;
+    padding: 5px 10px;
+    font-size: 12px;
+}
+
+.light .dealsPage .singleDeal{
+    background: rgba(0, 0, 0, 0.05);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.light .dealsPage .singleDeal .seats span{
+    background: rgba(0, 0, 0, 0.1);
+}
+
+.light .dealsPage .singleDeal .seats input{
+    color: black;
+}
+
+.cuisines .singleBanner img{
+    height: 100px;
+    object-fit: cover;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.cuisines .singleBanner .text{
+    padding: 10px;
+    background: rgba(255,255,255,0.2);
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+.cuisines .singleBanner .text p{
+    font-size: 12px;
+}
+
+.dealsOfTheDay .singleBanner p{
+    font-size: 10px;
+    opacity: 0.8;
+    margin-top: 10px;
+}
+
+
+.popuplarResturents .singleResturent .img{
+    position: relative;
+}
+
+.popuplarResturents .singleResturent .img span{
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: white;
+    color: black;
+    font-size: 10px;
+    padding: 1px 3px;
+    border-radius: 5px;
+}
+
+.popuplarResturents .singleResturent .img img{
+    height: 160px;
+    object-fit: cover;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.popuplarResturents .singleResturent .img .fa-heart{
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #00000057;
+    text-align: center;
+    line-height: 30px;
+}
+
+.popuplarResturents .singleResturent .text{
+    padding: 10px;
+    background: rgba(255,255,255,0.2);
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+}
+
+.popuplarResturents .singleResturent .text h6{
+    font-size: 16px;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    gap: 5px;
+    align-items: center;
+}
+
+.popuplarResturents .singleResturent .text h6 span{
+    background: linear-gradient(340.76deg, #45e74b -33.33%, #488500 132.04%);
+    color: white;
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 50px;
+    font-size: 12px;
+}
+
+.popuplarResturents .singleResturent .text p{
+    font-size: 12px;
+    opacity: 0.8;
+    overflow: hidden;
+   display: -webkit-box;
+   -webkit-line-clamp: 1; /* number of lines to show */
+           line-clamp: 1; 
+   -webkit-box-orient: vertical;
+}
+
+.popuplarResturents .singleResturent .text ul li{
+    list-style: none;
+    font-size: 12px;
+    display: inline-block;
+    margin-right: 10px;
+}
+
+.otherCatagories .singleBanner{
+    text-align: center;
+}
+
+.otherCatagories .singleBanner img{
+    border-radius: 50%;
+    margin-bottom: 10px;
+}
+
+.otherCatagories .singleBanner p{
+    font-weight: 700;
+}
+
+.light .cuisines .singleBanner .text{
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.light .popuplarResturents .singleResturent .text{
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.light .popuplarResturents .singleResturent .text ul li{
+    color: black;
+}
+
+a{
+    text-decoration: none;
+    color: white;
+}
+
+
+.bannerThird .singleBanner{
+    position: relative;
+    overflow: hidden;
+}
+
+.bannerThird .singleBanner .price{
+    position: absolute;
+    top: 70px;
+    left: 10px;
+    color: black
+}
+
+.bannerThird .singleBanner .price h5{
+    font-size: 16px;
+    font-weight: 900;
+    color: rgb(218,165,32); /*if no support for background-clip*/
+    background: -webkit-linear-gradient(transparent, transparent), -webkit-linear-gradient(top, rgba(218,165,32,1) 0%, rgba(213,173,109,1) 26%, rgba(226,186,120,1) 35%, rgba(163,126,67,1) 45%, rgba(212,175,55,1) 61%, rgba(213,173,109,1) 100%);
+    background: -o-linear-gradient(transparent, transparent);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.bannerThird .singleBanner .price h5 del{
+    display: block;
+    font-size: 14px;
+    color: gray !important;
+    font-weight: 400;
+    text-decoration: line-through;
+    background-clip: unset;
+    -webkit-text-fill-color: #aaaaaa;
+}
+
+.bannerThird .singleBanner .unlockParam{
+    position: absolute;
+    bottom: 40px;
+    right: 10px;
+    color: white;
+    background: tomato;
+    font-weight: 400;
+    font-size: 11px;
+    padding: 2px 5px;
+    border-radius: 7px;
+}
+
+.bannerThird .singleBanner .likeCommentRewards{
+    position: absolute;
+    bottom: 80px;
+    color: #000000b0;
+    font-size: 10px;
+    left: 10px;
+}
+
+.bannerThird .singleBanner .likeCommentRewards .singleReward{
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+}
+
+.bannerThird .singleBanner .likeCommentRewards .singleReward img{
+    width: 16px;
+    display: inline-block;
+}
+
+.bannerThird .singleBanner .likeCommentRewards .wrap{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3px 3px;
+    /* margin-top: 3px; */
+}
+
+.bannerThird .singleBanner .likeCommentRewards .wrap i{
+    font-weight: 400;
+}
+
+.bannerThird .singleBanner .likeCommentRewards p{
+    font-size: 12px;
+    font-weight: 600;
+    color: black;
+}
+
+.bannerThird .singleBanner .giftBox{
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    font-size: 10px;
+    color: black;
+}
+
+.bannerThird .singleBanner .giftBox img{
+    width: 22px;
+}
+
+.bannerThird .singleBanner .giftBox small{
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.bannerThird .singleBanner .giftBox small sp{
+    margin-top: 4px;
+}
+
+.bannerThird .singleBanner .discount{
+    background: #e41a38;
+    display: inline-block;
+    font-size: 12px;
+    position: absolute;
+    top: 10px;
+    right: -28px;
+    padding: 4px 30px;
+    font-weight: 700;
+    transform: rotate(45deg);
+}

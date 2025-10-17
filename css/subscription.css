@@ -1,0 +1,301 @@
+.subscription-content {
+    padding: 20px;
+    text-align: center;
+    color: white;
+}
+
+.diamond-icon {
+    margin: 0 auto 0px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 140px;
+}
+
+.diamond-icon iframe{
+    border: none;
+    width: 100px;
+    height: 100px;
+}
+
+.diamond-main {
+    font-size: 60px;
+    background: linear-gradient(45deg, #FF6B6B, #FFE66D);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+}
+
+.sparkle {
+    position: absolute;
+    color: white;
+    font-size: 20px;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+.sparkle1 {
+    top: -10px;
+    left: -10px;
+}
+
+.sparkle2 {
+    bottom: -10px;
+    right: -10px;
+    animation-delay: 0.5s;
+}
+
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0.3; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+.title-text {
+    margin-bottom: 20px;
+}
+
+.title-main {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 0px;
+}
+
+.title-sub {
+    font-weight: 400;
+    opacity: 0.9;
+}
+
+.plans-container {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.plan-card {
+    flex: 1;
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 10px;
+    color: white;
+    position: relative;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.plan-card.selected {
+    border: 2px solid #FFD700 !important;
+    background: rgba(255,215,0,0.2) !important;
+}
+
+.plan-card.selected::before{
+    content: '✓';
+    width: 20px;
+    height: 20px;
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    background: #4CAF50;
+    border-radius: 50%;
+    line-height: 20px;
+}
+
+.plan-badge {
+    background: #FFD700;
+    color: #2C3E50;
+    padding: 4px 8px;
+    /* border-radius: 12px; */
+    font-size: 10px;
+    font-weight: 600;
+    display: inline-block;
+    /* margin-bottom: 10px; */
+    position: absolute;
+    left: -32px;
+    transform: rotate(-50deg);
+    width: 100px;
+}
+
+.plan-name {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.plan-price {
+    font-size: 35px;
+    font-weight: 900;
+    margin-bottom: 20px;
+    line-height: 1;
+}
+
+.plan-price small{
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.plan-features {
+    list-style: none;
+    text-align: left;
+    padding: 0;
+}
+
+.plan-features li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 12px;
+    opacity: 0.9;
+    line-height: 1.2;
+}
+
+.plan-features li.highlight{
+    color: #FFC107;
+    opacity: 1;
+    font-weight: 600;
+}
+
+.plan-features li.highlight::before{
+    background: rgb(255 193 7);
+    color: black;
+}
+
+.plan-features li::before {
+    content: '✓';
+    color: #ffffff;
+    font-weight: bold;
+    margin-right: 8px;
+    width: 16px;
+    min-width: 16px;
+    height: 16px;
+    background: rgb(255 255 255 / 20%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+}
+
+.cta-button {
+    width: 100%;
+    background: linear-gradient(90deg, #FFD700, #FFA500);
+    color: #2C3E50;
+    border: none;
+    border-radius: 25px;
+    padding: 16px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 15px rgba(255,215,0,0.4);
+    transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255,215,0,0.5);
+}
+
+.cta-button i {
+    margin-right: 8px;
+}
+
+.compare-link {
+    text-align: center;
+    color: #FFD700;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.compare-link:hover {
+    opacity: 0.8;
+}
+
+.light .sparkle{
+    color: #764600;
+}
+
+.light .subscription-content{
+    color: black;
+}
+
+.light .plan-card{
+    background: rgba(0, 0, 0, 0.06);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.light .plan-card{
+    color: black;
+}
+
+.light .plan-features li::before{
+    color: black;
+    background: rgb(0 0 0 / 10%);
+}
+
+.light .plan-features li.highlight{
+    color: black;
+}
+
+.light .compare-link{
+    color: black;
+}
+
+
+
+
+
+/* Tabs */
+.plan-tabs{
+    display:flex; gap:10px; margin:0 0 14px; overflow:auto; padding-bottom:6px;
+  }
+  .plan-tab{
+    flex:1; display:flex; align-items:center; justify-content:space-between; gap:8px;
+    background: rgba(255,255,255,0.12); color:#fff; border:1px solid rgba(255,255,255,0.2);
+    padding:10px 12px; border-radius:12px; cursor:pointer; font-weight:700; transition:.25s;
+  }
+  .plan-tab .name{font-size:14px}
+  .plan-tab .price{font-size:12px; opacity:.9}
+  .plan-tab.active{background: linear-gradient(90deg, #FFD700, #FFA500);
+    color: black;}
+  .plan-tab:hover{transform:translateY(-1px)}
+  .light .plan-tab{background:rgba(0,0,0,.06); color:#000; border-color:rgba(0,0,0,.1)}
+  .light .plan-tab.active{box-shadow:0 4px 14px rgba(0,0,0,.08)}
+  
+  /* Panels */
+  .tab-panels{margin-top:6px}
+  .tab-pane{display:none}
+  .tab-pane.active{display:block}
+
+  .plan-card{
+    margin-bottom: 20px;
+  }
+  
+  /* Keep your existing plan-card styles; these tint classes just add subtle identity */
+  .plan-card.free  {background:rgba(255,255,255,.10)}
+  .plan-card.pro   {background:rgba(255,215,0,.12)}
+  .plan-card.elite {background:rgba(255,140,0,.12)}
+  .light .plan-card.pro{background:rgba(255,215,0,.08)}
+  .light .plan-card.elite{background:rgba(255,165,0,.10)}
+  
+  .plan-meta{
+    margin-bottom: 20px;
+  }
+  .plan-meta .pill{
+    font-size: 12px;
+    margin: 5px;
+    display: inline-flex;
+    padding: 3px 5px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .plan-meta .pill img{
+    width: 14px;
+  }

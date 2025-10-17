@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Liberté - Walk, Earn, Refer & Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v6.7.2/css/pro.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <!-- Add SweetAlert2 JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/walk.css">
+
+    <link rel="stylesheet" href="./css/listing.css">
+
+    <script>
+        // Apply saved theme ASAP (before header loads)
+        (function () {
+          const isLight = localStorage.getItem('lightMode') === 'true';
+          document.querySelector('.app-container')?.classList.toggle('light', isLight);
+        })();
+        
+        $(function () {
+          $("#includedHeader").load("header.html", function () {
+            // After header is in the DOM, sync the toggle
+            const isLight = localStorage.getItem('lightMode') === 'true';
+            $('.app-container').toggleClass('light', isLight);
+            $('#modeSwitcher').prop('checked', isLight);
+        
+            // Delegated handler (works even if header is reloaded later)
+            $(document).off('change.modeSwitcher')
+              .on('change.modeSwitcher', '#modeSwitcher', function () {
+                const on = this.checked;
+                $('.app-container').toggleClass('light', on);
+                localStorage.setItem('lightMode', on ? 'true' : 'false');
+              });
+        
+            // User menu toggle (delegated)
+            $(document).off('click.userBtn')
+              .on('click.userBtn', '#user', function (e) {
+                e.stopPropagation();
+                $('#userMenu').toggleClass('active');
+              });
+        
+            // Close on outside click
+            $(document).off('click.userMenuClose')
+              .on('click.userMenuClose', function () {
+                $('#userMenu').removeClass('active');
+              });
+        
+            // Keep clicks inside menu from bubbling
+            $(document).off('click.userMenuInside')
+              .on('click.userMenuInside', '#userMenu', function (e) {
+                e.stopPropagation();
+              });
+          });
+        });
+    </script>
+
+</head>
+
+<body>
+    <div class="app-container">
+
+        <div id="listing-screen" class="screen">
+
+            <div id="includedHeader"></div>
+
+            <div class="p-4 listingScreen">
+                <div class="searchBox mb-6">
+                    <i class="fa fa-search"></i>
+                    <input type="text" class="form-control" placeholder="Type it, say it, AI gets it.">
+
+                    <i class="fa-regular fa-microphone" id="microphone"></i>
+                    <i class="fa-light fa-qrcode" id="qrCode"></i>
+                </div>
+
+                <div class="catagoryBox mb-6">
+                    <div class="title flex items-center justify-between mb-3">
+                        <h3>Category</h3>
+                        <i class="fa-solid fa-bars-sort"></i>
+                    </div>
+
+                    <div class="catagories">
+                        <div class="singleCatagory">
+                            <img src="./img/cat-1.png" alt="">
+                            <p>Clothes</p>
+                        </div>
+                        <div class="singleCatagory">
+                            <img src="./img/cat-2.png" alt="">
+                            <p>Gadgets</p>
+                        </div>
+                        <div class="singleCatagory">
+                            <img src="./img/cat-3.png" alt="">
+                            <p>Home</p>
+                        </div>
+                        <div class="singleCatagory">
+                            <img src="./img/cat-4.png" alt="">
+                            <p>Electronic</p>
+                        </div>
+                        <div class="singleCatagory">
+                            <img src="./img/cat-5.png" alt="">
+                            <p>Banks</p>
+                        </div>
+                        <div class="singleCatagory">
+                            <img src="./img/cat-6.png" alt="">
+                            <p>Pharmacies</p>
+                        </div>
+                        <div class="singleCatagory">
+                            <img src="./img/cat-7.png" alt="">
+                            <p>Sports</p>
+                        </div>
+                        <div class="singleCatagory">
+                            <img src="./img/cat-8.png" alt="">
+                            <p>Savings</p>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="promoPosters mb-4">
+                    <div class="owl-carousel owl-theme" id="listingPromo">
+
+                        <div class="singleBanner">
+                            <img src="./img/listing-poster1.png" alt="">
+                            <p>Earn Rewards Points <span>15x <img src="./img/co.png" alt=""></span> </p>
+                        </div>
+                        
+
+                        <img src="./img/listing-poster1.png" alt="">
+                    </div>
+                </div>
+
+                <div class="dealsAndOffers mb-8">
+                    <img src="./img/noon.png" class="noon" alt="">
+                    <h2>Deals and Offers</h2>
+                    <p>Explore all offers and earn rewards. <span>45x <img src="./img/co.png" alt=""></span> </p>
+
+                    <div class="products">
+                        <a href="boat-rockz.html">
+                            <div class="singleProd">
+                                <img src="./img/cat-10.png" alt="">
+                                <h6>Head Phone</h6>
+                                <p>AED.2657</p>
+                                <span>-50%</span>
+                            </div>
+                        </a>
+
+                        <a href="ps5.html">
+                            <div class="singleProd">
+                                <img src="./img/cat-11.png" alt="">
+                                <h6>Gamming</h6>
+                                <p>AED.1805</p>
+                                <span>-25%</span>
+                            </div>
+                        </a>
+
+                        <a href="kura.html">
+                            <div class="singleProd">
+                                <img src="./img/cat-12.png" alt="">
+                                <h6>KURA</h6>
+                                <p>AED.379</p>
+                                <span>-35%</span>
+                            </div>
+                        </a>
+                    </div>
+
+                    <button class="btn btn-accent" type="button">View all</button>
+                </div>
+
+
+                <div class="mostPopularBrands mb-8">
+                    <div class="heading flex items-center justify-between">
+                        <h5>Highest Paying Brands</h5>
+                        <p>
+                            <span>20x <img src="./img/co.png" alt=""></span>
+                            <a href="#">View All</a>
+                        </p>
+                    </div>
+
+
+                    <div id="servicesListWrapper">
+                        <div class="owl-carousel owl-theme brandsPromo" id="brandsPromo">
+
+                            <div class="singleBanner">
+                                <img src="./img/nike.png" alt="">
+                                <h6>Nike</h6>
+                                <p><span>20x <img src="./img/co.png" alt=""></span> </p>
+                            </div>
+                            
+
+                            <div class="singleBanner">
+                                <img src="./img/addidas.png" alt="">
+                                <h6>Addidas</h6>
+                                <p><span>18x <img src="./img/co.png" alt=""></span> </p>
+                            </div>
+
+                            <div class="singleBanner">
+                                <img src="./img/temu.png" alt="">
+                                <h6>Temu</h6>
+                                <p><span>16x <img src="./img/co.png" alt=""></span> </p>
+                            </div>
+
+                            <div class="singleBanner">
+                                <img src="./img/noon2.png" alt="">
+                                <h6>Noon</h6>
+                                <p><span>12x <img src="./img/co.png" alt=""></span> </p>
+                            </div>
+
+                            <div class="singleBanner">
+                                <img src="./img/dg.png" alt="">
+                                <h6>Sharaf DG</h6>
+                                <p><span>12x <img src="./img/co.png" alt=""></span> </p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bannerSecond mb-6">
+                    <div id="servicesListWrapper">
+                        <div class="owl-carousel owl-theme brandsPromo2" id="brandsPromo2">
+                            <a href="nike-shoe.html">
+                                <div class="singleBanner">
+                                    <img src="./img/banner-1.png" alt="">
+                                </div>
+                            </a>
+
+                            <a href="nike-shoe.html">
+                                <div class="singleBanner">
+                                    <img src="./img/banner-1.png" alt="">
+                                </div>
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bannerThird mb-8">
+                    <div id="servicesListWrapper">
+                        <div class="owl-carousel owl-theme brandsPromo3" id="brandsPromo3">
+                            
+                            <a href="apple-watch.html">
+                                <div class="singleBanner">
+                                    <img src="./img/banner-new1.png" alt="">
+
+                                    <div class="discount">
+                                        20% OFF
+                                    </div>
+
+                                    <div class="price">
+                                        <h5>AED 3,199.00 <del>AED 3,599.00</del> </h5>
+                                    </div>
+
+                                    <h5 class="unlockParam">
+                                        <i class="fa fa-lock"></i> Unlock at 5000 Steps
+                                    </h5>
+
+                                    <div class="likeCommentRewards">
+                                        <p class="rewards">Rewards</p>
+                                        <div class="wrap">
+                                            <div class="singleReward">
+                                                <img src="./img/view.png" alt=""> 1 Littie
+                                            </div>
+    
+                                            <div class="singleReward">
+                                                <img src="./img/like.png" alt=""> 2 Littie
+                                            </div>
+    
+                                            <div class="singleReward">
+                                                <img src="./img/comment.png" alt=""> 5 Littie
+                                            </div>
+    
+                                            <div class="singleReward">
+                                                <img src="./img/rate.png" alt=""> 10 Littie
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="giftBox">
+                                        <small> <sp>Daily 5 Free Gift for Lucky Visitors</sp> <img src="./img/gift.gif" alt=""> </small>
+                                    </div>
+
+                                </div>
+                            </a>
+
+                            <a href="apple-watch.html">
+                                <div class="singleBanner">
+                                    <img src="./img/banner-new1.png" alt="">
+
+                                    <div class="discount">
+                                        30% OFF
+                                    </div>
+
+                                    <div class="price">
+                                        <h5>AED 199.00 <del>AED 266.00</del> </h5>
+                                    </div>
+
+                                    <h5 class="unlockParam">
+                                        <i class="fa fa-lock"></i> Unlock at 2000 Steps
+                                    </h5>
+
+                                    <div class="likeCommentRewards">
+                                        <p class="rewards">Rewards</p>
+                                        <div class="wrap">
+                                            <div class="singleReward">
+                                                <img src="./img/view.png" alt=""> 2 Littie
+                                            </div>
+    
+                                            <div class="singleReward">
+                                                <img src="./img/like.png" alt=""> 5 Littie
+                                            </div>
+    
+                                            <div class="singleReward">
+                                                <img src="./img/comment.png" alt=""> 8 Littie
+                                            </div>
+    
+                                            <div class="singleReward">
+                                                <img src="./img/rate.png" alt=""> 15 Littie
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="giftBox">
+                                        <small> <sp>Daily 5 Free Gift for Lucky Visitors</sp> <img src="./img/gift.gif" alt=""> </small>
+                                    </div>
+                                    
+                                </div>
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="mostPopularBrands mb-8">
+                    <div class="heading flex items-center justify-between">
+                        <h5>Clothes</h5>
+                        <p>
+                            <span>20x <img src="./img/co.png" alt=""></span>
+                            <a href="#">View All</a>
+                        </p>
+                    </div>
+    
+                    <div id="servicesListWrapper">
+                        <div class="owl-carousel owl-theme brandsPromo" id="brandsPromo">
+    
+                            <div class="singleBanner">
+                                <img src="./img/one.png" alt="">
+                                <h6>The One</h6>
+                                <p><span>20x <img src="./img/co.png" alt=""></span> </p>
+                            </div>
+                            
+    
+                            <div class="singleBanner">
+                                <img src="./img/ikea.png" alt="">
+                                <h6>IKEA</h6>
+                                <p><span>18x <img src="./img/co.png" alt=""></span> </p>
+                            </div>
+    
+                            <div class="singleBanner">
+                                <img src="./img/home-center.png" alt="">
+                                <h6>Home Centre</h6>
+                                <p><span>16x <img src="./img/co.png" alt=""></span> </p>
+                            </div>
+    
+                            <div class="singleBanner">
+                                <img src="./img/ace.png" alt="">
+                                <h6>ACE</h6>
+                                <p><span>12x <img src="./img/co.png" alt=""></span> </p>
+                            </div>
+    
+                            <div class="singleBanner">
+                                <img src="./img/dg2.png" alt="">
+                                <h6>Sharaf DG</h6>
+                                <p><span>12x <img src="./img/co.png" alt=""></span> </p>
+                            </div>
+    
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bannerSecond mb-6">
+                    <div id="servicesListWrapper">
+                        <div class="owl-carousel owl-theme brandsPromo2" id="brandsPromo2">
+                            <div class="singleBanner">
+                                <img src="./img/banner-3.png" alt="">
+                            </div>
+
+                            <div class="singleBanner">
+                                <img src="./img/banner-4.png" alt="">
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bannerForth mb-8">
+                    <div id="servicesListWrapper">
+                        <div class="owl-carousel owl-theme brandsPromo4" id="brandsPromo4">
+                            <a href="hanging-light.html">
+                                <div class="singleBanner">
+                                    <img src="./img/banner-5.png" alt="">
+                                    <div class="card-body">
+                                        <h5>Hanging Light 5</h5>
+                                        <p>Start from <span>AED.109</span> </p>
+                                    </div>
+                                </div>
+                            </a>
+
+                            <a href="hanging-light.html">
+                                <div class="singleBanner">
+                                    <img src="./img/banner-6.png" alt="">
+                                    <div class="card-body">
+                                        <h5>Swinging Chair</h5>
+                                        <p>Start from <span>AED.240</span> </p>
+                                    </div>
+                                </div>
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+                
+
+
+
+
+
+                <div class="mostPopularBrands mb-8">
+                    <div class="heading flex items-center justify-between">
+                        <h5>Consumer Electronics</h5>
+                        <p>
+                            <span>35x <img src="./img/co.png" alt=""></span>
+                            <a href="#">View All</a>
+                        </p>
+                    </div>
+    
+                    <div id="servicesListWrapper">
+                        <div class="owl-carousel owl-theme brandsPromo" id="brandsPromo">
+    
+                            <div class="singleBanner">
+                                <img src="./img/samsung.png" alt="">
+                                <h6>Samsung</h6>
+                                <p><span>20x <img src="./img/co.png" alt=""></span> </p>
+                            </div>
+                            
+    
+                            <div class="singleBanner">
+                                <img src="./img/lg.png" alt="">
+                                <h6>LG</h6>
+                                <p><span>18x <img src="./img/co.png" alt=""></span> </p>
+                            </div>
+    
+                            <div class="singleBanner">
+                                <img src="./img/addc.png" alt="">
+                                <h6>ADDC</h6>
+                                <p><span>16x <img src="./img/co.png" alt=""></span> </p>
+                            </div>
+    
+                            <div class="singleBanner">
+                                <img src="./img/blue-star.png" alt="">
+                                <h6>Blue Star</h6>
+                                <p><span>12x <img src="./img/co.png" alt=""></span> </p>
+                            </div>
+    
+                            <div class="singleBanner">
+                                <img src="./img/whirlpool.png" alt="">
+                                <h6>Whirlpool</h6>
+                                <p><span>12x <img src="./img/co.png" alt=""></span> </p>
+                            </div>
+    
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bannerSecond mb-6">
+                    <div id="servicesListWrapper">
+                        <div class="owl-carousel owl-theme brandsPromo2" id="brandsPromo2">
+                            <div class="singleBanner">
+                                <img src="./img/banner-7.png" alt="">
+                            </div>
+
+                            <div class="singleBanner">
+                                <img src="./img/banner-8.png" alt="">
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bannerForth mb-8">
+                    <div id="servicesListWrapper">
+                        <div class="owl-carousel owl-theme brandsPromo4" id="brandsPromo4">
+                            <a href="iphone.html">
+                                <div class="singleBanner">
+                                    <img src="./img/banner-9.png" alt="">
+                                    <div class="card-body">
+                                        <h5>iPhone 16 Pro Max</h5>
+                                        <p>Start from <span>AED.5699</span> </p>
+                                    </div>
+                                </div>
+                            </a>
+
+                           <a href="apple-watch.html">
+                            <div class="singleBanner">
+                                <img src="./img/banner-10.png" alt="">
+                                <div class="card-body">
+                                    <h5>Smart Watch Ultra </h5>
+                                    <p>Start from <span>AED.1465</span> </p>
+                                </div>
+                            </div>
+                           </a>
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="mostPopularBrands mb-8">
+                    <div class="heading flex items-center justify-between">
+                        <h5>Most Popular Brand</h5>
+                        <p>
+                            <span>20x <img src="./img/co.png" alt=""></span>
+                            <a href="#">View All</a>
+                        </p>
+                    </div>
+
+
+                    <div id="servicesListWrapper">
+                        <div class="owl-carousel owl-theme brandsPromo" id="brandsPromo">
+
+                            <div class="singleBanner">
+                                <img src="./img/h-and-m.png" alt="">
+                                <h6>H&M UAE</h6>
+                                <p><span>20x <img src="./img/co.png" alt=""></span> </p>
+                            </div>
+                            
+    
+                            <div class="singleBanner">
+                                <img src="./img/splash.png" alt="">
+                                <h6>Splash</h6>
+                                <p><span>18x <img src="./img/co.png" alt=""></span> </p>
+                            </div>
+    
+                            <div class="singleBanner">
+                                <img src="./img/namshi.png" alt="">
+                                <h6>Namshi</h6>
+                                <p><span>16x <img src="./img/co.png" alt=""></span> </p>
+                            </div>
+    
+                            <div class="singleBanner">
+                                <img src="./img/max.png" alt="">
+                                <h6>Max Fashion</h6>
+                                <p><span>12x <img src="./img/co.png" alt=""></span> </p>
+                            </div>
+
+                            <div class="singleBanner">
+                                <img src="./img/h-and-m.png" alt="">
+                                <h6>H&M UAE</h6>
+                                <p><span>20x <img src="./img/co.png" alt=""></span> </p>
+                            </div>
+                            
+    
+                            <div class="singleBanner">
+                                <img src="./img/splash.png" alt="">
+                                <h6>Splash</h6>
+                                <p><span>18x <img src="./img/co.png" alt=""></span> </p>
+                            </div>
+    
+                            <div class="singleBanner">
+                                <img src="./img/namshi.png" alt="">
+                                <h6>Namshi</h6>
+                                <p><span>16x <img src="./img/co.png" alt=""></span> </p>
+                            </div>
+    
+                            <div class="singleBanner">
+                                <img src="./img/max.png" alt="">
+                                <h6>Max Fashion</h6>
+                                <p><span>12x <img src="./img/co.png" alt=""></span> </p>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bannerSecond mb-6">
+                    <div id="servicesListWrapper">
+                        <div class="owl-carousel owl-theme brandsPromo2" id="brandsPromo2">
+                            <div class="singleBanner">
+                                <img src="./img/banner-12.png" alt="">
+                            </div>
+
+                            <div class="singleBanner">
+                                <img src="./img/banner-11.png" alt="">
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bannerThird mb-6">
+                    <div id="servicesListWrapper">
+                        <div class="owl-carousel owl-theme brandsPromo3" id="brandsPromo3">
+
+                            <a href="cloths.html">
+                                <div class="singleBanner">
+                                    <img src="./img/banner-new3.png" alt="">
+
+                                    <div class="discount">
+                                        30% OFF
+                                    </div>
+
+                                    <div class="price">
+                                        <h5>AED 199.00 <del>AED 299.00</del> </h5>
+                                    </div>
+
+                                    <h5 class="unlockParam">
+                                        <i class="fa fa-lock"></i> Unlock at 2000 Steps
+                                    </h5>
+
+                                    <div class="likeCommentRewards">
+                                        <p class="rewards">Rewards</p>
+                                        <div class="wrap">
+                                            <div class="singleReward">
+                                                <img src="./img/view.png" alt=""> 2 Littie
+                                            </div>
+    
+                                            <div class="singleReward">
+                                                <img src="./img/like.png" alt=""> 4 Littie
+                                            </div>
+    
+                                            <div class="singleReward">
+                                                <img src="./img/comment.png" alt=""> 7 Littie
+                                            </div>
+    
+                                            <div class="singleReward">
+                                                <img src="./img/rate.png" alt=""> 12 Littie
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="giftBox">
+                                        <small> <sp>Daily 5 Free Gift for Lucky Visitors</sp> <img src="./img/gift.gif" alt=""> </small>
+                                    </div>
+                                    
+                                </div>
+                            </a>
+
+
+                            <a href="cloths.html">
+                                <div class="singleBanner">
+                                    <img src="./img/banner-new3.png" alt="">
+
+                                    <div class="discount">
+                                        20% OFF
+                                    </div>
+
+                                    <div class="price">
+                                        <h5>AED 199.00 <del>AED 299.00</del> </h5>
+                                    </div>
+
+                                    <h5 class="unlockParam">
+                                        <i class="fa fa-lock"></i> Unlock at 2000 Steps
+                                    </h5>
+
+                                    <div class="likeCommentRewards">
+                                        <p class="rewards">Rewards</p>
+                                        <div class="wrap">
+                                            <div class="singleReward">
+                                                <img src="./img/view.png" alt=""> 2 Littie
+                                            </div>
+    
+                                            <div class="singleReward">
+                                                <img src="./img/like.png" alt=""> 4 Littie
+                                            </div>
+    
+                                            <div class="singleReward">
+                                                <img src="./img/comment.png" alt=""> 7 Littie
+                                            </div>
+    
+                                            <div class="singleReward">
+                                                <img src="./img/rate.png" alt=""> 12 Littie
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="giftBox">
+                                        <small> <sp>Daily 5 Free Gift for Lucky Visitors</sp> <img src="./img/gift.gif" alt=""> </small>
+                                    </div>
+                                    
+                                </div>
+                            </a>
+                          
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="topRatedFreelancers mb-6">
+                    <div class="header3">
+                        <h4>Top Rated Freelancer</h4>
+                        <a href="#">View All</a>
+                    </div>
+
+                    <div class="freelancerBox">
+                        <div class="owl-carousel owl-theme" id="freelancer">
+                            <div class="singleFreelancer">
+                                <img src="./img/1.png" alt="">
+
+                                <span><i class="fa fa-star"></i> 4.8</span>
+
+                                <div class="card-body">
+                                    <p>Lina Curter</p>
+                                    <h5>Beautician</h5>
+                                </div>
+                            </div>
+
+                            <div class="singleFreelancer">
+                                <img src="./img/2.png" alt="">
+                                <span><i class="fa fa-star"></i> 4.9</span>
+                                <div class="card-body">
+                                    <p>Alex</p>
+                                    <h5>UI/UX Developer</h5>
+                                </div>
+                            </div>
+
+                            <div class="singleFreelancer">
+                                <img src="./img/1.png" alt="">
+                                <span><i class="fa fa-star"></i> 4.8</span>
+
+                                <div class="card-body">
+                                    <p>Lina Curter</p>
+                                    <h5>Beautician</h5>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="mb-6">
+                    <div class="header3">
+                        <h4>Top Services</h4>
+                        <a href="#">View All</a>
+                    </div>
+                    <div class="bannerThird">
+                        <div id="servicesListWrapper">
+                            <div class="owl-carousel owl-theme brandsPromo3" id="brandsPromo3">
+                                <div class="singleBanner">
+                                    <img src="./img/banner-new4.png" alt="">
+                                </div>
+    
+                                <div class="singleBanner">
+                                    <img src="./img/banner-new4.png" alt="">
+                                </div>
+    
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="mb-6">
+                    <div class="header3">
+                        <h4>Trending Deals</h4>
+                        <a href="#">View All</a>
+                    </div>
+                    <img src="./img/special-banner1.png" class="w-full" alt="">
+
+                    <p class="text-sm mt-2">50% OFF on WIDE collections at MATALAN UAE Stores & ONLINE! New Season BIG SAVINGS!</p>
+                </div>
+                
+                
+                <div class="workshops">
+                    <div class="heading flex items-center justify-between">
+                        <h5>Upcoming Events</h5>
+                        <p>
+                            <a href="challenges.html">View All</a>
+                        </p>
+                    </div>
+
+                    <div class="bannerForth mb-8 readerToHit">
+                        <div id="servicesListWrapper" class="mt-2">
+                            <div class="owl-carousel owl-theme" id="challengesCarousel">
+                                <div class="stat-card singleEvent">
+                                    <img src="./img/1.jpg" alt="">
+                                    <div class="text">
+                                        <div class="joinedPeoples">
+                                            <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                            <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                            <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+            
+                                            <p>100+ Peoples Joined</p>
+                                        </div>
+                                        <p>Social Challenges</p>
+                                        <h6>Earn tokens together</h6>
+            
+                                        <a href="movement-details.html">
+                                            <button class="btn btn-primary" type="button">View Details</button>
+                                        </a>
+            
+                                    </div>
+                                </div>
+                                
+                                <div class="stat-card singleEvent">
+                                    <img src="./img/2.jpg" alt="">
+                                    <div class="text">
+                                    <div class="joinedPeoples">
+                                            <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                            <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                            <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+            
+                                            <p>100+ Peoples Joined</p>
+                                        </div>
+                                    <p>Track Your Steps</p>
+                                    <h6>Stay motivated daily</h6>
+                                    <a href="movement-details.html">
+                                            <button class="btn btn-primary" type="button">View Details</button>
+                                        </a>
+                                    </div>
+                                </div>
+                                
+                                <div class="stat-card singleEvent">
+                                    <img src="./img/3.jpg" alt="">
+                                    <div class="text">
+                                    <div class="joinedPeoples">
+                                            <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                            <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                            <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+            
+                                            <p>100+ Peoples Joined</p>
+                                        </div>
+                                    <p>Safety First</p>
+                                    <h6>Walk in groups</h6>
+                                    <a href="movement-details.html">
+                                            <button class="btn btn-primary" type="button">View Details</button>
+                                        </a>
+                                    </div>
+                                </div>
+                                
+                                <div class="stat-card singleEvent">
+                                    <img src="./img/4.jpg" alt="">
+                                    <div class="text">
+                                    <div class="joinedPeoples">
+                                            <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                            <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                            <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+            
+                                            <p>100+ Peoples Joined</p>
+                                        </div>
+                                    <p>Eco-Friendly</p>
+                                    <h6>Walk for a cause</h6>
+                                    <a href="movement-details.html">
+                                            <button class="btn btn-primary" type="button">View Details</button>
+                                        </a>
+                                    </div>
+                                </div>
+                                
+                                <div class="stat-card singleEvent">
+                                    <img src="./img/5.jpg" alt="">
+                                    <div class="text">
+                                    <div class="joinedPeoples">
+                                            <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                            <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                            <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+            
+                                            <p>100+ Peoples Joined</p>
+                                        </div>
+                                    <p>Invite Friends</p>
+                                    <h6>Grow our community</h6>
+                                    <a href="movement-details.html">
+                                            <button class="btn btn-primary" type="button">View Details</button>
+                                        </a>
+                                    </div>
+                                </div>
+                                
+                                <div class="stat-card singleEvent">
+                                    <img src="./img/6.jpg" alt="">
+                                    <div class="text">
+                                    <div class="joinedPeoples">
+                                            <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                            <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                            <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+            
+                                            <p>100+ Peoples Joined</p>
+                                        </div>
+                                    <p>Fitness Together</p>
+                                    <h6>Join the movement!</h6>
+                                    <a href="movement-details.html">
+                                            <button class="btn btn-primary" type="button">View Details</button>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+
+
+
+
+
+
+
+
+                <div class="mostPopularBrands mb-8">
+                    <div class="heading flex items-center justify-between">
+                        <h5>Food</h5>
+                        <p>
+                            <span>20x <img src="./img/co.png" alt=""></span>
+                            <a href="#">View All</a>
+                        </p>
+                    </div>
+
+
+                    <div id="servicesListWrapper">
+                        <div class="owl-carousel owl-theme brandsPromo" id="brandsPromo">
+
+                            <a href="restaurants.html">
+                                <div class="singleBanner">
+                                    <img src="./img/f1.png" alt="">
+                                    <h6>Uptown arab 
+                                        eatery</h6>
+                                    <p><span>20x <img src="./img/co.png" alt=""></span> </p>
+                                </div>
+                            </a>
+                            
+
+                            <a href="restaurants.html">
+                                <div class="singleBanner">
+                                    <img src="./img/f2.png" alt="">
+                                    <h6>Miracolo Restaurant</h6>
+                                    <p><span>18x <img src="./img/co.png" alt=""></span> </p>
+                                </div>
+                            </a>
+                            
+                            <a href="restaurants.html">
+                            <div class="singleBanner">
+                                <img src="./img/f3.png" alt="">
+                                <h6>Zouzou Restaurant</h6>
+                                <p><span>16x <img src="./img/co.png" alt=""></span> </p>
+                            </div>
+                            </a>
+
+                            <a href="restaurants.html">
+                                <div class="singleBanner">
+                                    <img src="./img/f4.png" alt="">
+                                    <h6>Brass Monkey </h6>
+                                    <p><span>12x <img src="./img/co.png" alt=""></span> </p>
+                                </div>
+                            </a>
+                            
+                            <a href="restaurants.html">
+                            <div class="singleBanner">
+                                <img src="./img/f1.png" alt="">
+                                <h6>Uptown arab 
+                                    eatery</h6>
+                                <p><span>20x <img src="./img/co.png" alt=""></span> </p>
+                            </div>
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bannerSecond mb-6">
+                    <div id="servicesListWrapper">
+                        <div class="owl-carousel owl-theme brandsPromo2" id="brandsPromo2">
+
+                            <a href="restaurants.html">
+                                <div class="singleBanner">
+                                    <img src="./img/banner-13.png" alt="">
+                                </div>
+                            </a>
+
+                            <a href="restaurants.html">
+                                <div class="singleBanner">
+                                    <img src="./img/banner-13.png" alt="">
+                                </div>
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bannerThird mb-8">
+                    <div id="servicesListWrapper">
+                        <div class="owl-carousel owl-theme brandsPromo3" id="brandsPromo3">
+                            <a href="restaurants.html">
+                                <div class="singleBanner">
+                                    <img src="./img/food1.png" alt="">
+                                </div>
+                            </a>
+
+                            <a href="restaurants.html">
+                                <div class="singleBanner">
+                                    <img src="./img/food1.png" alt="">
+                                </div>
+                            </a>
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+            </div>
+
+        </div>
+
+        <div class="bottom-nav">
+            <a href="home.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="listing.html" class="nav-item active">
+                <i class="fa-solid fa-list"></i>
+                <span>Listing</span>
+            </a>
+
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-walking"></i>
+                <span>Walk</span>
+            </a>
+
+            <a href="deals.html" class="nav-item">
+                <i class="fa-solid fa-fire"></i>
+                <span>Deals</span>
+            </a>
+
+            <a href="wallet.html" class="nav-item">
+                <i class="fas fa-wallet"></i>
+                <span>Wallet</span>
+            </a>
+        </div>
+
+    </div>
+
+</body>
+
+<script>
+    $('#listingPromo').owlCarousel({
+        loop: true,
+        margin: 15,
+        nav: false,
+        dots: true,
+        autoplay: false,
+        autoplayTimeout: 4000,
+        smartSpeed: 2000,
+        responsive: {
+            0: {
+                items: 1
+            },
+            600: {
+                items: 1
+            },
+            1000: {
+                items: 1
+            }
+        }
+    });
+
+    $('.brandsPromo').owlCarousel({
+        loop: true,
+        margin: 10,
+        nav: false,
+        dots: true,
+        autoplay: false,
+        autoplayTimeout: 4000,
+        smartSpeed: 2000,
+        responsive: {
+            0: {
+                items: 4.4
+            },
+            600: {
+                items: 4.4
+            },
+            1000: {
+                items: 4.4
+            }
+        }
+    });
+
+    $('.brandsPromo2').owlCarousel({
+        loop: true,
+        margin: 15,
+        nav: false,
+        dots: true,
+        autoplay: false,
+        autoplayTimeout: 4000,
+        smartSpeed: 2000,
+        responsive: {
+            0: {
+                items: 1.2
+            },
+            600: {
+                items: 1.2
+            },
+            1000: {
+                items: 1.2
+            }
+        }
+    });
+
+    $('.brandsPromo3').owlCarousel({
+        loop: true,
+        margin: 15,
+        nav: false,
+        dots: true,
+        autoplay: false,
+        autoplayTimeout: 4000,
+        smartSpeed: 2000,
+        responsive: {
+            0: {
+                items: 1.2
+            },
+            600: {
+                items: 1.2
+            },
+            1000: {
+                items: 1.2
+            }
+        }
+    });
+
+    $('.brandsPromo4').owlCarousel({
+        loop: true,
+        margin: 15,
+        nav: false,
+        dots: true,
+        autoplay: false,
+        autoplayTimeout: 4000,
+        smartSpeed: 2000,
+        responsive: {
+            0: {
+                items: 2.3
+            },
+            600: {
+                items: 2.3
+            },
+            1000: {
+                items: 2.3
+            }
+        }
+    });
+
+    $('#freelancer').owlCarousel({
+        loop: true,
+        margin: 15,
+        nav: false,
+        dots: true,
+        autoplay: false,
+        autoplayTimeout: 4000,
+        smartSpeed: 2000,
+        responsive: {
+            0: {
+                items: 2.2
+            },
+            600: {
+                items: 2.2
+            },
+            1000: {
+                items: 2.2
+            }
+        }
+    });
+
+    
+    $('#challengesCarousel').owlCarousel({
+            loop:true,
+            margin:15,
+            nav:false,
+            dots:false,
+            autoplay:false,
+            responsive:{
+                0:{
+                    items:1.8
+                },
+                600:{
+                    items:1.8
+                },
+                1000:{
+                    items:1.8
+                }
+            }
+        })
+    
+</script>
+
+</html>

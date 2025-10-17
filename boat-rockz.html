@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Liberté - Walk, Earn, Refer & Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v6.7.2/css/pro.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/details.css">
+
+    <script>
+        // Apply saved theme ASAP (before header loads)
+        (function () {
+          const isLight = localStorage.getItem('lightMode') === 'true';
+          document.querySelector('.app-container')?.classList.toggle('light', isLight);
+        })();
+        
+        $(function () {
+          $("#includedHeader").load("header.html", function () {
+            // After header is in the DOM, sync the toggle
+            const isLight = localStorage.getItem('lightMode') === 'true';
+            $('.app-container').toggleClass('light', isLight);
+            $('#modeSwitcher').prop('checked', isLight);
+        
+            // Delegated handler (works even if header is reloaded later)
+            $(document).off('change.modeSwitcher')
+              .on('change.modeSwitcher', '#modeSwitcher', function () {
+                const on = this.checked;
+                $('.app-container').toggleClass('light', on);
+                localStorage.setItem('lightMode', on ? 'true' : 'false');
+              });
+        
+            // User menu toggle (delegated)
+            $(document).off('click.userBtn')
+              .on('click.userBtn', '#user', function (e) {
+                e.stopPropagation();
+                $('#userMenu').toggleClass('active');
+              });
+        
+            // Close on outside click
+            $(document).off('click.userMenuClose')
+              .on('click.userMenuClose', function () {
+                $('#userMenu').removeClass('active');
+              });
+        
+            // Keep clicks inside menu from bubbling
+            $(document).off('click.userMenuInside')
+              .on('click.userMenuInside', '#userMenu', function (e) {
+                e.stopPropagation();
+              });
+          });
+        });
+    </script>
+
+</head>
+
+<body>
+    <div class="app-container">
+
+        <div class="screen">
+
+            <div id="includedHeader"></div>
+
+            <div class="productDetails p-4">
+
+                <div class="topArea flex items-center justify-between mb-4">
+                    <button class="btn btn-primary" type="button">AED.2657 <del>AED.3657</del> </button>
+                    <div class="flex items-center gap-2">
+                        <span>-50%</span>
+
+                        <i class="fa-regular fa-share-nodes"></i>
+                    </div>
+                </div>
+
+                <div class="owl-carousel owl-theme" id="productImages">
+                    <div class="singleImage">
+                        <img src="./img/headphone.png" alt="">
+                        <h2 class="overlayText">450 POLO</h2>
+
+                        <i class="fa fa-lock" id="locked"></i>
+                    </div>
+                </div>
+
+
+                <div class="giftBox">
+                    <small>Daily 5 Free Gift for Lucky Visitors <img src="./img/gift.png" alt=""> </small>
+                </div>
+                
+
+                <div class="mb-4 mt-4">
+                    <div class="flex justify-between text-sm mb-2 progress">
+                        <span> <small> <i class="fa-solid fa-shoe-prints"></i> Walk 2000 Steps to Unlock</small> <small> <i class="fa fa-clock"></i> 20 Hours Left</small> </span>
+                        <span>3 Items Left</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 70%"></div>
+                    </div>
+                </div>
+
+
+                <h2>Rockerz 450 POLO</h2>
+                <p> Over Ear Bluetooth Headphones with Upto 15 Hours Playback, Adaptive Headband, 40mm Dynamic Driver, 300 mah Battery</p>
+
+                <h6 class="colors">
+                    Choose your colour 
+
+                    <span>
+                        <small><i class="fa-solid fa-circle" style="color:white;border:1px solid #ddd"></i> White</small>
+                        <small><i class="fa-solid fa-circle" style="color:black"></i> Black</small>
+                    </span>
+                </h6>
+
+                <div class="meta">
+                    <div class="box">
+                        2.3k <img src="./img/view.png" alt="">
+                    </div>
+
+                    <div class="box">
+                        1.3k <img src="./img/like.png" alt="">
+                    </div>
+
+                    <div class="box">
+                        2.4k <img src="./img/comment.png" alt="">
+                    </div>
+
+                    <div class="box">
+                        4.9 <img src="./img/rate.png" alt="">
+                    </div>
+                </div>
+
+
+                <div class="policies card mb-4">
+                    <div class="singlePolicies">
+                        <img src="./img/warranty.png" alt="">
+                        <p class="text-sm">1 Year <br>
+                            Warranty</p>
+                    </div>
+                    <div class="singlePolicies">
+                        <img src="./img/replacement.png" alt="">
+                        <p class="text-sm">7 Day <br>
+                            Replacement</p>
+                    </div>
+
+                    <div class="singlePolicies">
+                        <img src="./img/shipping.png" alt="">
+                        <p class="text-sm">Free <br>
+                            Shipping</p>
+                    </div>
+                </div>
+
+
+                <div class="companyDetails card flex items-center justify-between">
+                    <div class="left">
+                        <p>Company Name</p>
+                        <img src="./img/boat.png" class="companyLogo" alt="">
+                    </div>
+                    <div class="right">
+                        <span class="rating"><i class="fa fa-star"></i> 4.9</span>
+
+                        <span class="soldItmes">200+ Unit Sold</span>
+                    </div>
+                </div>
+
+
+
+                <!-- Tabs -->
+                <div class="productTabs mt-8" id="productTabs">
+                    <div class="tab-header" role="tablist" aria-label="Product details">
+                    <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-desc" id="tab-desc-btn">
+                        Description
+                    </button>
+                    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-spec" id="tab-spec-btn">
+                        Specification
+                    </button>
+                    <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-rev" id="tab-rev-btn">
+                        Reviews
+                    </button>
+                    </div>
+                
+                    <div class="tab-panels">
+                    <!-- Description -->
+                    <section class="tab-panel active" id="tab-desc" role="tabpanel" aria-labelledby="tab-desc-btn" tabindex="0">
+                        <h5 class="mt-0">Rockerz 450R</h5>
+                        <p>Set your mind ablaze with boAt Rockerz 450 — our slick headphones that offer immersive sound quality and add luxury to your sound. Propelled by crystal clear 40mm dynamic drivers, slip into an alternate HD immersive audio reality. The soft cornered matte black finish allows for a comfortable fit, propagated by plush foam in adaptive and adjustable design. Choose your mode, go wireless with Bluetooth V4.2 or connect an aux wire that doesn’t cause any drain on the 300mAh rechargeable lithium battery.</p>
+                
+                        <h6>HD Immersive Audio</h6>
+                        <p>Immerse yourself with 40mm drivers tuned for clarity and a punchy low-end. Enjoy up to 15 hours of playback on a single charge.</p>
+                
+                        <h6>Adaptive Ear Cups and Headband</h6>
+                        <p>Feather-soft cushions with adjustable sliders offer long-session comfort and excellent passive isolation.</p>
+                
+                        <h6>Verified Reviews</h6>
+                        <p>Thousands of happy users vouch for comfort, clarity, and battery life that goes the distance.</p>
+                    </section>
+                
+                    <!-- Specification -->
+                    <section class="tab-panel" id="tab-spec" role="tabpanel" aria-labelledby="tab-spec-btn" tabindex="0">
+                        <ul class="spec-list">
+                        <li><span>Driver Size</span><b>40 mm Dynamic</b></li>
+                        <li><span>Bluetooth Version</span><b>v4.2</b></li>
+                        <li><span>Playback Time</span><b>Up to 15 Hours</b></li>
+                        <li><span>Battery</span><b>300 mAh (Li-ion)</b></li>
+                        <li><span>Charging Time</span><b>~2 Hours</b></li>
+                        <li><span>Connector</span><b>3.5mm AUX (wired mode)</b></li>
+                        <li><span>Mic</span><b>In-built</b></li>
+                        <li><span>Weight</span><b>~180 g</b></li>
+                        <li><span>Warranty</span><b>1 Year</b></li>
+                        </ul>
+                    </section>
+                
+                    <!-- Reviews -->
+                    <section class="tab-panel" id="tab-rev" role="tabpanel" aria-labelledby="tab-rev-btn" tabindex="0">
+                        <div class="reviews-summary">
+                        <div class="stars">
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+                        </div>
+                        <b>4.1 out of 5</b>
+                        <small>12,245+ global ratings</small>
+                        </div>
+                
+                        <div class="review-card">
+                        <div class="review-head">
+                            <b>Arpan</b>
+                            <span class="stars sm">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                            <i class="fa-regular fa-star"></i>
+                            </span>
+                        </div>
+                        <p>Solid value for the price. Sound quality is punchy, battery easily lasts a workday, and comfort is great for long sessions.</p>
+                        <small class="muted">Verified Purchase · 2 days ago</small>
+                        </div>
+                
+                        <button class="btn btn-primary full mt-3">Add Review</button>
+                    </section>
+                    </div>
+                </div>
+  
+
+
+                <div class="bannerForth mt-8">
+                    <div class="heading flex items-center justify-between">
+                        <h5>Related Product</h5>
+                        <p>
+                            <span>20x <img src="./img/co.png" alt=""></span>
+                            <a href="#">View All</a>
+                        </p>
+                    </div>
+
+                    <div id="servicesListWrapper">
+                        <div class="owl-carousel owl-theme brandsPromo4" id="brandsPromo4">
+                            <div class="singleBanner">
+                                <img src="./img/banner-9.png" alt="">
+                                <div class="card-body">
+                                    <h5>iPhone 16 Pro Max</h5>
+                                    <p>Start from <span>AED.5699</span> </p>
+                                </div>
+                            </div>
+
+                            <div class="singleBanner">
+                                <img src="./img/banner-10.png" alt="">
+                                <div class="card-body">
+                                    <h5>Smart Watch Ultra </h5>
+                                    <p>Start from <span>AED.1465</span> </p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+            </div>
+
+
+
+        </div>
+
+        <div class="bottom-nav">
+            <a href="home.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="listing.html" class="nav-item">
+                <i class="fa-solid fa-list"></i>
+                <span>Listing</span>
+            </a>
+
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-walking"></i>
+                <span>Walk</span>
+            </a>
+
+            <a href="deals.html" class="nav-item">
+                <i class="fa-solid fa-fire"></i>
+                <span>Deals</span>
+            </a>
+
+            <a href="wallet.html" class="nav-item">
+                <i class="fas fa-wallet"></i>
+                <span>Wallet</span>
+            </a>
+        </div>
+
+    </div>
+
+</body>
+
+<script>
+    
+    $('#productImages').owlCarousel({
+        loop:true,
+        margin:10,
+        nav:false,
+        dots:true,
+        autoplay:false,
+        responsive:{
+            0:{
+                items:1
+            },
+            600:{
+                items:1
+            },
+            1000:{
+                items:1
+            }
+        }
+    });
+
+
+
+    (function () {
+    const tabsWrap = document.getElementById('productTabs');
+    if (!tabsWrap) return;
+
+    const btns = tabsWrap.querySelectorAll('.tab-btn');
+    const panels = tabsWrap.querySelectorAll('.tab-panel');
+
+    function activate(idx) {
+      btns.forEach((b,i) => {
+        const active = i === idx;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      panels.forEach((p,i) => p.classList.toggle('active', i === idx));
+    }
+
+    btns.forEach((btn, i) => {
+      btn.addEventListener('click', () => activate(i));
+      // keyboard support
+      btn.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') activate((i + 1) % btns.length);
+        if (e.key === 'ArrowLeft')  activate((i - 1 + btns.length) % btns.length);
+      });
+    });
+
+    // default: Description
+    activate(0);
+  })();
+
+
+  $('.brandsPromo4').owlCarousel({
+        loop: true,
+        margin: 15,
+        nav: false,
+        dots: true,
+        autoplay: false,
+        autoplayTimeout: 4000,
+        smartSpeed: 2000,
+        responsive: {
+            0: {
+                items: 2.3
+            },
+            600: {
+                items: 2.3
+            },
+            1000: {
+                items: 2.3
+            }
+        }
+    });
+
+</script>
+
+</html>

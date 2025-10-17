@@ -1,0 +1,1472 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Liberté - Walk, Earn, Refer & Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v6.7.2/css/pro.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <!-- Add SweetAlert2 JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <link rel="stylesheet" href="./css/style.css">
+
+    <style>
+        .wheel-section {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                padding: 40px 20px;
+            }
+    
+            .wheel-container {
+                position: relative;
+                width: 300px;
+                height: 300px;
+                margin-bottom: 60px;
+            }
+    
+            .wheel-container::before{
+                content: '';
+                width: calc(100% + 30px);
+                height: calc(100% + 30px);
+                position: absolute;
+                top: -15px;
+                left: -15px;
+                border-radius: 50%;
+                background: url('./img/border.png');
+                z-index: 5;
+                transition: background 0.3s ease;
+                background-size: cover;
+            }
+    
+            .wheel {
+                width: 300px;
+                height: 300px;
+                border-radius: 50%;
+                position: relative;
+                /* border: 6px solid #FFD700; */
+                background: conic-gradient(from 0deg, #fc8747 0deg 45deg, #f6cc05 45deg 90deg, #f8584c 90deg 135deg, #0088ad 135deg 180deg, #dc104f 180deg 225deg, #198f77 225deg 270deg, #f6b604 270deg 315deg, #4ab48b 315deg 360deg);
+                transition: transform 4s cubic-bezier(0.23, 1, 0.32, 1);
+                z-index: 11;
+            }
+    
+            .wheel-segment {
+                display: none;
+            }
+    
+            .segment-text {
+                position: absolute;
+                color: black;
+                font-weight: bold;
+                font-size: 16px;
+                text-align: center;
+            }
+    
+            .segment-text img{
+                width:30px
+            }
+    
+            .segment-text span{
+                display: block;
+                font-size: 10px;
+                max-width: 50px;
+                text-align: center;
+                line-height: 1;
+                text-transform: uppercase;
+            }
+    
+            .segment-text.text-1 {
+                top: 19px;
+                left: 55%;
+                transform: translateX(0%) rotate(20deg);
+                color: #000;
+            }
+    
+            .segment-text.text-1 img{
+                border-radius:50%
+            }
+    
+            .segment-text.text-3 {
+                top: 80px;
+                right: 20px;
+                transform: rotate(66deg);
+                /* color: #55a7a7; */
+                text-transform: uppercase;
+            }
+            .segment-text.text-5 {
+                top: 63.5%;
+                right: 18px;
+                transform: translateY(-50%) rotate(109deg);
+                color:white
+            }
+            .segment-text.text-5 img{
+                filter: invert(1) brightness(50);
+            }
+    
+    
+            .segment-text.text-2 {
+                bottom: 20px;
+                right: 83px;
+                transform: rotate(156deg);
+                text-transform: uppercase;
+                color: white;
+            }
+    
+    
+            .segment-text.text-10 {
+                bottom: 20px;
+                left: 36%;
+                transform: translateX(-50%) rotate(205deg);
+                color: white;
+             }
+    
+             .segment-text.text-10 h6{
+                font-size: 25px;
+             }
+    
+            .segment-text.text-8 {
+                bottom: 80px;
+                left: 9px;
+                text-transform: uppercase;
+                transform: rotate(245deg);
+                color: white;
+             }
+    
+             .segment-text.text-8 img{
+                filter: invert(1) brightness(50);
+             }
+    
+            .segment-text.text-6 { 
+                top: 83px;
+                left: 23px;
+                transform: rotate(-72deg);
+            }
+    
+    
+            .segment-text.text-4 {
+                top: 21px;
+                left: 79px;
+                transform: rotate(-28deg);
+                text-transform: uppercase;
+            }
+    
+            .segment-text.text-0_50 {
+                bottom: 102px;
+                left: 20px;
+                transform: rotate(-17deg);
+                color: #fdef9a; 
+            }
+    
+    
+            .segment-text.text-0_25 {
+                top: 104px;
+                left: 20px;
+                transform: rotate(16deg);
+        
+                text-transform: uppercase; 
+            }
+            .segment-text.text-15 {
+                top: 58px;
+                left: 48px;
+                transform: rotate(42deg);
+       
+            }
+            .segment-text.text-20 {
+                top: 32px;
+                left: 95px;
+                transform: rotate(75deg);
+                color: #55a7a7;
+                text-transform: uppercase;
+             }
+    
+            .center-circle {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                width: 50px;
+                height: 50px;
+                background: radial-gradient(#ffed95, #eb9900);
+                border-radius: 50%;
+                z-index: 10;
+                border: 4px solid #ffd520a8;
+            }
+    
+            .arrow {
+                position: absolute;
+                top: -20px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 0;
+                height: 0;
+                border-left: 12px solid transparent;
+                border-right: 12px solid transparent;
+                border-top: 30px solid #e91e1e;
+                z-index: 51;
+            }
+    
+            .wheel-stand {
+                position: absolute;
+                bottom: -50px;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 300px;
+                height: 200px;
+                background: url(./img/Frame.png);
+                border-radius: 75px;
+                background-size: contain;
+                background-repeat: no-repeat;
+                background-position: center;
+            }
+    
+            .spin-info {
+                text-align: center;
+                margin-bottom: 20px;
+                font-size: 18px;
+                font-weight: 500;
+                color: white;
+            }
+    
+            .spin-button {
+                background: linear-gradient(135deg, #ffd700, #ffb347);
+                border: none;
+                border-radius: 25px;
+                padding: 18px 80px;
+                font-size: 18px;
+                font-weight: bold;
+                color: #2c3e50;
+                cursor: pointer;
+                box-shadow: 0 8px 25px rgba(255, 215, 0, 0.3);
+                transition: all 0.3s ease;
+            }
+    
+            .spin-button:hover:not(:disabled) {
+                transform: translateY(-3px);
+                box-shadow: 0 12px 30px rgba(255, 215, 0, 0.4);
+            }
+    
+            .spin-button:active:not(:disabled) {
+                transform: translateY(-1px);
+            }
+    
+            .spin-button:disabled {
+                opacity: 0.6;
+                cursor: not-allowed;
+                transform: none;
+            }
+    
+            /* Popup Styles */
+            .popup-overlay {
+                display: none;
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.7);
+                z-index: 1000;
+                animation: fadeIn 0.3s ease;
+            }
+    
+            .popup-content {
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: linear-gradient(135deg, #1a9cb0, #0f5c6b);
+                border-radius: 20px;
+                padding: 40px 30px;
+                text-align: center;
+                max-width: 320px;
+                width: 90%;
+                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            }
+    
+            .popup-emoji {
+                font-size: 60px;
+                margin-bottom: 10px;
+                line-height: 1;
+            }
+    
+            .popup-title {
+                font-size: 28px;
+                font-weight: bold;
+                margin-bottom: 20px;
+                color: #ffd700;
+            }
+    
+            .popup-amount {
+                font-size: 40px;
+                font-weight: bold;
+                line-height: 1;
+                color: white;
+                margin: 20px 0;
+            }
+    
+            .popup-message {
+                font-size: 16px;
+                margin-bottom: 30px;
+                opacity: 0.9;
+                color: white;
+            }
+    
+            .popup-button {
+                background: linear-gradient(135deg, #00bcd4, #0097a7);
+                border: none;
+                border-radius: 25px;
+                padding: 15px 40px;
+                font-size: 16px;
+                font-weight: 600;
+                color: white;
+                cursor: pointer;
+                box-shadow: 0 6px 20px rgba(0, 188, 212, 0.3);
+                transition: all 0.3s ease;
+            }
+    
+            .popup-button:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 8px 25px rgba(0, 188, 212, 0.4);
+            }
+    
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+    
+            .text-white { color: white; }
+            .fas { font-family: "Font Awesome 6 Pro"; }
+            .p-4 { padding: 1rem; }
+            .flex { display: flex; }
+            .items-center { align-items: center; }
+            .justify-center { justify-content: center; }
+            .rounded-full { border-radius: 9999px; }
+    
+           
+    
+            .dailyRewardList h5{
+                font-size: 20px;
+                margin-bottom: 10px;
+                color: white;
+            }
+    
+            .dailyRewardList .singleDayRewards{
+                background: rgba(255, 255, 255, 0.2);
+                border: 1px solid rgba(255, 255, 255, 0.3);
+                padding:15px;
+                border-radius:10px;
+                margin-top:10px;
+                display:flex;
+                align-items:center;
+                justify-content: space-between;
+            }
+    
+            .dailyRewardList .singleDayRewards h6{
+                font-size: 13px;
+                color: #fdef9a;
+                align-items: center;
+                display: flex;
+                font-weight: 500;
+            }
+    
+            .dailyRewardList .singleDayRewards h6 img{
+                width: 22px;
+                height: 22px;
+                margin-right: 5px;
+                object-fit: contain;
+            }
+    
+            .dailyRewardList .singleDayRewards p{
+                font-size:12px
+            }
+    
+    </style>
+
+<script>
+    // Apply saved theme ASAP (before header loads)
+    (function () {
+      const isLight = localStorage.getItem('lightMode') === 'true';
+      document.querySelector('.app-container')?.classList.toggle('light', isLight);
+    })();
+    
+    $(function () {
+      $("#includedHeader").load("header.html", function () {
+        // After header is in the DOM, sync the toggle
+        const isLight = localStorage.getItem('lightMode') === 'true';
+        $('.app-container').toggleClass('light', isLight);
+        $('#modeSwitcher').prop('checked', isLight);
+    
+        // Delegated handler (works even if header is reloaded later)
+        $(document).off('change.modeSwitcher')
+          .on('change.modeSwitcher', '#modeSwitcher', function () {
+            const on = this.checked;
+            $('.app-container').toggleClass('light', on);
+            localStorage.setItem('lightMode', on ? 'true' : 'false');
+          });
+    
+        // User menu toggle (delegated)
+        $(document).off('click.userBtn')
+          .on('click.userBtn', '#user', function (e) {
+            e.stopPropagation();
+            $('#userMenu').toggleClass('active');
+          });
+    
+        // Close on outside click
+        $(document).off('click.userMenuClose')
+          .on('click.userMenuClose', function () {
+            $('#userMenu').removeClass('active');
+          });
+    
+        // Keep clicks inside menu from bubbling
+        $(document).off('click.userMenuInside')
+          .on('click.userMenuInside', '#userMenu', function (e) {
+            e.stopPropagation();
+          });
+      });
+    });
+</script>
+
+</head>
+
+<body>
+<div class="app-container">
+    
+<div id="dashboard-screen" class="screen">
+            
+
+<div id="walk-screen">
+    <div id="includedHeader"></div>
+
+    <div class="p-4">
+        <div class="wheel-section">
+            <div class="wheel-container">
+                <div class="arrow"></div>
+                <div class="wheel" id="spinWheel">
+                    <div class="segment-text text-1">
+                        <img src="./img/macdonald.png" alt="">
+                        <span>Free Icecream</span>
+                    </div>
+
+                    <div class="segment-text text-3">
+                        <img src="./img/papa.svg" alt="">
+                        <span>⁠Buy 1 Get 1 Pizza</span>
+                    </div>
+
+                    <div class="segment-text text-5">
+                        <img src="./img/kidzee.png" alt="">
+                        <span>⁠Free Entry</span>
+                    </div>
+
+                   <div class="segment-text text-2">
+                        <img src="./img/golds.png" alt="">
+                        <span>⁠Free Day Pass</span>
+                    </div>
+
+                    <div class="segment-text text-10">
+                        <h6>🔄</h6>
+                        <span>Spin Again!</span>
+                    </div>
+
+                   <div class="segment-text text-8">
+                        <img src="./img/careem.png" alt="">
+                        <span>⁠Free Ride Credit </span>
+                    </div>
+
+                   <div class="segment-text text-6">
+                        <img src="./img/joe-th-juice.png" alt="">
+                        <span>Free Juice</span>
+                    </div>
+
+                    <div class="segment-text text-4">
+                        <img src="./img/vox-cinema.png" alt="">
+                        <span>Free Popcorn</span>
+                    </div>
+                    
+                    <div class="center-circle"></div>
+                </div>
+                <div class="wheel-stand"></div>
+            </div>
+
+            <div class="spin-info">
+                <span id="spinsLeft">10</span>/10 Spin left
+            </div>
+
+            <button class="spin-button" id="spinButton">Spin Now</button>
+        </div>
+
+        <div class="dailyRewardList">
+            <h5>Your Daily Reward List</h5>
+
+            <div class="singleDayRewards">
+                <h6> <img src="./img/macdonald.png" style="border-radius:50%" alt=""> Free Ice Cream</h6>
+                <p class="fs-xs">30th Aug 2025</p>
+            </div>
+
+            <div class="singleDayRewards">
+                <h6><img src="./img/papa.svg" alt=""> Buy 1 Get 1 Pizza</h6>
+                <p class="fs-xs">29th Aug 2025</p>
+            </div>
+
+            <div class="singleDayRewards">
+                <h6><img src="./img/joe-th-juice.png" alt=""> Free Juice</h6>
+                <p class="fs-xs">28th Aug 2025</p>
+            </div>
+
+            <div class="singleDayRewards">
+                <h6><img src="./img/vox-cinema.png" alt=""> Free Popcorn</h6>
+                <p class="fs-xs">27th Aug 2025</p>
+            </div>
+
+            <div class="singleDayRewards">
+                <h6><img src="./img/careem.png" alt=""> Free Ride Credit</h6>
+                <p class="fs-xs">26th Aug 2025</p>
+            </div>
+
+            <div class="singleDayRewards">
+                <h6><img src="./img/golds.png" alt=""> Free Day Pass</h6>
+                <p class="fs-xs">25th Aug 2025</p>
+            </div>
+
+            <div class="singleDayRewards">
+                <h6><img src="./img/kidzee.png" alt=""> Free Entry</h6>
+                <p class="fs-xs">24th Aug 2025</p>
+            </div>
+
+        </div>
+ 
+
+        <!-- Popup -->
+        <div id="rewardPopup" class="popup-overlay">
+            <div class="popup-content">
+                <div class="popup-emoji">🎉</div>
+                <div class="popup-title">Congratulations!</div>
+                <div class="popup-amount" id="popupAmount">$5.00</div>
+                <div class="popup-message">You won this amazing reward!</div>
+                <button class="popup-button" id="popupCloseBtn">Collect Reward</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        class DailyRewardSpinner {
+  constructor() {
+    this.wheel = document.getElementById('spinWheel');
+    this.spinButton = document.getElementById('spinButton');
+    this.spinsLeftDisplay = document.getElementById('spinsLeft');
+    this.rewardPopup = document.getElementById('rewardPopup');
+    this.popupAmount = document.getElementById('popupAmount');
+    this.popupCloseBtn = document.getElementById('popupCloseBtn');
+
+    this.segmentAngle = 360 / 8; // 45°
+    this.isSpinning = false;
+
+    this.setupSegments();       // <— add data attributes here
+    this.initializeGame();
+    this.bindEvents();
+  }
+
+  // Tag each visual label with text and index
+  setupSegments() {
+    const mapping = [
+      ['.text-1',  "Free Ice Cream - McDonald\'s 🍦"],  // top
+      ['.text-3',  "Buy 1 Get 1 Pizza - Papa John\'s 🍕"],
+      ['.text-5',  "Free Entry - KidZania 🎪"],
+      ['.text-2',  "Free Day Pass - Gold\'s Gym 💪"],
+      ['.text-10', "Spin Again! 🔄"],                    // bottom
+      ['.text-8',  "Free Ride Credit - Careem 🚗"],
+      ['.text-6',  "Free Juice - Joe & The Juice 🧃"],
+      ['.text-4',  "Free Popcorn - VOX Cinema 🍿"]
+    ];
+
+    this.segmentEls = [];
+    mapping.forEach(([sel, text], idx) => {
+      const el = this.wheel.querySelector(sel);
+      if (el) {
+        el.dataset.segmentIndex = idx;
+        el.dataset.segmentText  = text;
+        this.segmentEls.push(el);
+      }
+    });
+  }
+
+  initializeGame() {
+    const today = new Date().toDateString();
+    // const savedData = JSON.parse(localStorage.getItem('dailyRewardSpinner') || '{}');
+    const savedData = 10;
+
+    if (savedData.lastPlayDate === today) {
+      this.spinsLeft = Number.isFinite(savedData.spinsLeft) ? savedData.spinsLeft : 10;
+    } else {
+      this.spinsLeft = 10;
+      this.saveGameData(today);
+    }
+    this.updateDisplay();
+  }
+
+  saveGameData(date = null) {
+    const today = date || new Date().toDateString();
+    localStorage.setItem(
+      'dailyRewardSpinner',
+      JSON.stringify({ lastPlayDate: today, spinsLeft: this.spinsLeft })
+    );
+  }
+
+  updateDisplay() {
+    this.spinsLeftDisplay.textContent = this.spinsLeft;
+    if (this.spinsLeft <= 0) {
+      this.spinButton.textContent = 'No Spins Left Today';
+      this.spinButton.disabled = true;
+    } else if (this.isSpinning) {
+      this.spinButton.textContent = 'Spinning...';
+      this.spinButton.disabled = true;
+    } else {
+      this.spinButton.textContent = 'Spin Now';
+      this.spinButton.disabled = false;
+    }
+  }
+
+  bindEvents() {
+    this.spinButton.addEventListener('click', () => this.startSpin());
+
+    this.popupCloseBtn.addEventListener('click', () => this.closePopup());
+    this.rewardPopup.addEventListener('click', (e) => {
+      if (e.target === this.rewardPopup) this.closePopup();
+    });
+
+    const userElement = document.getElementById('user');
+    if (userElement) {
+      userElement.addEventListener('click', () => {
+        const menu = document.getElementById('userMenu');
+        if (menu) menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+      });
+    }
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.dropdown')) {
+        const menu = document.getElementById('userMenu');
+        if (menu) menu.style.display = 'none';
+      }
+    });
+  }
+
+  startSpin() {
+    if (this.spinsLeft <= 0 || this.isSpinning) return;
+
+    this.isSpinning = true;
+    this.spinsLeft--;
+    this.updateDisplay();
+    this.saveGameData();
+
+    // Spin to a truly random angle (we’ll detect the winner AFTER the spin)
+    const extraRotations = 6 + Math.random() * 2;     // 6–8 full spins
+    const randomAngle = Math.random() * 360;          // 0–360°
+    const totalRotation = (extraRotations * 360) + randomAngle;
+
+    // Reset + animate
+    this.wheel.style.transition = 'none';
+    this.wheel.style.transform = 'rotate(0deg)';
+    this.wheel.offsetHeight; // reflow
+    this.wheel.style.transition = 'transform 4s cubic-bezier(0.23, 1, 0.32, 1)';
+    this.wheel.style.transform = `rotate(${totalRotation}deg)`;
+
+    // When animation finishes, figure out which label is under the arrow
+    const onEnd = () => {
+      const rewardText = this.getWinnerByGeometry();
+      this.showRewardPopup(rewardText);
+      this.isSpinning = false;
+      this.updateDisplay();
+      this.wheel.removeEventListener('transitionend', onEnd);
+    };
+    this.wheel.addEventListener('transitionend', onEnd);
+  }
+
+  // Find the .segment-text whose center is closest to the arrow direction (12 o’clock)
+  getWinnerByGeometry() {
+    const rect = this.wheel.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top  + rect.height / 2;
+
+    const targetAngle = -90; // up (12 o’clock)
+
+    let bestEl = null;
+    let bestDelta = Infinity;
+
+    for (const el of this.segmentEls) {
+      const r = el.getBoundingClientRect();
+      const ex = r.left + r.width / 2;
+      const ey = r.top  + r.height / 2;
+
+      const angle = Math.atan2(ey - cy, ex - cx) * 180 / Math.PI; // -180..180
+      let delta = Math.abs(this.normalizeAngle(angle - targetAngle));
+      if (delta > 180) delta = 360 - delta;
+
+      if (delta < bestDelta) {
+        bestDelta = delta;
+        bestEl = el;
+      }
+    }
+    return bestEl?.dataset.segmentText || 'Reward';
+  }
+
+  normalizeAngle(deg) {
+    return ((deg % 360) + 360) % 360;
+  }
+
+  showRewardPopup(text) {
+    this.popupAmount.textContent = text;
+    this.rewardPopup.style.display = 'block';
+  }
+
+  closePopup() {
+    this.rewardPopup.style.display = 'none';
+    this.isSpinning = false;
+    this.updateDisplay();
+  }
+}
+
+// Init
+document.addEventListener('DOMContentLoaded', () => {
+  new DailyRewardSpinner();
+});
+
+</script>
+
+<!-- DEBUG-VIEW ENDED 3 APPPATH/Views/Web/reward.php -->
+<!-- DEBUG-VIEW START 4 APPPATH/Views/Web/includes/buttom_bar.php -->
+</div>
+<div class="bottom-nav">
+    <a href="home.html" class="nav-item">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+    </a>
+
+    <a href="listing.html" class="nav-item">
+        <i class="fa-solid fa-list"></i>
+        <span>Listing</span>
+    </a>
+
+    <a href="index.html" class="nav-item active">
+        <i class="fas fa-walking"></i>
+        <span>Walk</span>
+    </a>
+   
+    <a href="deals.html" class="nav-item">
+        <i class="fa-solid fa-fire"></i>
+        <span>Deals</span>
+    </a>
+   
+    <a href="wallet.html" class="nav-item">
+        <i class="fas fa-wallet"></i>
+        <span>Wallet</span>
+    </a>
+
+</div>
+</div>
+<!-- DEBUG-VIEW ENDED 4 APPPATH/Views/Web/includes/buttom_bar.php -->
+<!-- DEBUG-VIEW START 5 APPPATH/Views/Web/includes/footer.php -->
+    <!-- JavaScript -->
+    <script>
+
+    function handleLogout() {
+        localStorage.removeItem('isWalking');
+        localStorage.removeItem('stepCount');
+        localStorage.clear();
+
+        window.location.href = 'https://projectlbt.visulz.com/logout';
+    }
+
+
+        $(document).ready(function () {
+
+            $('#rewardCarousel').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: false,
+                autoplay: true,
+                autoplayTimeout: 4000,
+                smartSpeed:2000,
+                responsive: {
+                    0: {
+                        items: 1.7
+                    },
+                    600: {
+                        items: 1.7
+                    },
+                    1000: {
+                        items: 1.7
+                    }
+                }
+            });
+
+
+            $('#dailyRewards').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: true,
+                autoplayTimeout: 4000,
+                smartSpeed:2000,
+                responsive: {
+                    0: {
+                        items: 2.4
+                    },
+                    600: {
+                        items: 2.4
+                    },
+                    1000: {
+                        items: 2.4
+                    }
+                }
+            });
+
+            $('#dailyRewards2').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: true,
+                autoplayTimeout: 4000,
+                smartSpeed:2000,
+                responsive: {
+                    0: {
+                        items: 2.4
+                    },
+                    600: {
+                        items: 2.4
+                    },
+                    1000: {
+                        items: 2.4
+                    }
+                }
+            });
+
+
+            $('#offerCarousel').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: false,
+                autoplayTimeout: 4000,
+                smartSpeed:2000,
+                responsive: {
+                    0: {
+                        items: 1.1
+                    },
+                    600: {
+                        items: 1.1
+                    },
+                    1000: {
+                        items: 1.1
+                    }
+                }
+            });
+
+
+            $('#offerCarousel2').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: false,
+                autoplayTimeout: 4000,
+                smartSpeed:2000,
+                responsive: {
+                    0: {
+                        items: 1.1
+                    },
+                    600: {
+                        items: 1.1
+                    },
+                    1000: {
+                        items: 1.1
+                    }
+                }
+            });
+
+            
+            $('#offerCarousel3').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: false,
+                autoplayTimeout: 4000,
+                smartSpeed:2000,
+                responsive: {
+                    0: {
+                        items: 1.1
+                    },
+                    600: {
+                        items: 1.1
+                    },
+                    1000: {
+                        items: 1.1
+                    }
+                }
+            });
+
+            const $servicesList = $("#servicesList");
+
+            // Initialize carousel
+            $servicesList.owlCarousel({
+            loop: true,
+            margin: 15,
+            autoplay: true,
+            autoplayTimeout: 2000,
+            autoplayHoverPause: true,
+            responsive: {
+                0: { items: 4.2 },
+                600: { items: 4.2 },
+                1000: { items: 4.2 }
+            }
+            });
+
+            // Grid toggle
+            $('#gridSwitch').on('click', function () {
+            const wrapper = $('#servicesListWrapper');
+
+            if (wrapper.hasClass('grid-view')) {
+                // Switch to carousel
+                wrapper.removeClass('grid-view');
+                $servicesList.owlCarousel(); // Re-init if needed
+                $servicesList.trigger('refresh.owl.carousel');
+                $(this).removeClass('fa-list').addClass('fa-grid-2');
+            } else {
+                // Switch to grid
+                $servicesList.trigger('destroy.owl.carousel');
+                wrapper.addClass('grid-view');
+                $(this).removeClass('fa-grid-2').addClass('fa-list');
+            }
+            });
+        });
+
+
+        // function cycleWalkingBackground() {
+        //     const animationEl = document.querySelector('.walkingAnimation');
+        //     const classes = ['desert', 'forest', 'rain'];
+        //     let currentIndex = 0;
+
+        //     setInterval(() => {
+        //         animationEl.classList.remove(classes[currentIndex]);
+        //         currentIndex = (currentIndex + 1) % classes.length;
+        //         animationEl.classList.add(classes[currentIndex]);
+        //     }, 5000); 
+        // }
+
+
+
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.querySelector('.walkingAnimation.rain.animate');
+            const numberOfDrops = 100;
+
+            if (container) {
+                for (let i = 0; i < numberOfDrops; i++) {
+                const drop = document.createElement('div');
+                drop.classList.add('raindrop');
+                drop.style.left = Math.random() * 100 + "%";
+                drop.style.animationDuration = (Math.random() * 0.5 + 0.5) + "s";
+                drop.style.animationDelay = Math.random() * 2 + "s";
+                container.appendChild(drop);
+                }
+            }
+        });
+
+        // App State Management
+        let appState = {
+            currentScreen: 'splash-screen',
+            user: {
+                name: 'John Doe',
+                email: 'john.doe@example.com',
+                lbtBalance: 154.2,
+                littiesBalance: 2340,
+                totalSteps: 87450,
+                todaySteps: 8750,
+                level: 5,
+                referralCode: 'JOHN2024',
+                totalReferrals: 12,
+                activeReferrals: 8
+            },
+            walking: {
+                isActive: false,
+                startTime: null,
+                currentSteps: 0,
+                currentLBT: 0,
+                currentLitties: 0,
+                peopleMet: 0
+            },
+            notifications: []
+        };
+
+        // Initialize App
+        function initApp() {
+            // Load saved state from localStorage
+            const savedState = localStorage.getItem('liberte-app-state');
+            if (savedState) {
+                appState = { ...appState, ...JSON.parse(savedState) };
+            }
+
+            // Show splash screen for 3 seconds
+            // setTimeout(() => {
+            //     showScreen('onboarding-screen');
+            // }, 3000);
+
+            // Update UI with current state
+            // updateUI();
+        }
+
+        // Save state to localStorage
+        function saveState() {
+            localStorage.setItem('liberte-app-state', JSON.stringify(appState));
+        }
+
+        // Screen Navigation
+        // function showScreen(screenId) {
+        //     // Hide all screens
+        //     document.querySelectorAll('.screen').forEach(screen => {
+        //         screen.classList.add('hidden');
+        //     });
+
+        //     // Show target screen
+        //     document.getElementById(screenId).classList.remove('hidden');
+        //     appState.currentScreen = screenId;
+
+        //     // Update navigation active state
+        //     updateNavigation(screenId);
+            
+        //     // Save state
+        //     saveState();
+        // }
+
+        // Update Navigation Active State
+        function updateNavigation(screenId) {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Map screen IDs to navigation items
+            const screenNavMap = {
+                'dashboard-screen': 0,
+                'walk-screen': 1,
+                'refer-screen': 2,
+                'community-screen': 3,
+                'safety-screen': 4,
+                'wallet-screen': 5,
+                'profile-screen': 6
+            };
+
+            const navIndex = screenNavMap[screenId];
+            if (navIndex !== undefined) {
+                document.querySelectorAll('.nav-item')[navIndex].classList.add('active');
+            }
+        }
+
+        // Login Function
+        function login() {
+            showNotification('Welcome back, John! 🎉', 'success');
+            // showScreen('dashboard-screen');
+        }
+
+ 
+
+
+        // Walking Functions
+        function toggleWalking() {
+            const walkToggle = document.getElementById('walk-toggle');
+            const walkingIcon = document.getElementById('walking-icon');
+            const animationContainer = document.getElementById('animationContainer');
+            const walkingGif = document.querySelector('.walkingAnimation');
+            const walkScreen = document.getElementById('walk-screen');
+            const causeList = document.getElementById('causeList');
+            const dynamicName = document.getElementById('dynamicName');
+
+            // Fix corrupted state
+            if (typeof appState.walking.isActive !== 'boolean') {
+                appState.walking.isActive = false;
+            }
+
+            const selectedCause = causeList.value;
+
+            // Check if valid cause is selected
+            if (!appState.walking.isActive && selectedCause === "1") {
+                showNotification("Please select a cause before you start walking! 🌍", "error");
+                return;
+            }
+
+            if (!appState.walking.isActive) {
+                // START WALKING
+
+                // cycleWalkingBackground();
+
+                appState.walking.isActive = true;
+                appState.walking.startTime = Date.now();
+
+                walkToggle.innerHTML = '<i class="fas fa-pause"></i> Pause Walking';
+                walkToggle.style.background = 'rgb(239 68 68)';
+                walkToggle.style.color = '#fff';
+                walkToggle.style.border = '2px solid rgba(239, 68, 68, 0.3)';
+
+                walkingIcon.classList.add('hidden');
+                animationContainer.classList.remove('hidden');
+                walkingGif.classList.add('animate');
+                walkScreen.classList.add('noBg');
+
+                // Disable cause selection while walking
+                causeList.classList.add('cause-locked');
+
+                // Update #dynamicName
+                const selectedText = causeList.options[causeList.selectedIndex].textContent.trim();
+                dynamicName.textContent = selectedText.includes('🌱') ? "EcoCoins" :
+                                        selectedText.includes('💧') ? "AquaDrops" :
+                                        selectedText.includes('🌾') ? "GrainCoins" : "Littes";
+
+                startStepSimulation();
+                showNotification("Walking started! Earn tokens with every step! 👟", "success");
+            } else {
+                // STOP WALKING
+                appState.walking.isActive = false;
+
+                walkToggle.innerHTML = '<i class="fas fa-play"></i> Start Walking';
+                walkToggle.style.background = 'var(--secondary-dark)';
+                walkToggle.style.color = 'white';
+                walkToggle.style.border = '2px solid rgba(255,255,255,0.3)';
+
+                walkingIcon.classList.remove('hidden');
+                animationContainer.classList.add('hidden');
+                walkingGif.classList.remove('animate');
+                walkScreen.classList.remove('noBg');
+
+                // Enable cause selection when walking is paused
+                causeList.disabled = false;
+
+                stopStepSimulation();
+                showNotification("Walking paused. Great job! 💪", "warning");
+            }
+
+            saveState();
+        }
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const causeList = document.getElementById('causeList');
+
+            causeList.addEventListener('mousedown', (e) => {
+                if (causeList.classList.contains('cause-locked') && appState.walking.isActive) {
+                    e.preventDefault();
+                    showNotification("Pause walking to change the cause! ⏸️", "warning");
+                }
+            });
+        });
+
+
+  
+
+        let stepInterval;
+
+        function startStepSimulation() {
+            stepInterval = setInterval(() => {
+                if (appState.walking.isActive) {
+                    // Simulate steps (1-5 steps per second)
+                    const newSteps = Math.floor(Math.random() * 5) + 1;
+                    appState.walking.currentSteps += newSteps;
+                    appState.user.todaySteps += newSteps;
+                    
+                    // Calculate LBT (100 steps = 1 LBT)
+                    const newLBT = newSteps / 100;
+                    appState.walking.currentLBT += newLBT;
+                    appState.user.lbtBalance += newLBT;
+                    
+                    // Random proximity bonus (5% chance)
+                    if (Math.random() < 0.05) {
+                        appState.walking.currentLitties += 5;
+                        appState.user.littiesBalance += 5;
+                        appState.walking.peopleMet += 1;
+                        showNotification('You met someone nearby! +5 Litties! 👋', 'success');
+                        updateNearbyUsers();
+                    }
+                    
+                    // Update UI
+                    // updateWalkingStats();
+                    // updateDashboardStats();
+                }
+            }, 1000);
+        }
+
+        function stopStepSimulation() {
+            if (stepInterval) {
+                clearInterval(stepInterval);
+            }
+        }
+
+        // function updateWalkingStats() {
+        //     document.getElementById('current-steps').textContent = Math.floor(appState.walking.currentSteps);
+        //     document.getElementById('current-litties').textContent = Math.floor(appState.walking.currentLitties);
+        //     document.getElementById('people-met').textContent = appState.walking.peopleMet;
+        // }
+
+        // function updateDashboardStats() {
+        //     document.getElementById('lbt-balance').textContent = appState.user.lbtBalance.toFixed(1);
+        //     document.getElementById('litties-balance').textContent = appState.user.littiesBalance.toLocaleString();
+            
+        //     // Update steps in dashboard
+        //     const dashboardSteps = document.querySelector('#dashboard-screen #current-steps');
+        //     if (dashboardSteps) {
+        //         dashboardSteps.textContent = appState.user.todaySteps.toLocaleString();
+        //     }
+        // }
+
+        function updateNearbyUsers() {
+            const nearbyUsers = document.getElementById('nearby-users');
+            const users = [
+                'Sarah Al-Zahra', 'Ahmed Hassan', 'Fatima Al-Rashid', 
+                'Omar Khalil', 'Lisa Chen', 'Mike Rodriguez'
+            ];
+            
+            const randomUser = users[Math.floor(Math.random() * users.length)];
+            const distance = Math.floor(Math.random() * 50) + 10;
+            
+            nearbyUsers.innerHTML = `
+                <div class="list-item">
+                    <div class="list-icon bg-primary text-white">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="font-semibold">${randomUser}</div>
+                        <div class="text-sm text-white">${distance}m away • Walking</div>
+                    </div>
+                    <div class="badge badge-success">Nearby</div>
+                </div>
+            `;
+        }
+
+        // Referral Functions
+        function shareToWhatsApp() {
+            const message = `Hey! I'm earning rewards just by walking with Project Liberté! Join me using my code: ${appState.user.referralCode} 🚶‍♂️💰`;
+            const url = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            showNotification('WhatsApp share opened! 📱', 'success');
+        }
+
+        function shareToTwitter() {
+            const message = `I'm earning crypto rewards just by walking with @ProjectLiberte! Join the movement: ${appState.user.referralCode} #WalkToEarn #Crypto #Fitness`;
+            const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            showNotification('Twitter share opened! 🐦', 'success');
+        }
+
+        function shareToInstagram() {
+            showNotification('Copy your referral code and share on Instagram Stories! 📸', 'info');
+            copyReferralCode();
+        }
+
+        function shareToFacebook() {
+            const message = `I'm earning rewards by walking with Project Liberté! Join me: ${appState.user.referralCode}`;
+            const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}&quote=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            showNotification('Facebook share opened! 👥', 'success');
+        }
+
+        function shareToLinkedIn() {
+            const message = `Earning cryptocurrency rewards through daily walking with Project Liberté. Join the future of fitness: ${appState.user.referralCode}`;
+            const url = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}&summary=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            showNotification('LinkedIn share opened! 💼', 'success');
+        }
+
+        function copyReferralCode() {
+            navigator.clipboard.writeText(appState.user.referralCode).then(() => {
+                showNotification('Referral code copied to clipboard! 📋', 'success');
+            }).catch(() => {
+                showNotification('Failed to copy code. Please copy manually.', 'error');
+            });
+        }
+
+        // Safety Functions
+        function showReportModal(type) {
+            const modal = document.createElement('div');
+            modal.className = 'modal-overlay';
+            modal.innerHTML = `
+                <div class="modal">
+                    <h3 class="font-semibold mb-4">Report ${type.charAt(0).toUpperCase() + type.slice(1)} Issue</h3>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-input" rows="3" placeholder="Describe the issue..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Location</label>
+                        <input type="text" class="form-input" placeholder="Current location" value="Marina Walk, Abu Dhabi">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Upload Media</label>
+                        <input type="file" class="form-input">
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button class="btn btn-outline flex-1" onclick="closeModal()">Cancel</button>
+                        <button class="btn btn-accent flex-1" onclick="submitReport('${type}')">Submit Report</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function submitReport(type) {
+            showNotification(`${type.charAt(0).toUpperCase() + type.slice(1)} report submitted! +10 Litties earned! 🛡️`, 'success');
+            appState.user.littiesBalance += 10;
+            // updateDashboardStats();
+            closeModal();
+        }
+
+        function triggerSOS() {
+            showNotification('SOS Alert Sent! Nearby walkers and authorities have been notified! 🚨', 'error');
+        }
+
+        function closeModal() {
+            const modal = document.querySelector('.modal-overlay');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // Notification System
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            
+            if (type === 'error') {
+                notification.style.background = 'var(--error)';
+            } else if (type === 'warning') {
+                notification.style.background = 'var(--warning)';
+            } else if (type === 'info') {
+                notification.style.background = 'var(--primary)';
+            }
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // UI Update Functions
+        // function updateUI() {
+        //     // updateDashboardStats();
+        //     updateWalkingStats();
+        // }
+
+        // Placeholder Functions
+        function showNotifications() {
+            showNotification('Notifications feature coming soon! 🔔', 'info');
+        }
+
+
+
+       
+
+        function toggleMapLayer(layer) {
+            showNotification(`${layer.charAt(0).toUpperCase() + layer.slice(1)} layer toggled! 📍`, 'info');
+        }
+
+        function manageSafetyNetwork() {
+            showNotification('Safety network management coming soon! 🛡️', 'info');
+        }
+
+        function showEmergencyContacts() {
+            showNotification('Emergency contacts: Police: 999, Ambulance: 998 📞', 'info');
+        }
+
+        function showTransactionHistory() {
+            showNotification('Full transaction history coming soon! 📊', 'info');
+        }
+
+        function editProfile() {
+            showNotification('Profile editing coming soon! ✏️', 'info');
+        }
+
+        function shareProfile() {
+            showNotification('Profile sharing coming soon! 🔗', 'info');
+        }
+
+        function viewBadges() {
+            showNotification('Badge collection coming soon! 🏆', 'info');
+        }
+
+        function exportData() {
+            showNotification('Data export coming soon! 📁', 'info');
+        }
+
+        // Initialize app when page loads
+        document.addEventListener('DOMContentLoaded', initApp);
+
+        // Handle back button
+        window.addEventListener('popstate', (event) => {
+            if (event.state && event.state.screen) {
+                // showScreen(event.state.screen);
+            }
+        });
+
+        // Add some interactive animations
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('btn')) {
+                e.target.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    e.target.style.transform = '';
+                }, 150);
+            }
+        });
+
+        // Simulate some background activity
+        setInterval(() => {
+            if (Math.random() < 0.1) { // 10% chance every 5 seconds
+                const activities = [
+                    'New user joined your referral network! 🎉',
+                    'Safety report verified! +10 Litties earned! ✅',
+                    'Daily challenge progress updated! 📈',
+                    'Community milestone reached! 🏆'
+                ];
+                const activity = activities[Math.floor(Math.random() * activities.length)];
+                showNotification(activity, 'info');
+            }
+        }, 5000);
+    </script>
+<script>
+    $(document).ready(function () {
+        const basePath = 'https://projectlbt.visulz.com/'; // e.g., https://projectlbt.visulz.com/
+        const currentUrl = window.location.href;
+
+        $('.nav-item').each(function () {
+            const link = $(this).attr('href');
+
+            // For Home: match basePath or basePath + 'dashboard'
+            if ((currentUrl === basePath || currentUrl === basePath + 'dashboard' || currentUrl === basePath + 'dashboard/') && link === basePath + 'dashboard') {
+                $('.nav-item').removeClass('active');
+                $(this).addClass('active');
+            }
+            // For other links like walk, refer, etc.
+            else if (currentUrl.startsWith(link) && link !== basePath + 'dashboard') {
+                $('.nav-item').removeClass('active');
+                $(this).addClass('active');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

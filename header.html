@@ -1,0 +1,86 @@
+
+<!-- DEBUG-VIEW START 1 APPPATH/Views/Web/includes/header.php -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Liberté - Walk, Earn, Refer & Connect</title>
+    
+
+    <style>
+        .app-container.noBg{
+            background-position: 100% 150%;
+        }
+    </style>
+
+</head>
+
+<body>
+<div class="header">
+        <div class="flex justify-between items-center">
+            <div>
+                <h5 class="logo mb-0">
+                    <img src="./img/wern-logo.svg" alt="">
+                    WERN
+                </h5>
+            </div>
+            <div class="flex items-center gap-2">
+                <a href="wallet.html">
+                    <span class="coin">
+
+                        <i class="fas fa-wallet wallet-ico"></i> 511 ₿
+                        <!-- <small>Litties</small> -->
+                    </span>
+                </a>
+
+                <a href="notification.html">
+                    <button class="btn-icon btn-ghost" type="button">
+                        <i class="fas fa-bell"></i>
+                    </button>
+                </a>
+
+
+                <div class="dropdown">
+                    <div class="rounded-full flex items-center justify-center loggedUser" id="user">
+                        <img src="./img/user-img.webp"
+                            class="profile-pic" alt="">
+                    </div>
+
+                    <div class="moreMenu" id="userMenu">
+                        <a href="profile.html">Profile</a>
+                        <a href="refer.html">Refer & Earn</a>
+                        <a href="community.html">Community</a>
+                       <a href="safety.html">Safety</a>
+                        <a href="corporate-benefits.html">Corporate Benefits</a>
+                        <a href="onboard.html">Logout</a>
+
+                        <li>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="modeSwitcher">
+                                Light Mode
+                            </div>
+                        </li>
+                    </div>
+
+
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+
+
+  
+
+
+
+</div>
+
+
+
+</body>
+</html>

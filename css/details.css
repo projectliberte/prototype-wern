@@ -1,0 +1,385 @@
+.productDetails .topArea .btn{
+    padding: 8px 15px;
+    min-height: unset;
+    font-size: 14px;
+}
+
+.productDetails .topArea .btn del{
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.productDetails .topArea span{
+    background: rgba(255, 227, 227, 1);
+    color: rgba(235, 0, 27, 1);
+    font-size: 12px;
+    padding: 2px 10px;
+    border-radius: 50px;
+    font-weight: 600;
+}
+
+.productDetails .topArea i{
+    font-size: 22px;
+}
+
+.productDetails .singleImage{
+    background: rgba(255, 255, 255, 0.2);
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.productDetails .singleImage img{
+    height: 200px;
+    object-fit: contain;
+}
+
+.productDetails .singleImage .fa-lock{
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    background: linear-gradient(45deg, #FF9800, #FFC107);
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    line-height: 35px;
+    text-align: center;
+    color: #604200;
+}
+
+.productDetails .singleImage .overlayText{
+    font-size: 150px;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    z-index: -1;
+    opacity: 0.1;
+    line-height: 1;
+    padding: 10px;
+}
+
+.productDetails h2{
+    margin-top: 20px;
+    margin-bottom: 10px;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.productDetails p{
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.productDetails .colors{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    font-size: 16px;
+}
+
+.productDetails .colors span{
+    display: flex;
+    align-items: center;
+}
+
+.productDetails .colors small{
+    margin-left: 15px;
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+}
+
+.productDetails .colors small i{
+    font-size: 18px;
+    border-radius: 50%;
+}
+
+.productDetails .meta{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.productDetails .meta .box{
+    background: rgba(255, 255, 255, 0.2);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    padding: 3px 5px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.productDetails .meta .box img{
+    height: 25px;
+}
+
+.productDetails .policies{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 20px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 10px;
+}
+
+.productDetails .policies .singlePolicies {
+    text-align: center;
+}
+
+.productDetails .policies .singlePolicies img{
+    height: 40px;
+}
+
+.productDetails .policies .singlePolicies p{
+    opacity: 1;
+}
+
+.productDetails .companyDetails .companyLogo{
+    width: 100px;
+}
+
+.productDetails .companyDetails p{
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.productDetails .companyDetails .right{
+    text-align: right;
+
+}
+
+.productDetails .companyDetails span{
+    display: block;
+    font-size: 13px;
+}
+
+.productDetails .companyDetails .rating{
+    background: linear-gradient(340.76deg, #45e74b -33.33%, #488500 132.04%);
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 50px;
+    color: white;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+
+
+
+  /* Header buttons */
+  .productTabs .tab-header {
+    display: flex;
+    gap: 8px;
+    background: rgba(0,0,0,0.08);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  
+  .productTabs .tab-btn {
+    flex: 1;
+    padding: 13px 14px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    font-weight: 600;
+    font-size: 12px;
+    color: #dbe7ea;
+    cursor: pointer;
+    transition: transform .15s ease;
+  }
+  .productTabs .tab-btn:active { transform: scale(.98); }
+  
+  .productTabs .tab-btn.active {
+    background: #ffc862;           /* matches your yellow pill */
+    color: #0b3947;                 /* dark text on yellow */
+  }
+  
+  /* Panels */
+  .productTabs .tab-panels {
+    margin-top: 14px;
+  }
+  
+  .productTabs .tab-panel {
+    display: none;
+    color: #e9f3f5;
+  }
+  .productTabs .tab-panel.active { display: block; }
+  
+  .productTabs h5, .productTabs h6 {
+    color: #ffffff;
+    margin: 12px 0 8px;
+  }
+  .productTabs p {
+    color: #d3e3e7;
+    line-height: 1.55;
+  }
+  
+  /* Spec list */
+  .spec-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .spec-list li {
+    display: flex; justify-content: space-between; gap: 12px;
+    background: rgba(255,255,255,0.05); padding: 10px 12px; border-radius: 10px;
+    font-size: 12px;
+  }
+  .spec-list li span { color: #c7d7db; }
+  .spec-list li b { color: #fff; }
+  
+  /* Reviews */
+  .reviews-summary {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-bottom: 12px;
+  }
+  .stars i { margin-right: 2px; color: #ffc862; }
+  .stars.sm i { font-size: 12px; }
+  
+  .review-card {
+    background: rgba(255,255,255,0.05);
+    border-radius: 10px;
+    padding: 12px;
+    margin-top: 8px;
+  }
+  .review-card .review-head {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;
+  }
+  .muted { color: #9fb2b8; }
+  
+  .btn.full { width: 100%; }
+  
+  /* Light mode overrides (since you toggle .app-container.light) */
+  .app-container.light .productTabs.card {
+    background: #fff;
+  }
+ 
+  .app-container.light .productTabs .tab-btn { color: #30505a; }
+  .app-container.light .productTabs .tab-panel {
+    color: #13323c;
+  }
+  .app-container.light .spec-list li { background: #ffffff; }
+  .app-container.light .muted { color: #6c8891; }
+  
+
+  .bannerForth .card-body{
+    background: rgba(255, 255, 255, 0.2);
+    padding: 10px;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+}
+
+.bannerForth .card-body h5{
+    margin-bottom: 5px;
+    font-size: 14px;
+    line-height: 1.1;
+}
+
+.bannerForth .card-body p{
+    font-size: 12px;
+}
+
+.bannerForth .card-body p span{
+    background: linear-gradient(340.76deg, #FF8C00 -33.33%, #FFE600 132.04%);
+    padding: 4px 5px;
+    border-radius: 50px;
+    font-weight: 600;
+    margin-left: 5px;
+    color: black;
+}
+
+
+.light .bannerForth .card-body{
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.heading {
+    background: rgba(255, 255, 255, 0.2);
+    padding: 10px 20px;
+    width: calc(100% + 40px);
+    margin-left: -20px;
+    margin-bottom: 15px;
+}
+.heading h5 {
+    font-size: 18px;
+}
+.heading p {
+    display: flex;
+}
+
+.heading span {
+    font-size: 12px;
+    display: flex;
+    font-weight: 700;
+}
+
+.heading span img {
+    height: 20px;
+    margin-left: 5px;
+}
+
+.heading a {
+    font-size: 12px;
+    color: white;
+    text-decoration: none;
+    margin-left: 10px;
+}
+
+.productDetails .progress small{
+    margin-right: 15px;
+}
+
+.productDetails .progress small:last-child{
+    margin-right: 0px;
+}
+
+.progress-bar{
+    height: 8px;
+}
+
+.giftBox small{
+    text-align: center;
+    background: #ff98002e;
+    color: #fcc575;
+    font-size: 12px;
+    margin-top: 20px;
+    border-radius: 5px;
+    border: 1px solid #fcc57542;
+    padding: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px
+}
+
+.giftBox small img{
+    width: 16px;
+}
+
+.light .productDetails .singleImage{
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.light .giftBox small{
+    color: #864d00;
+}
+
+.light .productDetails .progress span{
+    color:black
+}
+
+.light .productDetails .meta .box{
+    background: rgba(0, 0, 0, 0.05);
+    color: black;
+}
+
+.light .heading a{
+    color: black;
+}
+
+.light .productDetails .topArea i{
+    color: black;
+}

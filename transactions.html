@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Liberté - Walk, Earn, Refer & Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v6.7.2/css/pro.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <!-- Add SweetAlert2 JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <link rel="stylesheet" href="./css/style.css">
+
+    <script>
+        // Apply saved theme ASAP (before header loads)
+        (function () {
+          const isLight = localStorage.getItem('lightMode') === 'true';
+          document.querySelector('.app-container')?.classList.toggle('light', isLight);
+        })();
+        
+        $(function () {
+          $("#includedHeader").load("header.html", function () {
+            // After header is in the DOM, sync the toggle
+            const isLight = localStorage.getItem('lightMode') === 'true';
+            $('.app-container').toggleClass('light', isLight);
+            $('#modeSwitcher').prop('checked', isLight);
+        
+            // Delegated handler (works even if header is reloaded later)
+            $(document).off('change.modeSwitcher')
+              .on('change.modeSwitcher', '#modeSwitcher', function () {
+                const on = this.checked;
+                $('.app-container').toggleClass('light', on);
+                localStorage.setItem('lightMode', on ? 'true' : 'false');
+              });
+        
+            // User menu toggle (delegated)
+            $(document).off('click.userBtn')
+              .on('click.userBtn', '#user', function (e) {
+                e.stopPropagation();
+                $('#userMenu').toggleClass('active');
+              });
+        
+            // Close on outside click
+            $(document).off('click.userMenuClose')
+              .on('click.userMenuClose', function () {
+                $('#userMenu').removeClass('active');
+              });
+        
+            // Keep clicks inside menu from bubbling
+            $(document).off('click.userMenuInside')
+              .on('click.userMenuInside', '#userMenu', function (e) {
+                e.stopPropagation();
+              });
+          });
+        });
+    </script>
+
+</head>
+
+<body>
+<div class="app-container">
+    
+<div id="dashboard-screen" class="screen">
+            
+    <div id="includedHeader"></div>
+
+<div class="p-4">
+<div class="card">
+    <h3 class="font-semibold mb-4">Recent Transactions</h3>
+
+    <div class="list-item">
+        <div class="list-icon bg-success text-white"><i class="fas fa-plus"></i></div>
+        <div class="flex-1">
+            <div class="font-semibold">Walking Reward</div>
+            <div class="text-sm text-white">1,500 steps completed • 2 hours ago</div>
+        </div>
+        <div class="text-right">
+            <div class="text-white font-semibold text-sm">₿ 15.0 Litties</div>
+            <div class="text-sm text-white">$15.00</div>
+        </div>
+    </div>
+
+    <div class="list-item">
+        <div class="list-icon bg-primary text-white"><i class="fas fa-handshake"></i></div>
+        <div class="flex-1">
+            <div class="font-semibold">Social Interaction</div>
+            <div class="text-sm text-white">Met Sarah Al-Zahra • 3 hours ago</div>
+        </div>
+        <div class="text-right">
+            <div class="text-white font-semibold text-sm">₿ 5 Litties</div>
+            <div class="text-sm text-white">Social reward</div>
+        </div>
+    </div>
+
+    <div class="list-item">
+        <div class="list-icon bg-accent text-white"><i class="fas fa-share-alt"></i></div>
+        <div class="flex-1">
+            <div class="font-semibold">Referral Bonus</div>
+            <div class="text-sm text-white">Emma Wilson joined • Yesterday</div>
+        </div>
+        <div class="text-right">
+            <div class="text-white font-semibold text-sm">₿ 50.0 Litties</div>
+            <div class="text-sm text-white">$50.00</div>
+        </div>
+    </div>
+
+    <div class="list-item">
+        <div class="list-icon bg-warning text-white"><i class="fas fa-shield-alt"></i></div>
+        <div class="flex-1">
+            <div class="font-semibold">Safety Report Reward</div>
+            <div class="text-sm text-white">Pothole report verified • 2 days ago</div>
+        </div>
+        <div class="text-right">
+            <div class="text-white font-semibold text-sm">₿ 10 Litties</div>
+            <div class="text-sm text-white">Civic reward</div>
+        </div>
+    </div>
+</div>
+</div>
+
+
+</div>
+<div class="bottom-nav">
+    <a href="home.html" class="nav-item">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+    </a>
+
+    <a href="listing.html" class="nav-item">
+        <i class="fa-solid fa-list"></i>
+        <span>Listing</span>
+    </a>
+
+    <a href="index.html" class="nav-item">
+        <i class="fas fa-walking"></i>
+        <span>Walk</span>
+    </a>
+  
+    <a href="deals.html" class="nav-item">
+        <i class="fa-solid fa-fire"></i>
+        <span>Deals</span>
+    </a>
+   
+    <a href="wallet.html" class="nav-item active">
+        <i class="fas fa-wallet"></i>
+        <span>Wallet</span>
+    </a>
+
+</div>
+</div>
+
+
+</body>
+</html>

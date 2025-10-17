@@ -1,0 +1,3287 @@
+
+<!-- DEBUG-VIEW START 1 APPPATH/Views/Web/includes/header.php -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Liberté - Walk, Earn, Refer & Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v6.7.2/css/pro.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <!-- Add SweetAlert2 JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <link rel="stylesheet" href="./css/style.css">
+    
+
+    <style>
+      .impactPortfolio h3{
+        color: white !important;
+        font-size: 16px;
+        font-weight: 700;
+        margin-bottom: 10px;
+      }
+      .impactPortfolio .wrap ul li{
+        color: white !important;
+        padding-bottom: 30px !important;
+      }
+      
+.impactPortfolio .wrap ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 0px;
+    margin: 0px;
+    gap: 10px;
+}
+
+.impactPortfolio .wrap ul li {
+    list-style: none;
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding-bottom: 45px;
+}
+
+.impactPortfolio .wrap ul li .bottomPart{
+    position: absolute;
+    bottom: 0px;
+    left: 0px;
+    max-width: 100%;
+    height: 45px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.impactPortfolio .wrap ul .meals .bottomPart {
+    object-position: top;
+    height: 40px;
+}
+
+.impactPortfolio .wrap ul .report .bottomPart {
+    object-position: top;
+    height: 35px;
+}
+
+.impactPortfolio .wrap ul .interaction .bottomPart{
+    height: 35px;
+}
+
+
+.impactPortfolio .wrap ul li i {
+    font-style: normal;
+    font-size: 25px;
+    z-index: 2;
+    position: relative;
+}
+.impactPortfolio .wrap ul li h6 {
+    font-size: 18px;
+    z-index: 2;
+    position: relative;
+    line-height: 1;
+    color: #fff !important;
+}
+
+.impactPortfolio .wrap ul li p{
+    z-index: 2;
+    position: relative;
+    line-height: 1.2;
+    margin-top: 5px;
+    opacity: 0.8;
+    color: #fff !important;
+}
+
+.impactPortfolio .wrap ul li span{
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    font-size: 150px;
+    z-index: 0;
+    filter: blur(30px);
+    line-height: 1;
+    opacity: 0.7;
+    color: #fff !important;
+}
+    </style>
+
+<script>
+  // Apply saved theme ASAP (before header loads)
+  (function () {
+    const isLight = localStorage.getItem('lightMode') === 'true';
+    document.querySelector('.app-container')?.classList.toggle('light', isLight);
+  })();
+  
+  $(function () {
+    $("#includedHeader").load("header.html", function () {
+      // After header is in the DOM, sync the toggle
+      const isLight = localStorage.getItem('lightMode') === 'true';
+      $('.app-container').toggleClass('light', isLight);
+      $('#modeSwitcher').prop('checked', isLight);
+  
+      // Delegated handler (works even if header is reloaded later)
+      $(document).off('change.modeSwitcher')
+        .on('change.modeSwitcher', '#modeSwitcher', function () {
+          const on = this.checked;
+          $('.app-container').toggleClass('light', on);
+          localStorage.setItem('lightMode', on ? 'true' : 'false');
+        });
+  
+      // User menu toggle (delegated)
+      $(document).off('click.userBtn')
+        .on('click.userBtn', '#user', function (e) {
+          e.stopPropagation();
+          $('#userMenu').toggleClass('active');
+        });
+  
+      // Close on outside click
+      $(document).off('click.userMenuClose')
+        .on('click.userMenuClose', function () {
+          $('#userMenu').removeClass('active');
+        });
+  
+      // Keep clicks inside menu from bubbling
+      $(document).off('click.userMenuInside')
+        .on('click.userMenuInside', '#userMenu', function (e) {
+          e.stopPropagation();
+        });
+    });
+  });
+</script>
+
+<style>
+    #globe-container canvas {
+        margin: auto
+    }
+    
+    .overlay-ui {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        pointer-events: none;
+        z-index: 10;
+    }
+
+    .country-marker {
+        position: absolute;
+        transform: translate(-50%, -50%);
+        pointer-events: all;
+        cursor: pointer;
+        z-index: 20;
+        transition: transform 0.3s ease;
+    }
+    
+    .country-marker:hover {
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+    
+    .flag-pin {
+        width: 30px;
+        height: 30px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        font-size: 18px;
+    }
+    
+    .flag-pin.connected {
+        box-shadow: 0 0 15px rgba(0,255,255,0.6), 0 4px 20px rgba(0,0,0,0.3);
+        animation: connectionRipple 3s infinite;
+        position: relative;
+    }
+    
+    .flag-pin.connected::before {
+        content: '';
+        position: absolute;
+        top: -5px;
+        left: -5px;
+        right: -5px;
+        bottom: -5px;
+        border: 2px solid rgba(0,255,255,0.4);
+        border-radius: 50%;
+        animation: rippleExpand 2s infinite;
+    }
+    
+    @keyframes connectionRipple {
+        0%, 100% { 
+            transform: scale(1);
+            box-shadow: 0 0 15px rgba(0,255,255,0.6), 0 4px 20px rgba(0,0,0,0.3);
+        }
+        50% { 
+            transform: scale(1.05);
+            box-shadow: 0 0 25px rgba(0,255,255,0.8), 0 4px 20px rgba(0,0,0,0.3);
+        }
+    }
+    
+    @keyframes rippleExpand {
+        0% {
+            transform: scale(1);
+            opacity: 1;
+        }
+        100% {
+            transform: scale(1.5);
+            opacity: 0;
+        }
+    }
+    
+    .stat-item { 
+        text-align: center; 
+        color: white; 
+    }
+    
+    .stat-value { 
+        font-size: 24px; 
+        font-weight: 800; 
+        color: #ffd700; 
+    }
+    
+    .stat-label { 
+        font-size: 12px; 
+        opacity: 0.8; 
+        text-transform: uppercase; 
+        letter-spacing: 1px; 
+    }
+
+    .coin {
+        background: rgba(255, 255, 255, 0.2);
+        padding: 8px 16px;
+        border-radius: 20px;
+        color: white;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .btn-icon {
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        color: white;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .profile-pic {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    .rounded-full {
+        border-radius: 50%;
+    }
+
+    .passport-modal {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.1);
+        z-index: 1000;
+        backdrop-filter: blur(10px);
+    }
+
+    .passport-modal.active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: modalFadeIn 0.3s ease-out;
+    }
+
+    .passport-book {
+        width: 320px;
+        height: 470px;
+        perspective: 2000px;
+        position: relative;
+        background: white;
+        border-radius:10px;
+        margin-top: -100px;
+    }
+
+    .passport-cover {
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        transform-style: preserve-3d;
+        transform-origin: left center;
+        transition: transform 0.8s cubic-bezier(0.645, 0.045, 0.355, 1);
+        cursor: pointer;
+        z-index: 11;
+    }
+
+    .passport-book.open .passport-cover {
+        transform: rotateY(-160deg);
+    }
+
+    .passport-front, .passport-back {
+        position: absolute;
+        width: 100%;
+        height: 470px;
+        border-radius: 10px;
+        backface-visibility: hidden;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    }
+
+
+    .passport-front {
+    background-image: url(./img/cover3.png);
+    background-color: #06263f;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    padding: 30px;
+    text-align: center;
+    background-size: cover;
+}
+
+    .passport-front .logo{
+      width: 240px;
+    }
+
+    .passport-back {
+        background: linear-gradient(to left, #003145, #284567, #051e3c);
+        transform: rotateY(180deg);
+        padding: 25px;
+        overflow-y: auto;
+    }
+
+    @keyframes modalFadeIn {
+        from { 
+            opacity: 0; 
+            transform: scale(0.9);
+        }
+        to { 
+            opacity: 1; 
+            transform: scale(1);
+        }
+    }
+
+    .passport-flag {
+        font-size: 40px;
+        margin-bottom: 15px;
+    }
+
+    .passport-country {
+      font-size: 15px;
+      font-weight: 300;
+      letter-spacing: 2px;
+      margin-bottom: 0px;
+      text-transform: uppercase;
+      color: rgb(247 227 117);
+      background: -webkit-linear-gradient(transparent, transparent), -webkit-linear-gradient(top, rgba(218, 165, 32, 1) 0%, rgba(213, 173, 109, 1) 26%, rgba(226, 186, 120, 1) 35%, rgba(163, 126, 67, 1) 45%, rgba(212, 175, 55, 1) 61%, rgba(213, 173, 109, 1) 100%);
+      background: -o-linear-gradient(transparent, transparent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .passport-type {
+        font-size: 24px;
+        font-weight: 700;
+        letter-spacing: 3px;
+        margin-bottom: 30px;
+    }
+
+    .traveler-info {
+      /* border-top: 2px solid rgb(213 195 94);
+      padding-top: 10px; */
+      margin-top: auto;
+      text-align: center;
+    }
+
+    .traveler-info .power-by{
+      color: rgb(247 227 117);
+      background: -webkit-linear-gradient(transparent, transparent), -webkit-linear-gradient(top, rgba(218, 165, 32, 1) 0%, rgba(213, 173, 109, 1) 26%, rgba(226, 186, 120, 1) 35%, rgba(163, 126, 67, 1) 45%, rgba(212, 175, 55, 1) 61%, rgba(213, 173, 109, 1) 100%);
+      background: -o-linear-gradient(transparent, transparent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-top:10px;
+      margin-bottom:10px;
+      font-size: 14px;
+    }
+
+    .traveler-name {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        letter-spacing: 1px;
+    }
+
+    .traveler-title {
+      font-size: 18px;
+      /* opacity: 0.8; */
+      margin-bottom: 0px;
+      color: rgb(247 227 117);
+      background: -webkit-linear-gradient(transparent, transparent), -webkit-linear-gradient(top, rgba(218, 165, 32, 1) 0%, rgba(213, 173, 109, 1) 26%, rgba(226, 186, 120, 1) 35%, rgba(163, 126, 67, 1) 45%, rgba(212, 175, 55, 1) 61%, rgba(213, 173, 109, 1) 100%);
+      background: -o-linear-gradient(transparent, transparent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .passport-stars {
+        display: flex;
+        justify-content: center;
+        gap: 5px;
+        margin: 15px 0;
+    }
+
+    .close-passport {
+        position: absolute;
+        top: -45px;
+        right: 0px;
+        background: rgba(255,255,255,0.2);
+        border: none;
+        border-radius: 50%;
+        font-size: 20px;
+        color: #fff;
+        cursor: pointer;
+        width: 35px;
+        height: 35px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 10;
+        backdrop-filter: blur(10px);
+    }
+
+    .stamps-container {
+        padding: 0px;
+    }
+
+    .stamp-page-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #fff;
+      text-align: center;
+      /* margin-bottom: 20px; */
+      padding-bottom: 10px;
+      padding-top: 10px;
+      border-bottom: 1px solid #ffffff54;
+      letter-spacing: 2px;
+    }
+
+    .visa-stamp-card {
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        padding: 15px;
+        margin-bottom: 15px;
+        /* box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); */
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: flex-start;
+        backdrop-filter: blur(10px);
+    }
+
+    /* Passport modal styles - always black text and borders */
+    .passport-modal .visa-stamp-card {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+      max-width: calc(100% - 20px);
+      margin: auto;
+      margin-top: 10px;
+    }
+    
+    .passport-modal .visa-stamp-card h3,
+    .passport-modal .visa-stamp-card h4,
+    .passport-modal .visa-stamp-card strong,
+    .passport-modal .visa-stamp-card div,
+    .passport-modal .visa-stamp-card p,
+    .passport-modal .stamp-country,
+    .passport-modal .stamp-dates {
+        color: #fff !important;
+    }
+
+    /* Original card styles for main page */
+    .visa-stamp-card h3{
+        color:#fff !important
+    }
+
+    .visa-stamp-card h4{
+        color:#fff !important
+    }
+
+    .visa-stamp-card strong{
+        color:#fff !important
+    }
+
+    .visa-stamp-card div{
+        color:#fff !important
+    }
+
+    .light .visa-stamp-card h3{
+        color:#fff !important
+    }
+
+    .light .visa-stamp-card h4{
+        color:#fff !important
+    }
+
+    .light .visa-stamp-card strong{
+        color:#fff !important
+    }
+
+    .light .visa-stamp-card div{
+        color:#fff !important
+    }
+
+
+    .stamp-flag {
+        font-size: 24px;
+        margin-right: 15px;
+        width: 44px;
+        min-width: 44px;
+        height: 44px;
+        line-height: 44px;
+        text-align: center;
+        border-radius: 50%;
+        background: #efefef;
+    }
+
+    .stamp-country {
+        font-size: 16px;
+        font-weight: 600;
+        color: #fff;
+        margin-bottom: 0px;
+    }
+
+    .stamp-dates {
+        color: #fff;
+        font-size: 12px;
+    }
+
+    .myPassport{
+        padding: 15px;
+        padding-top: 0px;
+    }
+
+    .myPassport h5{
+        margin-bottom: 10px;
+        font-size: 16px;
+        color:white
+    }
+
+    .myPassport .nav-tabs{
+        display: flex;
+        gap: 10px;
+        overflow-x: scroll;
+        scrollbar-width: none;
+        flex-wrap: inherit;
+        -ms-overflow-style: none;
+        border:none
+    }
+
+    .myPassport .nav-tabs::-webkit-scrollbar {
+        display: none; /* Chrome/Safari */
+    }
+
+    .myPassport .nav-tabs .nav-item{
+        padding: 0px;
+        min-width: unset;
+    }
+
+    .myPassport .nav-tabs .nav-item .nav-link{
+        list-style: none;
+        white-space: nowrap;
+        font-size: 12px;
+        padding: 10px;
+        border: 1px solid #ffffff4f !important;
+        border-radius: 10px;
+        margin-bottom: 1px;
+        color:white
+    }
+
+    .myPassport .nav-tabs .nav-item .nav-link.active{
+        background: linear-gradient(91.82deg, rgb(255, 220, 81) 0.5%, rgba(255, 220, 81, 0) 114.21%);
+        color:black;
+        font-weight:600;
+    }
+
+    .highlighted h6{
+        color:white
+    }
+
+    .highlighted ul{
+        display: flex;
+        gap: 5px;
+        overflow-x: scroll;
+        scrollbar-width: none;
+        flex-wrap: inherit;
+        -ms-overflow-style: none;
+        border:none;
+        padding:0px
+    }
+
+    .highlighted ul li{
+        list-style:none;
+        text-align:center;
+        font-size:12px
+    }
+
+    .highlighted ul li span{
+        white-space: nowrap;
+        display: block;
+        width: 60px;
+        text-overflow: ellipsis;
+        overflow: hidden;
+        }
+
+    .highlighted ul li img{
+        width: 50px;
+        min-width: 50px;
+        height:50px;
+        border-radius:50%;
+        object-fit:cover;
+        border:2px solid rgba(255,255,255,0.3)
+    }
+
+    .visa-stamp-card.home{
+        display:block !important
+    }
+
+    .visa-stamp-card.home h5{
+        margin-bottom:5px;
+        font-size: 18px;
+    }
+
+    .visa-stamp-card.home .travalog{
+        margin-top: 20px;
+    }
+
+    .visa-stamp-card.home .travalog .singleLocation{
+        padding: 15px;
+        margin-bottom: 15px;
+        border: 1.5px solid rgba(255, 255, 255, 0.15);
+        border-radius: 10px;
+        backdrop-filter: blur(10px);
+    }
+
+    .visa-stamp-card.home .travalog .singleLocation:last-child{
+        padding-bottom:0px;
+        margin-bottom:0px;
+        border-bottom:none;
+    }
+
+    .visa-stamp-card.home .travalog .singleLocation h6{
+        font-weight: 300;
+        font-size: 22px;
+        margin-bottom: 10px;
+    }
+
+    .visa-stamp-card.home .travalog ul{
+        padding:0px
+    }
+
+    .visa-stamp-card.home .travalog ul li{
+        list-style: none;
+        margin-bottom: 15px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        padding-bottom: 15px;
+    }
+
+    .visa-stamp-card.home .travalog ul li:last-child{
+        border-bottom: none;
+        padding-bottom: 0px;
+        margin-bottom: 0px;
+    }
+
+    .visa-stamp-card.home .travalog ul li h6{
+        font-size: 16px !important;
+        font-weight: 500 !important;
+    }
+
+    .visa-stamp-card.home .travalog ul li p{
+        margin-bottom:5px
+    }
+
+    .visa-stamp-card.home .travalog ul li p:last-child{
+        margin-bottom:0px
+    }
+
+    .header .dropdown .moreMenu li .form-switch .form-check-input{
+        margin-left: 0px;
+    }
+
+    .header .dropdown .moreMenu li .form-check{
+        padding: 0px;
+        margin-bottom:0px
+    }
+
+    .header .dropdown .moreMenu li .form-switch .form-check-input {
+        background-color: rgb(101 101 101 / 25%);
+        margin-left: 0px;
+        margin-top: 1px;
+        width: 30px;
+    }
+
+   .light .myPassport .nav-tabs .nav-item .nav-link{
+        color: black;
+        border: 1px solid #5d5d5d4f !important;
+   }
+
+   .light .visa-stamp-card {
+        border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .light .visa-stamp-card.home .travalog .singleLocation{
+        border: 1.5px solid rgb(0 0 0 / 10%);
+    }
+    .light .visa-stamp-card.home .travalog ul li{
+        border-bottom: 1px solid rgb(0 0 0 / 10%);
+    }
+
+    .light .visa-stamp-card.home .travalog ul li:last-child{
+        border-bottom: none;
+    }
+
+    .myPassport p.mb-3 {
+        color: #fff;
+    }
+
+    .light .myPassport p.mb-3 {
+        color: #000;
+    }
+
+    .community{
+        margin-top: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .community p{
+        font-size:10px;
+        margin-bottom:0px
+    }
+
+    .light .community p{
+        color:black
+    }
+
+    .light .highlighted ul li span{
+      color:black
+    }
+
+    .community .peoples span{
+        width: 25px;
+        height: 25px;
+        line-height: 25px;
+        text-align: center;
+        background: rgb(0 82 104);
+        color: white;
+        display: inline-block;
+        border-radius: 50%;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .community .peoples img{
+        width: 25px;
+        height: 25px;
+        object-fit:cover;
+        border-radius:50%;
+        border:1px solid rgba(255,255,255,0.3);
+        margin-right: -10px;
+    }
+
+    .pageRight{
+      position: absolute;
+      /* overflow-y: scroll; */
+      height: 470px;
+      overflow: hidden;
+      background: linear-gradient(to left, #003145, #284567, #051e3c);
+      border-radius: 10px;
+      top: 0px;
+      right: 0px;
+      width: 320px;
+    }
+
+    .pageRight .stamps-container{
+      overflow-y: scroll;
+      height: 421px;
+    }
+
+    
+
+    /* Passport-Style Global Citizen Profile - Light Theme */
+    .passport-style-profile {
+      /* background: url(./img/pattern.jpg); */
+      /* background: #fff; */
+      /* border-radius: 10px; */
+      padding: 0;
+      max-width: 100%;
+      /* border: 1px solid #ffffff; */
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Header Section */
+    .passport-header {
+      background: linear-gradient(to bottom, #236389, transparent);
+      padding: 15px;
+      border-bottom: 1px solid #3f6087;
+    }
+
+    .wern-badge {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      background: #667eea;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    .profile-main {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .profile-main p{
+      font-size: 12px;
+      margin-bottom: 10px;
+      margin-top: 2px;
+      opacity: 0.7;
+      color:white !important
+    }
+
+    .profile-photo-passport {
+      width: 90px;
+      height: 100px;
+      border-radius: 10px;
+      overflow: hidden;
+      /* border: 3px solid #e2e8f0; */
+      flex-shrink: 0;
+    }
+
+    .profile-photo-passport img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-details {
+      flex: 1;
+    }
+
+    .global-citizen-title {
+      font-size: 24px;
+      font-weight: 800;
+      color: #1e293b;
+      margin-bottom: 6px;
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+    }
+
+    .citizen-subtitle {
+      font-size: 14px;
+      color: #64748b;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .passport-id-section {
+      background: #f8fafc26;
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f024;
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .passport-id-content {
+      /* margin-bottom: 10px; */
+      /* display: flex;
+      align-items: center;
+      justify-content: space-between; */
+    }
+
+    .horizontal-barcode-id {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1px;
+      /* padding-top: 6px; */
+      /* border-top: 1px solid #e2e8f0; */
+    }
+
+    .bar-horizontal-id {
+      width: 2px;
+      height: 24px;
+      background: #ffffff9c;
+      border-radius: 1px;
+    }
+
+    .bar-horizontal-id.thin {
+      width: 1px;
+    }
+
+    .bar-horizontal-id.thick {
+      width: 3px;
+    }
+
+    .passport-id-label {
+      font-size: 10px;
+      color: #ffffffcc;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 0px;
+    }
+
+    .passport-id-number {
+      font-size: 10px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .user-name-passport {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0px;
+      line-height: 1;
+      text-transform: uppercase;
+    }
+
+    /* Journey Stats Section */
+    .journey-section {
+      /* background: #ffffff; */
+      padding: 15px;
+      /* border-bottom: 1px solid #e2e8f0; */
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .journey-stats {
+      display: grid;
+      grid-template-columns: 1fr ;
+      gap: 16px;
+    }
+
+    .stat-row {
+      padding: 10px;
+      background: linear-gradient(45deg, #fff6e0, #ffb500);
+      border-radius: 12px;
+      /* border: 1px solid #e7e7e7; */
+      transition: all 0.2s ease;
+    }
+
+    .stat-row iframe{
+      width: 100px;
+      height: 100px;
+    }
+
+    .stat-row:hover {
+      /* background: #f1f5f9; */
+      border-color: #cbd5e1;
+      transform: translateY(-1px);
+    }
+
+    .stat-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    .stat-icon-passport {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(45deg, #f69300, #ffe6c1);
+      color:#7d4b00;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      margin-bottom: 5px;
+    }
+
+    .stat-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stat-label-passport {
+      font-size: 13px;
+      color: #000;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .stat-sublabel {
+      font-size: 11px;
+      color: #94a3b8;
+    }
+
+    .stat-value-passport {
+      font-size: 33px;
+      font-weight: 800;
+      color: #000;
+    }
+
+    .stat-value-passport.gold{
+      color: #000;
+      font-size: 16px;
+      line-height: 1;
+      padding-left: 10px;
+      border-left: 1px solid #000;
+    }
+
+    .stat-value-passport.gold span{
+      font-size: 12px;
+      font-weight: 300;
+      color: black;
+      -webkit-text-fill-color: black;
+    }
+
+    /* Achievements Section */
+    .achievements-section {
+      padding: 15px;
+      border-bottom: 1px solid #3f6087;
+    }
+
+    .achievement-items {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .achievement-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #f8fafc, #f1f5f9);
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .achievement-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: white;
+    }
+
+    .achievement-icon.champion { background: linear-gradient(135deg, #f59e0b, #d97706); }
+    .achievement-icon.eco { background: linear-gradient(135deg, #059669, #047857); }
+    .achievement-icon.safety { background: linear-gradient(135deg, #3b82f6, #2563eb); }
+
+    .achievement-text {
+      flex: 1;
+    }
+
+    .achievement-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e293b;
+      margin-bottom: 2px;
+    }
+
+    .achievement-desc {
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    /* Impact Section */
+    .impact-section-passport {
+      padding: 15px;
+    }
+
+    .impact-grid-passport {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .impact-card {
+      background: #35536f;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #e2e8f021;
+      /* text-align: center; */
+      display: flex;
+      gap: 10px;
+    }
+
+    .impact-icon-passport {
+      font-size: 30px;
+      margin-bottom: 0px;
+      display: block;
+    }
+
+    .impact-value-passport {
+      font-size: 18px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .impact-label-passport {
+      font-size: 10px;
+      color: #fff;
+      font-weight: 500;
+    }
+
+    /* Barcode Section */
+    .barcode-section {
+      background: #f8fafc;
+      padding: 20px 28px;
+      border-top: 1px solid #e2e8f0;
+      text-align: center;
+    }
+
+    .barcode-passport {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 1px;
+      margin-bottom: 12px;
+    }
+
+    .bar-passport {
+      width: 2px;
+      height: 20px;
+      background: #1e293b;
+      border-radius: 1px;
+    }
+
+    .bar-passport.thin { width: 1px; }
+    .bar-passport.thick { width: 3px; }
+
+    .barcode-label {
+      font-size: 10px;
+      color: #64748b;
+      font-weight: 500;
+      font-family: 'SF Mono', 'Monaco', 'Courier New', monospace;
+    }
+
+    .passport-page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid #333;
+    }
+
+    .passport-page-number {
+      font-size: 12px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .passport-country-code {
+      font-size: 10px;
+      font-weight: bold;
+      color: #333;
+      letter-spacing: 1px;
+    }
+
+    .passport-holder-info {
+      display: flex;
+      gap: 12px;
+    }
+
+    .passport-photo-section {
+      flex-shrink: 0;
+      width: 70px;
+    }
+
+    .passport-photo {
+      width: 65px;
+      height: 80px;
+      border: 1px solid #333;
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    .passport-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .passport-barcode {
+      margin-top: 8px;
+    }
+
+    .barcode-lines {
+      display: flex;
+      align-items: end;
+      height: 25px;
+      margin-bottom: 3px;
+      justify-content: space-between;
+    }
+
+    .bar {
+      background: #000;
+      width: 2px;
+      height: 20px;
+    }
+
+    .bar.thin {
+      width: 1px;
+      height: 20px;
+    }
+
+    .wern-id {
+      font-size: 6px;
+      color: #000;
+      font-weight: bold;
+      text-align: center;
+      letter-spacing: 0.5px;
+      font-family: 'Courier New', monospace;
+      margin-top: 2px;
+    }
+
+    .passport-details {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 5px;
+    }
+
+    .passport-field {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2px 0;
+      border-bottom: 1px dotted #999;
+    }
+
+    .field-label {
+      font-size: 8px;
+      color: #000;
+      font-weight: normal;
+      white-space: nowrap;
+    }
+
+    .field-value {
+      font-size: 9px;
+      color: #000;
+      font-weight: bold;
+      text-align: right;
+      margin-left: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 120px;
+    }
+
+    .boxwrapper {
+      position: relative;
+    }
+
+    .boxwrapper .btn{
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: none;
+      font-size: 11px;
+      min-height: unset;
+      font-weight: 600;
+      backdrop-filter: blur(5px);
+    }
+
+    /* Country Entry Stamps */
+    .country-stamp {
+      position: relative;
+      border: 1px solid #000;
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: rgba(0, 0, 0, 0.05);
+      font-family: 'Courier New', monospace;
+      font-size: 9px;
+      line-height: 1.2;
+      text-align: center;
+      min-width: 70px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+      margin-left: 10px;
+    }
+
+    .country-stamp.recent {
+      border-color: #006600;
+      background: rgba(0, 102, 0, 0.1);
+      color: #006600;
+    }
+
+    .country-stamp::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      right: -1px;
+      bottom: -1px;
+      border: 1px solid currentColor;
+      border-radius: 6px;
+      opacity: 0.6;
+    }
+
+    .country-stamp-header {
+      font-weight: bold;
+      font-size: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 3px;
+    }
+
+    .country-stamp-date {
+      font-size: 8px;
+      font-weight: normal;
+      margin-bottom: 2px;
+    }
+
+    .country-stamp-number {
+      font-size: 6px;
+      opacity: 0.7;
+      font-weight: normal;
+    }
+
+    /* Visa stamp card layout adjustment */
+    .visa-stamp-card {
+      display: flex;
+      align-items: center;
+    }
+
+    .visa-stamp-card .stamp-details {
+      flex: 1;
+    }
+
+    /* Passport modal specific styling */
+    .passport-modal .country-stamp {
+      border-color: #000;
+      background: rgba(0, 0, 0, 0.1);
+      color: #000;
+    }
+
+    .passport-modal .country-stamp.recent {
+      border-color: #006600;
+      background: rgba(0, 102, 0, 0.15);
+      color: #006600;
+    }
+
+    .passport-wern{
+      font-size: 40px;
+      font-weight: 500;
+      color: rgb(247 227 117);
+      background: -webkit-linear-gradient(transparent, transparent), -webkit-linear-gradient(top, rgba(218, 165, 32, 1) 0%, rgba(213, 173, 109, 1) 26%, rgba(226, 186, 120, 1) 35%, rgba(163, 126, 67, 1) 45%, rgba(212, 175, 55, 1) 61%, rgba(213, 173, 109, 1) 100%);
+      background: -o-linear-gradient(transparent, transparent);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .small-flag{
+      width: 40px;
+      margin-top: 10px;
+    }
+
+    #openPassport{
+      background: rgb(255 255 255 / 0%);
+      border: 2px solid #ffffff54;
+      font-size: 14px;
+      padding: 7px 20px;
+      border-radius: 8px;
+      color: #ffffffdb;
+      font-weight: 600;
+    }
+    
+
+    .light #openPassport{
+      color:black;
+      border-color:black;
+    }
+
+
+    #backToCountries{
+      background: rgb(255 255 255 / 0%);
+      border: 2px solid #ffffff54;
+      font-size: 14px;
+      padding: 7px 20px;
+      border-radius: 8px;
+      color: #ffffffdb;
+      font-weight: 600;
+    }
+    
+
+    .light #backToCountries{
+      color:black;
+      border-color:black;
+    }
+
+    .badgesList{
+      background-color: rgba(255, 255, 255, 0.1);
+      border: 1px solid #00000024;
+      padding: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-radius: 10px;
+      margin-bottom: 10px;
+      gap: 13px;
+      backdrop-filter: blur(5px);
+    }
+
+
+    .badgesList .singleBadge{
+        text-align: center;
+        font-size: 10px;
+        color:white
+    }
+
+    .badgesList .singleBadge img{
+        width: 40px;
+        height: 40px;
+    }
+
+    .walkingAnim{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      /* background: linear-gradient(45deg, #daf5ff, #eefbff); */
+      padding: 10px;
+      backdrop-filter: blur(6px);
+      border-radius: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ffffff36;
+      background: linear-gradient(to bottom, #2e5069, transparent);
+    }
+
+    .walkingAnim iframe{
+      width: 120px;
+      height: 100px;
+    }
+
+    .walkingAnim .text{
+      width: 100%;
+    }
+
+    .walkingAnim .text p{
+      margin-bottom: 5px;
+      font-size: 12px;
+      color:white !important
+    } 
+
+    .walkingAnim .text h5{
+      font-size: 18px;
+      font-weight: 700;
+      color:white !important
+    }
+
+    .walkingAnim .text h5 small{
+      font-size: 11px;
+      font-weight: 400;
+      opacity: 0.5;
+      color:white !important
+    }
+
+    .walkingAnim .text .progress-bar{
+      background: #e4e4e461;
+    }
+
+    .walkingAnim .text span{
+      font-size:10px;
+      color:white !important
+    }
+
+    .countriesWalked{
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ffffff36;
+    }
+
+    .countriesWalked p{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      color:white !important
+    }
+
+    .countriesWalked p span{
+      font-weight: bold;
+    }
+
+    .countriesWalked ul{
+      padding:0px;
+      margin:0px;
+    }
+
+    .countriesWalked ul li{
+      list-style: none;
+      display: inline-block;
+      margin-right: -15px;
+      font-size: 18px;
+      width: 35px;
+      height: 35px;
+      border: 1px solid #e6e6e638;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 35px;
+      background: #274b64;
+    }
+
+    .countriesWalked ul li.more{
+      font-size: 14px;
+      font-weight: bold;
+      background: #d4e6eb;
+      color: #006986;
+    }
+
+    .encounterPeoples{
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ffffff36;
+    }
+
+    .encounterPeoples h5{
+      margin-bottom: 10px;
+      font-weight: 400;
+      font-size: 16px;
+      color:white !important
+    }
+
+    .encounterPeoples h6{
+      color:white !important
+    }
+
+    .encounterPeoples h5 span{
+      font-weight:700
+    }
+
+    .peoplesMet .list-item{
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e7e7e7;
+    }
+
+    .peoplesMet .list-item:last-child{
+      margin-bottom: 0px;
+      padding-bottom: 0px;
+      border-bottom: none;
+    }
+
+    .peoplesMet .list-item h6{
+      margin:0px;
+      font-size: 13px;
+      color: #ffffffc2 !important;
+    }
+
+    .peoplesMet .list-item .avatar{
+      background: linear-gradient(45deg, #737373, transparent);
+      width: 35px;
+      height: 35px;
+      min-width: 30px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 35px;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .peoplesMet .list-item .user-avatar{
+      gap:10px
+    }
+
+    .peoplesMet .list-item .rating{
+      line-height: 1.2;
+      font-size: 13px;
+      color: #ffffffc2 !important;
+    }
+
+    .peoplesMet .list-item .rating .score{
+      color: #FF9800;
+    }
+
+</style>
+
+</head>
+
+<body>
+<div class="app-container">
+
+<div id="dashboard-screen" class="screen">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://puc.poecdn.net/authenticated_preview_page/syncedState.bd4eeeb8e8e02052ee92.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://pro.fontawesome.com/releases/v6.7.0/css/all.css">
+
+
+
+
+<div id="includedHeader"></div>
+
+    <div class="boxwrapper">
+      <div id="globe-container"></div>
+      <button class="btn btn-ghost" id="openModal" type="button">Digital Travel ID</button>
+    </div>
+
+
+
+<!-- Passport Modal -->
+<div id="passportModal" class="passport-modal" onclick="closePassport()">
+    <div class="passport-book" onclick="event.stopPropagation()">
+        <button class="close-passport" onclick="closePassport()">&times;</button>
+
+        <div class="pageRight">
+          <div class="stamp-page-title">MY PASSPORT</div>
+          <div id="stamps-grid" class="stamps-container"></div>
+        </div>
+
+        <div class="passport-cover">
+            <div class="passport-front">
+                <div class="passport-wern">LIBERTÉ</div>
+                <div class="passport-country">Global Citizen Passport</div>
+
+                <img src="./img/global-citizen.png" class="logo" alt="">
+                
+                <div class="traveler-info">
+                    <div class="traveler-title">Walk , Earn , Connect , Protect .</div>
+
+                    <div class="power-by">
+                      Powered by WERN
+                    </div>
+
+                    <img src="./img/global-flag.png" class="small-flag" alt="">
+                </div>
+            </div>
+            <div class="passport-back">
+                
+            </div>
+        </div>
+        
+        <button class="btn btn-ghost" id="openPassport" type="button" style="position: absolute; bottom: -60px; left: 50%; transform: translateX(-50%); z-index: 100;">Open Passport</button>
+        <!-- <button class="btn btn-ghost" id="backToCountries" type="button" style="position: absolute; bottom: -60px; left: 50%; transform: translateX(-50%); z-index: 100; display: none;"> Digital Travel ID</button> -->
+    </div>
+</div>
+
+
+<div class="myPassport">
+  <h5>Your Countries</h5>
+
+  <!-- Tabs -->
+  <ul class="nav nav-tabs" id="passportTabs" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" id="uk-tab" data-bs-toggle="tab" data-bs-target="#uk-pane" type="button" role="tab" aria-controls="uk-pane" aria-selected="true">
+        🇬🇧 United Kingdom
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="uae-tab" data-bs-toggle="tab" data-bs-target="#uae-pane" type="button" role="tab" aria-controls="uae-pane" aria-selected="false">
+        🇦🇪 United Arab Emirates
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="us-tab" data-bs-toggle="tab" data-bs-target="#us-pane" type="button" role="tab" aria-controls="us-pane" aria-selected="false">
+        🇺🇸 United States
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="jp-tab" data-bs-toggle="tab" data-bs-target="#jp-pane" type="button" role="tab" aria-controls="jp-pane" aria-selected="false">
+        🇯🇵 Japan
+      </button>
+    </li>
+  </ul>
+
+  <!-- Tab panes -->
+  <div class="tab-content pt-3" id="passportTabsContent">
+    <div class="tab-pane fade show active" id="uk-pane" role="tabpanel" aria-labelledby="uk-tab" tabindex="0">
+
+      <div class="visa-stamp-card p-3 home">
+        <h5>🇬🇧 United Kingdom</h5>
+        <p class="text-sm mb-3">Last traveled on 25th March 2024</p>
+
+        <div class="highlighted">
+            <!-- <h6>Highlight</h6> -->
+
+            <ul>
+                <li>
+                    <img src="https://railtour.ch/itineraries/destination-tours/London%20-%20Mit%20gutem%20Gewissen-95474/1098/image-thumb__1098__img-text-teaser/London%20-%20das%20gr%C3%BCne%20London%20entdecken-199835.541f8de9.jpg" alt="">
+                    <span>London</span>
+                </li>
+
+                <li>
+                    <img src="https://images.contentstack.io/v3/assets/blt06f605a34f1194ff/blt9d8daa2acc7bb33c/6797dc563b4101992b03092a/iStock-1153650218-MOBILE-HEADER.jpg?format=webp&quality=60&width=1440" alt="">
+                    <span>Edinburgh</span>
+                </li>
+
+                <li>
+                    <img src="https://www.authentic-europe.com/travel-tips/8-reasons-to-visit-scotland/_/image/e9fe5c75-dcdd-45e5-aec1-8a52a5ecce6e:6af20909942d7c852c5f760cacf0a412ea834a37/width-768/Old%20Man%20of%20Storr%20Photo%20%C2%A9%20Casperry%20via%20canva.com.jpg" alt="">
+                    <span>Scotland</span>
+                </li>
+
+                <li>
+                    <img src="https://visitbath.co.uk/imageresizer/?image=%2Fdbimgs%2FVB%20Gallery%20-%20Things%20To%20Do%20-%20The%20Roman%20Bath%20CREDIT%20Andy%20Fletcher.jpg&action=FeaturedItemsGalleryProElite3x2" alt="">
+                    <span>Bath</span>
+                </li>
+
+                <li>
+                    <img src="https://media.timeout.com/images/106291248/750/562/image.jpg" alt="">
+                    <span>Cambride</span>
+                </li>
+
+                <li>
+                    <img src="https://railtour.ch/itineraries/destination-tours/London%20-%20Mit%20gutem%20Gewissen-95474/1098/image-thumb__1098__img-text-teaser/London%20-%20das%20gr%C3%BCne%20London%20entdecken-199835.541f8de9.jpg" alt="">
+                    <span>London</span>
+                </li>
+
+                <li>
+                    <img src="https://images.contentstack.io/v3/assets/blt06f605a34f1194ff/blt9d8daa2acc7bb33c/6797dc563b4101992b03092a/iStock-1153650218-MOBILE-HEADER.jpg?format=webp&quality=60&width=1440" alt="">
+                    <span>Edinburgh</span>
+                </li>
+
+                <li>
+                    <img src="https://www.authentic-europe.com/travel-tips/8-reasons-to-visit-scotland/_/image/e9fe5c75-dcdd-45e5-aec1-8a52a5ecce6e:6af20909942d7c852c5f760cacf0a412ea834a37/width-768/Old%20Man%20of%20Storr%20Photo%20%C2%A9%20Casperry%20via%20canva.com.jpg" alt="">
+                    <span>Scotland</span>
+                </li>
+
+                <li>
+                    <img src="https://visitbath.co.uk/imageresizer/?image=%2Fdbimgs%2FVB%20Gallery%20-%20Things%20To%20Do%20-%20The%20Roman%20Bath%20CREDIT%20Andy%20Fletcher.jpg&action=FeaturedItemsGalleryProElite3x2" alt="">
+                    <span>Bath</span>
+                </li>
+
+                <li>
+                    <img src="https://media.timeout.com/images/106291248/750/562/image.jpg" alt="">
+                    <span>Cambride</span>
+                </li>
+
+
+            </ul>
+
+        </div>
+
+   
+
+        <div class="community">
+            <div class="peoples">
+                <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+
+                <img src="https://media.istockphoto.com/id/1323167284/photo/young-successful-indian-man-wearing-stylish-eyeglasses-standing-on-the-street-handsome-asian.jpg?s=170667a&w=0&k=20&c=RmFpHJBfMvjBxwnHhrns8Ba02HIeL70l1LA9Wl23II4=" alt="">
+
+                <img src="https://img.freepik.com/free-photo/low-angle-man-developing-photos_23-2149893911.jpg?semt=ais_hybrid&w=740" alt="">
+
+                <span>+5</span>
+            </div>
+
+            <p>peoples traveled from your community</p>
+        </div>
+
+        <div class="travalog">
+            <h5>Traval Logs</h5>
+            
+
+            <div class="singleLocation">
+                <h6> <i class="fa-regular fa-location-dot"></i> London</h6>
+                <ul>
+                    <li>
+                        <h6> Buckingham Palace</h6>
+                        <p class="text-sm">Visited the official residence of the British monarch. Witnessed the iconic Changing of the Guard ceremony.</p>
+                        <p class="text-sm">15 Mar 2024 - 25 Mar 2024</p>
+                    </li>
+
+                    <li>
+                        <h6>London Eye</h6>
+                        <p class="text-sm">Enjoyed panoramic views of London from this giant observation wheel on the South Bank of the Thames.</p>
+                        <p class="text-sm">15 Mar 2024 - 25 Mar 2024</p>
+                    </li>
+
+                    <li>
+                        <h6>Tower Bridge</h6>
+                        <p class="text-sm">Explored the Victorian Gothic masterpiece and walked across the glass floor of the high-level walkways.</p>
+                        <p class="text-sm">15 Mar 2024 - 25 Mar 2024</p>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="singleLocation">
+                <h6><i class="fa-regular fa-location-dot"></i> Edinburgh</h6>
+                <ul>
+                    <li>
+                        <h6> Edinburgh Castle</h6>
+                        <p class="text-sm">Climbed to Scotland's most famous fortress perched on Castle Rock. Witnessed the One O'Clock Gun firing ceremony.</p>
+                        <p class="text-sm">15 Mar 2024 - 25 Mar 2024</p>
+                    </li>
+
+                    <li>
+                        <h6> Royal Mile</h6>
+                        <p class="text-sm">Strolled down Edinburgh's historic main street connecting the castle to Holyrood Palace. Enjoyed traditional Scottish shops and street performances.</p>
+                        <p class="text-sm">15 Mar 2024 - 25 Mar 2024</p>
+                    </li>
+
+                    <li>
+                        <h6>Arthur's Seat</h6>
+                        <p class="text-sm">Hiked up Edinburgh's ancient volcano for breathtaking 360-degree views of the city, sea, and surrounding hills.</p>
+                        <p class="text-sm">15 Mar 2024 - 25 Mar 2024</p>
+                    </li>
+                </ul>
+            </div>
+
+        </div>
+
+      </div>
+
+
+    </div>
+    <div class="tab-pane fade" id="uae-pane" role="tabpanel" aria-labelledby="uae-tab" tabindex="0">
+      
+      <!-- ===== UAE ===== -->
+    <div class="visa-stamp-card p-3 home">
+    <h5>🇦🇪 United Arab Emirates</h5>
+    <p class="text-sm mb-3">Last traveled on 25th March 2024</p>
+
+    <div class="highlighted">
+        <ul>
+        <li>
+            <img src="https://www.investindubai.gov.ae/-/media/gathercontent/poi/b/burj-khalifa/fallback-image/burj-khalifa-det-3.jpg" alt="Dubai">
+            <span>Dubai</span>
+        </li>
+        <li>
+            <img src="https://static.independent.co.uk/2023/10/27/06/newFile-2.jpg" alt="Abu Dhabi">
+            <span>Abu Dhabi</span>
+        </li>
+        <li>
+            <img src="https://upload.wikimedia.org/wikipedia/commons/b/b7/Al_Qasba.jpg" alt="Sharjah">
+            <span>Sharjah</span>
+        </li>
+        <li>
+            <img src="https://media.tacdn.com/media/attractions-splice-spp-674x446/0a/42/22/2e.jpg" alt="Al Ain">
+            <span>Al Ain</span>
+        </li>
+        <li>
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDMLxTZJDzqL94UlNLhVMZwfnnkr0xrszQ9g&s" alt="Ras Al Khaimah">
+            <span>Ras Al Khaimah</span>
+        </li>
+        <li>
+            <img src="https://143587181.fs1.hubspotusercontent-eu1.net/hubfs/143587181/Things%20to%20Do%20in%20Fujairah-jpg.jpeg" alt="Fujairah">
+            <span>Fujairah</span>
+        </li>
+        </ul>
+    </div>
+
+        <div class="community">
+            <div class="peoples">
+                <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+
+                <img src="https://media.istockphoto.com/id/1323167284/photo/young-successful-indian-man-wearing-stylish-eyeglasses-standing-on-the-street-handsome-asian.jpg?s=170667a&w=0&k=20&c=RmFpHJBfMvjBxwnHhrns8Ba02HIeL70l1LA9Wl23II4=" alt="">
+
+                <img src="https://img.freepik.com/free-photo/low-angle-man-developing-photos_23-2149893911.jpg?semt=ais_hybrid&w=740" alt="">
+
+                <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+
+                <span>+5</span>
+            </div>
+
+            <p>peoples traveled from your community</p>
+        </div>
+
+    <div class="travalog">
+        <h5>Traval Logs</h5>
+
+        <div class="singleLocation">
+        <h6><i class="fa-regular fa-location-dot"></i> Dubai</h6>
+        <ul>
+            <li>
+            <h6>Burj Khalifa</h6>
+            <p class="text-sm">World’s tallest tower with sweeping views from the observation deck.</p>
+            <p class="text-sm">05 Jan 2025 - 12 Jan 2025</p>
+            </li>
+            <li>
+            <h6>Palm Jumeirah</h6>
+            <p class="text-sm">Iconic palm-shaped island with resorts, beaches, and dining.</p>
+            <p class="text-sm">05 Jan 2025 - 12 Jan 2025</p>
+            </li>
+            <li>
+            <h6>Dubai Marina</h6>
+            <p class="text-sm">Waterfront promenade, yacht cruises, and glittering skyline.</p>
+            <p class="text-sm">05 Jan 2025 - 12 Jan 2025</p>
+            </li>
+        </ul>
+        </div>
+
+        <div class="singleLocation">
+        <h6><i class="fa-regular fa-location-dot"></i> Abu Dhabi</h6>
+        <ul>
+            <li>
+            <h6>Sheikh Zayed Grand Mosque</h6>
+            <p class="text-sm">Stunning white marble mosque with intricate Islamic art.</p>
+            <p class="text-sm">13 Jan 2025 - 16 Jan 2025</p>
+            </li>
+            <li>
+            <h6>Louvre Abu Dhabi</h6>
+            <p class="text-sm">Architectural icon housing masterpieces from around the world.</p>
+            <p class="text-sm">13 Jan 2025 - 16 Jan 2025</p>
+            </li>
+            <li>
+            <h6>Corniche</h6>
+            <p class="text-sm">Scenic waterfront with parks, cycling tracks, and beaches.</p>
+            <p class="text-sm">13 Jan 2025 - 16 Jan 2025</p>
+            </li>
+        </ul>
+        </div>
+    </div>
+    </div>
+
+
+    </div>
+    <div class="tab-pane fade" id="us-pane" role="tabpanel" aria-labelledby="us-tab" tabindex="0">
+
+     <!-- ===== United States ===== -->
+<div class="visa-stamp-card p-3 home">
+  <h5>🇺🇸 United States</h5>
+  <p class="text-sm mb-3">Last traveled on 25th March 2024</p>
+
+  <div class="highlighted">
+    <ul>
+      <li>
+        <img src="https://www.travelguide.net/media/new-york.jpeg" alt="New York City">
+        <span>New York City</span>
+      </li>
+      <li>
+        <img src="https://cdn.britannica.com/42/93842-050-295D32A0/US-Capitol-place-meeting-Congress-Washington-DC.jpg" alt="Washington, D.C.">
+        <span>Washington, D.C.</span>
+      </li>
+      <li>
+        <img src="https://cdn.britannica.com/13/77413-050-95217C0B/Golden-Gate-Bridge-San-Francisco.jpg" alt="San Francisco">
+        <span>San Francisco</span>
+      </li>
+      <li>
+        <img src="https://www.introducinglosangeles.com/f/estados-unidos/los-angeles/guia/los-angeles-m.jpg" alt="Los Angeles">
+        <span>Los Angeles</span>
+      </li>
+      <li>
+        <img src="https://res.cloudinary.com/dtljonz0f/image/upload/c_auto,ar_4:3,w_3840,g_auto/f_auto/q_auto/v1/drone-photograph-chicago-river-outer-drive?_a=BAVAZGE70" alt="Chicago">
+        <span>Chicago</span>
+      </li>
+      <li>
+        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/2a/34/2d/28/caption.jpg?w=1400&h=1400&s=1&cx=662&cy=604&chk=v1_8984ddf3493edfb8c896" alt="Las Vegas">
+        <span>Las Vegas</span>
+      </li>
+      <li>
+        <img src="https://npf-prod.imgix.net/uploads/shutterstock_97706066_1.jpg?auto=compress%2Cformat&crop=focalpoint&fit=crop&fp-x=0.5&fp-y=0.5&h=900&q=80&w=1600" alt="Grand Canyon">
+        <span>Grand Canyon</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="community">
+            <div class="peoples">
+                <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+
+                <img src="https://media.istockphoto.com/id/1323167284/photo/young-successful-indian-man-wearing-stylish-eyeglasses-standing-on-the-street-handsome-asian.jpg?s=170667a&w=0&k=20&c=RmFpHJBfMvjBxwnHhrns8Ba02HIeL70l1LA9Wl23II4=" alt="">
+
+                <img src="https://img.freepik.com/free-photo/low-angle-man-developing-photos_23-2149893911.jpg?semt=ais_hybrid&w=740" alt="">
+
+                <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+
+                <span>+5</span>
+            </div>
+
+            <p>peoples traveled from your community</p>
+        </div>
+
+  <div class="travalog">
+    <h5>Traval Logs</h5>
+
+    <div class="singleLocation">
+      <h6><i class="fa-regular fa-location-dot"></i> New York </h6>
+      <ul>
+        <li>
+          <h6>Statue of Liberty</h6>
+          <p class="text-sm">Symbol of freedom with ferry access to Liberty Island.</p>
+          <p class="text-sm">05 Jun 2024 - 20 Jun 2024</p>
+        </li>
+        <li>
+          <h6>Times Square</h6>
+          <p class="text-sm">Neon-lit heart of Broadway and entertainment.</p>
+          <p class="text-sm">05 Jun 2024 - 20 Jun 2024</p>
+        </li>
+        <li>
+          <h6>Empire State Building</h6>
+          <p class="text-sm">Art Deco skyscraper offering panoramic city views.</p>
+          <p class="text-sm">05 Jun 2024 - 20 Jun 2024</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="singleLocation">
+      <h6><i class="fa-regular fa-location-dot"></i> Washington, D.C.</h6>
+      <ul>
+        <li>
+          <h6>White House</h6>
+          <p class="text-sm">Historic residence and office of the U.S. President.</p>
+          <p class="text-sm">22 Jun 2024 - 26 Jun 2024</p>
+        </li>
+        <li>
+          <h6>Lincoln Memorial</h6>
+          <p class="text-sm">Monument honoring President Abraham Lincoln.</p>
+          <p class="text-sm">22 Jun 2024 - 26 Jun 2024</p>
+        </li>
+        <li>
+          <h6>U.S. Capitol</h6>
+          <p class="text-sm">Seat of Congress with grand neoclassical dome.</p>
+          <p class="text-sm">22 Jun 2024 - 26 Jun 2024</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="singleLocation">
+      <h6><i class="fa-regular fa-location-dot"></i> California</h6>
+      <ul>
+        <li>
+          <h6>Golden Gate Bridge (San Francisco)</h6>
+          <p class="text-sm">Iconic suspension bridge spanning the Golden Gate.</p>
+          <p class="text-sm">28 Jun 2024 - 10 Jul 2024</p>
+        </li>
+        <li>
+          <h6>Hollywood Sign (Los Angeles)</h6>
+          <p class="text-sm">Famous hillside landmark above the film capital.</p>
+          <p class="text-sm">28 Jun 2024 - 10 Jul 2024</p>
+        </li>
+        <li>
+          <h6>Yosemite National Park</h6>
+          <p class="text-sm">Granite cliffs, waterfalls, and giant sequoias.</p>
+          <p class="text-sm">28 Jun 2024 - 10 Jul 2024</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="singleLocation">
+      <h6><i class="fa-regular fa-location-dot"></i> Illinois (Chicago)</h6>
+      <ul>
+        <li>
+          <h6>Willis Tower</h6>
+          <p class="text-sm">Skydeck views with glass ledge experience.</p>
+          <p class="text-sm">12 Jul 2024 - 16 Jul 2024</p>
+        </li>
+        <li>
+          <h6>Millennium Park & “The Bean”</h6>
+          <p class="text-sm">Reflective Cloud Gate sculpture and gardens.</p>
+          <p class="text-sm">12 Jul 2024 - 16 Jul 2024</p>
+        </li>
+        <li>
+          <h6>Navy Pier</h6>
+          <p class="text-sm">Lakefront entertainment, dining, and rides.</p>
+          <p class="text-sm">12 Jul 2024 - 16 Jul 2024</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="singleLocation">
+      <h6><i class="fa-regular fa-location-dot"></i> Nevada (Las Vegas)</h6>
+      <ul>
+        <li>
+          <h6>Las Vegas Strip</h6>
+          <p class="text-sm">Dazzling resorts, shows, and nightlife.</p>
+          <p class="text-sm">18 Jul 2024 - 22 Jul 2024</p>
+        </li>
+        <li>
+          <h6>Hoover Dam</h6>
+          <p class="text-sm">Colossal 1930s dam on the Colorado River.</p>
+          <p class="text-sm">18 Jul 2024 - 22 Jul 2024</p>
+        </li>
+        <li>
+          <h6>Red Rock Canyon</h6>
+          <p class="text-sm">Desert cliffs and scenic loop drive.</p>
+          <p class="text-sm">18 Jul 2024 - 22 Jul 2024</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="singleLocation">
+      <h6><i class="fa-regular fa-location-dot"></i> Arizona</h6>
+      <ul>
+        <li>
+          <h6>Grand Canyon National Park</h6>
+          <p class="text-sm">Vast canyon vistas and rim trails.</p>
+          <p class="text-sm">24 Jul 2024 - 28 Jul 2024</p>
+        </li>
+        <li>
+          <h6>Monument Valley</h6>
+          <p class="text-sm">Iconic red sandstone buttes.</p>
+          <p class="text-sm">24 Jul 2024 - 28 Jul 2024</p>
+        </li>
+        <li>
+          <h6>Sedona</h6>
+          <p class="text-sm">Red rock scenery and vortex sites.</p>
+          <p class="text-sm">24 Jul 2024 - 28 Jul 2024</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+    </div>
+
+
+    <div class="tab-pane fade" id="jp-pane" role="tabpanel" aria-labelledby="jp-tab" tabindex="0">
+
+      <!-- ===== Japan ===== -->
+<div class="visa-stamp-card p-3 home">
+  <h5>🇯🇵 Japan</h5>
+  <p class="text-sm mb-3">Last traveled on 25th March 2024</p>
+
+  <div class="highlighted">
+    <ul>
+      <li>
+        <img src="https://plus.unsplash.com/premium_photo-1661914240950-b0124f20a5c1?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dG9reW98ZW58MHx8MHx8fDA%3D" alt="Tokyo">
+        <span>Tokyo</span>
+      </li>
+      <li>
+        <img src="https://boutiquejapan.com/wp-content/uploads/2019/07/yasaka-pagoda-higashiyama-kyoto-japan.jpg" alt="Kyoto">
+        <span>Kyoto</span>
+      </li>
+      <li>
+        <img src="https://cdn-imgix.headout.com/media/images/8bf2a66bc850615653867aebb013820c-Osaka%20Castle%204.jpg?auto=format&w=1222.3999999999999&h=687.6&q=90&ar=16%3A9&crop=faces&fit=crop" alt="Osaka">
+        <span>Osaka</span>
+      </li>
+      <li>
+        <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0b/35/6d/56/photo0jpg.jpg?w=900&h=500&s=1" alt="Nara">
+        <span>Nara</span>
+      </li>
+      <li>
+        <img src="https://cdn.britannica.com/03/75503-050-F65891FA/volcanic-cone-Japan-Mount-Fuji.jpg" alt="Mount Fuji">
+        <span>Mount Fuji</span>
+      </li>
+      <li>
+        <img src="https://www.japan-guide.com/ad/g/210330_08.jpg" alt="Hiroshima">
+        <span>Hiroshima</span>
+      </li>
+    </ul>
+  </div>
+
+
+  <div class="community">
+            <div class="peoples">
+                <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+
+                <img src="https://media.istockphoto.com/id/1323167284/photo/young-successful-indian-man-wearing-stylish-eyeglasses-standing-on-the-street-handsome-asian.jpg?s=170667a&w=0&k=20&c=RmFpHJBfMvjBxwnHhrns8Ba02HIeL70l1LA9Wl23II4=" alt="">
+
+                <img src="https://img.freepik.com/free-photo/low-angle-man-developing-photos_23-2149893911.jpg?semt=ais_hybrid&w=740" alt="">
+
+                <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+
+                <span>+5</span>
+            </div>
+
+            <p>peoples traveled from your community</p>
+        </div>
+
+  <div class="travalog">
+    <h5>Traval Logs</h5>
+
+    <div class="singleLocation">
+      <h6><i class="fa-regular fa-location-dot"></i> Tokyo</h6>
+      <ul>
+        <li>
+          <h6>Shibuya Crossing</h6>
+          <p class="text-sm">Famous scramble crossing surrounded by neon and shops.</p>
+          <p class="text-sm">01 Apr 2024 - 15 Apr 2024</p>
+        </li>
+        <li>
+          <h6>Senso-ji Temple</h6>
+          <p class="text-sm">Historic Buddhist temple in Asakusa with Nakamise Street.</p>
+          <p class="text-sm">01 Apr 2024 - 15 Apr 2024</p>
+        </li>
+        <li>
+          <h6>Tokyo Tower</h6>
+          <p class="text-sm">Observation decks with classic orange-white lattice.</p>
+          <p class="text-sm">01 Apr 2024 - 15 Apr 2024</p>
+        </li>
+      </ul>
+    </div>
+
+    <div class="singleLocation">
+      <h6><i class="fa-regular fa-location-dot"></i> Kyoto</h6>
+      <ul>
+        <li>
+          <h6>Fushimi Inari Shrine</h6>
+          <p class="text-sm">Path of thousands of vermilion torii gates.</p>
+          <p class="text-sm">20 Nov 2024 - 28 Nov 2024</p>
+        </li>
+        <li>
+          <h6>Kinkaku-ji (Golden Pavilion)</h6>
+          <p class="text-sm">Zen temple covered in gold leaf by a reflective pond.</p>
+          <p class="text-sm">20 Nov 2024 - 28 Nov 2024</p>
+        </li>
+        <li>
+          <h6>Arashiyama Bamboo Grove</h6>
+          <p class="text-sm">Soaring bamboo paths near Tenryu-ji temple.</p>
+          <p class="text-sm">20 Nov 2024 - 28 Nov 2024</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+<script>
+
+function getCountryCode(name){
+  const map = {
+    'United Kingdom': 'GBR',
+    'United Arab Emirates': 'UAE',
+    'United States': 'USA',
+    'Japan': 'JPN'
+  };
+  return map[name] || name.slice(0,3).toUpperCase();
+}
+
+function generateCountryStamp(countryData) {
+  const countryCode = getCountryCode(countryData.country);
+  const stampNumber = Math.floor(Math.random() * 9000) + 1000;
+  
+  // Generate random rotation alternating between positive and negative directions
+  // Randomly choose positive or negative direction, then apply random angle within that direction
+  const direction = Math.random() > 0.5 ? 1 : -1;
+  const angle = Math.random() * 8 + 2; // Random angle between 2 and 10 degrees
+  const rotation = direction * angle;
+  
+  // Get the most recent visit date
+  let mostRecentDate = '';
+  let isRecent = false;
+  
+  if (countryData.journey) {
+    // For journey data, get the latest date
+    const dates = countryData.journey.map(item => {
+      const dateRange = item.date.split(' - ');
+      return dateRange[1] || dateRange[0]; // Use exit date or single date
+    });
+    mostRecentDate = dates[dates.length - 1] || '';
+  } else if (countryData.stamps) {
+    // For stamps data, get the latest exit date
+    const exitDates = countryData.stamps.map(stamp => stamp.exit);
+    mostRecentDate = exitDates[exitDates.length - 1] || '';
+  }
+  
+  // Check if the visit was recent (within last year)
+  if (mostRecentDate) {
+    const visitYear = new Date(mostRecentDate + ', 2024').getFullYear();
+    const currentYear = new Date().getFullYear();
+    isRecent = (currentYear - visitYear) <= 1;
+  }
+  
+  const stampClass = isRecent ? 'recent' : '';
+  
+  return `
+    <div class="country-stamp ${stampClass}" style="transform: rotate(${rotation}deg);">
+      <div class="country-stamp-header">ENTRY</div>
+      <div class="country-stamp-header">${countryCode}</div>
+      <div class="country-stamp-date">${mostRecentDate}</div>
+      <div class="country-stamp-number">#${stampNumber}</div>
+    </div>
+  `;
+}
+
+
+
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  const passport = document.querySelector('.myPassport');
+  if (!passport) return;
+
+  const tabs = Array.from(passport.querySelectorAll('.tabs li'));
+  const pane = passport.querySelector('.tab-pane');
+
+  // Optional: strip leading flag emoji (two Regional Indicator symbols)
+  const stripFlag = (text) => text.replace(/^[\u{1F1E6}-\u{1F1FF}]{2}\s*/u, '').trim();
+
+  function setActive(tabEl) {
+    tabs.forEach(li => li.classList.remove('active'));
+    tabEl.classList.add('active');
+
+    const rawLabel = (tabEl.textContent || '').trim();
+    const country = stripFlag(rawLabel);
+
+    // Update the pane (change this markup as you like)
+    pane.innerHTML = `
+      <div class="visa-stamp-card" style="margin-bottom:12px;">
+        <div style="font-size:16px; font-weight:600;">${rawLabel}</div>
+        <div style="color:#7f8c8d; font-size:14px;">Selected tab: ${country}</div>
+      </div>
+    `;
+  }
+
+  // Click binding
+  tabs.forEach(li => {
+    li.style.cursor = 'pointer';
+    li.addEventListener('click', () => setActive(li));
+  });
+
+  // Initialize: prefer existing .active, else first
+  const initial = tabs.find(li => li.classList.contains('active')) || tabs[0];
+  if (initial) setActive(initial);
+});
+
+
+
+const destinations = [
+  {
+    country: 'United Kingdom',
+    flag: '🇬🇧',
+    lat: 51.5074,
+    lon: -0.1278,
+    stamps: [
+      { city: 'London', type: 'TOURIST VISA', entry: '15 MAR 2024', exit: '25 MAR 2024', highlights: ['Buckingham Palace', 'London Eye', 'Tower Bridge'] },
+      { city: 'Edinburgh', type: 'ENTRY', entry: '10 SEP 2024', exit: '15 SEP 2024', highlights: ["Edinburgh Castle", 'Royal Mile', "Arthur's Seat"] }
+    ]
+  },
+  {
+    country: 'United Arab Emirates',
+    flag: '🇦🇪',
+    lat: 25.2048, // Dubai
+    lon: 55.2708,
+    stamps: [
+      { city: 'Dubai', type: 'ENTRY', entry: '05 JAN 2025', exit: '12 JAN 2025', highlights: ['Burj Khalifa', 'Palm Jumeirah', 'Dubai Marina'] },
+      { city: 'Abu Dhabi', type: 'TOURIST VISA', entry: '13 JAN 2025', exit: '16 JAN 2025', highlights: ['Sheikh Zayed Grand Mosque', 'Louvre Abu Dhabi', 'Corniche'] }
+    ]
+  },
+  {
+    country: 'United States',
+    flag: '🇺🇸',
+    lat: 40.7128,
+    lon: -74.0060,
+    journey: [
+      { location: 'New York', date: '05-20 JUN 2024', highlights: [
+        'Statue of Liberty – Symbol of freedom and democracy',
+        'Times Square – Bright billboards and entertainment hub',
+        'Empire State Building – Iconic skyscraper with observation decks'
+      ]},
+      { location: 'Washington, D.C.', date: '22-26 JUN 2024', highlights: [
+        'White House – Official residence of the U.S. President',
+        'Lincoln Memorial – Honoring President Abraham Lincoln',
+        'Capitol Building – Seat of the U.S. Congress'
+      ]},
+      { location: 'California', date: '28 JUN - 10 JUL 2024', highlights: [
+        'Golden Gate Bridge (San Francisco) – World-famous suspension bridge',
+        'Hollywood Sign (Los Angeles) – Symbol of the entertainment industry',
+        'Yosemite National Park – Breathtaking granite cliffs and waterfalls'
+      ]},
+      { location: 'Illinois (Chicago)', date: '12-16 JUL 2024', highlights: [
+        'Willis Tower – Once the tallest building in the world',
+        'Millennium Park & "The Bean" – Modern art and city centerpiece',
+        'Navy Pier – Entertainment, dining, and Lake Michigan views'
+      ]},
+      { location: 'Nevada (Las Vegas)', date: '18-22 JUL 2024', highlights: [
+        'Las Vegas Strip – Dazzling hotels and casinos',
+        'Hoover Dam – Engineering marvel',
+        'Red Rock Canyon – Scenic desert cliffs and hiking'
+      ]},
+      { location: 'Arizona', date: '24-28 JUL 2024', highlights: [
+        'Grand Canyon National Park – One of the Seven Natural Wonders of the World',
+        'Monument Valley – Iconic red sandstone formations',
+        'Sedona – Red rock scenery and spiritual energy sites'
+      ]}
+    ]
+  },
+  {
+    country: 'Japan',
+    flag: '🇯🇵',
+    lat: 35.6762,
+    lon: 139.6503,
+    stamps: [
+      { city: 'Tokyo', type: 'TOURIST VISA', entry: '01 APR 2024', exit: '15 APR 2024', highlights: ['Shibuya Crossing', 'Senso-ji Temple', 'Tokyo Tower'] },
+      { city: 'Kyoto', type: 'ENTRY', entry: '20 NOV 2024', exit: '28 NOV 2024', highlights: ['Fushimi Inari Shrine', 'Kinkaku-ji', 'Arashiyama Bamboo Forest'] }
+    ]
+  }
+];
+
+// Explicit routes chain WITH UAE in the middle:
+// USA → UK → UAE → Japan
+const ROUTES = [
+  ['United States', 'United Kingdom'],
+  ['United Kingdom', 'United Arab Emirates'],
+  ['United Arab Emirates', 'Japan']
+];
+
+// --- Globe & Scene Variables ---
+let scene, camera, renderer, globe, controls;
+let countryMarkers = [];
+let flightPaths = [];
+let flightParticles = [];
+let countryByName = new Map();
+const globeSize = 350;
+let animationTime = 0;
+
+// --- Initialization ---
+function init() {
+  setTimeout(() => {
+    initGlobe();
+    createCountryMarkers();
+    createFlightPaths();
+    animate();
+  }, 100);
+}
+
+// --- Globe Setup ---
+function initGlobe() {
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(60, 1, 0.1, 1000);
+  camera.position.z = 2.5;
+
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setSize(globeSize, globeSize);
+  renderer.setClearColor(0x000000, 0);
+  document.getElementById('globe-container').appendChild(renderer.domElement);
+
+  // Stars background
+  const starsGeometry = new THREE.BufferGeometry();
+  const starsVertices = [];
+  for (let i = 0; i < 5000; i++) {
+    starsVertices.push(
+      (Math.random() - 0.5) * 100,
+      (Math.random() - 0.5) * 100,
+      (Math.random() - 0.5) * 100
+    );
+  }
+  starsGeometry.setAttribute('position', new THREE.Float32BufferAttribute(starsVertices, 3));
+  const starsMaterial = new THREE.PointsMaterial({ color: 0xffffff, size: 0.02 });
+  scene.add(new THREE.Points(starsGeometry, starsMaterial));
+
+  // Globe texture with country outlines
+  const textureLoader = new THREE.TextureLoader();
+  const mapTexture = textureLoader.load(
+    'https://upload.wikimedia.org/wikipedia/commons/8/83/Equirectangular_projection_SW.jpg'
+  );
+
+  const globeMaterial = new THREE.MeshPhongMaterial({
+    color: 0x2a5298,
+    emissive: 0x112244,
+    shininess: 10,
+    opacity: 0.9,
+    transparent: true,
+    map: mapTexture
+  });
+
+  globe = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 64), globeMaterial);
+  scene.add(globe);
+
+  // Lighting
+  scene.add(new THREE.AmbientLight(0x404040, 2));
+  const directionalLight = new THREE.DirectionalLight(0xffffff, 1);
+  directionalLight.position.set(5, 3, 5);
+  scene.add(directionalLight);
+
+  // Controls
+  if (typeof THREE.OrbitControls !== 'undefined') {
+    controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.05;
+    controls.rotateSpeed = 0.5;
+    controls.enablePan = false;
+    controls.minDistance = 1.5;
+    controls.maxDistance = 4;
+  }
+}
+
+function latLonToVector3(lat, lon, radius = 1) {
+  const phi = (90 - lat) * (Math.PI / 180);
+  const theta = (lon + 180) * (Math.PI / 180);
+  const x = -(radius * Math.sin(phi) * Math.cos(theta));
+  const y = radius * Math.cos(phi);
+  const z = radius * Math.sin(phi) * Math.sin(theta);
+  return new THREE.Vector3(x, y, z);
+}
+
+function createCountryMarkers() {
+  const container = document.getElementById('globe-container');
+
+  destinations.forEach((dest) => {
+    const markerDiv = document.createElement('div');
+    markerDiv.className = 'country-marker';
+    
+    // Check if this country has flight connections
+    const hasConnection = ROUTES.some(([from, to]) => 
+      from === dest.country || to === dest.country
+    );
+    
+    const connectedClass = hasConnection ? 'connected' : '';
+    markerDiv.innerHTML = `<div class="flag-pin ${connectedClass}">${dest.flag}</div>`;
+    markerDiv.dataset.country = dest.country;
+
+    markerDiv.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const countryData = destinations.find((d) => d.country === dest.country);
+      if (countryData) {
+        selectCountryTab(dest.country);
+        openPassport(countryData);
+      }
+    });
+
+    markerDiv.style.position = 'absolute';
+    container.appendChild(markerDiv);
+
+    const marker = {
+      element: markerDiv,
+      position: latLonToVector3(dest.lat, dest.lon, 1.02),
+      country: dest.country
+    };
+
+    countryMarkers.push(marker);
+    countryByName.set(dest.country, marker); // lookup by name
+  });
+}
+
+function createFlightPaths() {
+  // Build lines only for the declared routes
+  ROUTES.forEach(([fromName, toName]) => {
+    const from = countryByName.get(fromName);
+    const to = countryByName.get(toName);
+    if (!from || !to) return;
+
+    const start = from.position.clone();
+    const end = to.position.clone();
+
+    // Elevated midpoint for a nice arc
+    const mid = start.clone().lerp(end, 0.5).normalize().multiplyScalar(1.12);
+
+    const curve = new THREE.QuadraticBezierCurve3(start, mid, end);
+    const points = curve.getPoints(100);
+    const geometry = new THREE.BufferGeometry().setFromPoints(points);
+    
+    // Manually compute line distances for dashed material
+    const distances = [];
+    let totalDistance = 0;
+    distances.push(0);
+    
+    for (let i = 1; i < points.length; i++) {
+      totalDistance += points[i].distanceTo(points[i - 1]);
+      distances.push(totalDistance);
+    }
+    
+    geometry.setAttribute('lineDistance', new THREE.Float32BufferAttribute(distances, 1));
+    
+    // Create unique material for each path
+    const material = new THREE.LineDashedMaterial({
+      color: 0x00ffff,
+      linewidth: 3,
+      opacity: 0.8,
+      transparent: true,
+      dashSize: 0.05,
+      gapSize: 0.03
+    });
+    
+    const line = new THREE.Line(geometry, material);
+    scene.add(line);
+    flightPaths.push({line, curve, material});
+    
+    // Create animated particles for this path
+    const particleGeometry = new THREE.SphereGeometry(0.008, 8, 8);
+    const particleMaterial = new THREE.MeshBasicMaterial({
+      color: 0xffffff,
+      transparent: true,
+      opacity: 0.9
+    });
+    
+    // Create 3 particles per path for continuous animation
+    for(let i = 0; i < 3; i++) {
+      const particle = new THREE.Mesh(particleGeometry, particleMaterial);
+      scene.add(particle);
+      flightParticles.push({
+        mesh: particle,
+        curve: curve,
+        progress: i / 3, // Stagger the particles
+        speed: 0.003 + Math.random() * 0.002 // Slight speed variation
+      });
+    }
+  });
+}
+
+function animate() {
+  requestAnimationFrame(animate);
+  animationTime += 0.016; // ~60fps
+  
+  const delta = 0.001;
+  globe.rotation.y += delta;
+  const cosDelta = Math.cos(delta);
+  const sinDelta = Math.sin(delta);
+  
+  // Animate flight particles with trail effect
+  flightParticles.forEach((particle, index) => {
+    particle.progress += particle.speed;
+    if (particle.progress > 1) {
+      particle.progress = 0; // Loop the animation
+    }
+    
+    const point = particle.curve.getPoint(particle.progress);
+    particle.mesh.position.copy(point);
+    
+    // Create fading trail effect based on position
+    const fadeEffect = Math.sin(particle.progress * Math.PI);
+    particle.mesh.material.opacity = 0.3 + fadeEffect * 0.7;
+    
+    // Color shift based on progress
+    const colorPhase = (particle.progress + index * 0.3) * Math.PI * 2;
+    particle.mesh.material.color.setRGB(
+      0.5 + 0.5 * Math.sin(colorPhase),
+      0.7 + 0.3 * Math.cos(colorPhase * 1.2),
+      1
+    );
+    
+    // Scale particles based on progress
+    const scale = 0.8 + 0.4 * Math.sin(particle.progress * Math.PI * 2);
+    particle.mesh.scale.set(scale, scale, scale);
+    
+    // Rotate particle with globe
+    const pos = particle.mesh.position;
+    const x = pos.x * cosDelta + pos.z * sinDelta;
+    const z = -pos.x * sinDelta + pos.z * cosDelta;
+    pos.x = x;
+    pos.z = z;
+  });
+  
+  // Animate dashed flight paths
+  flightPaths.forEach((pathObj, index) => {
+    const flowSpeed = animationTime * 2 + index * 0.8;
+    
+    // Animate dash offset to create moving effect
+    pathObj.material.dashOffset = -animationTime * 0.1;
+    
+    // Color shifting
+    const colorShift = Math.sin(flowSpeed * 0.5) * 0.3 + 0.7;
+    pathObj.material.color.setRGB(0, colorShift, 1);
+    
+    // Update line material
+    pathObj.line.material = pathObj.material;
+  });
+
+  // Rotate marker positions to match globe rotation
+  countryMarkers.forEach((marker) => {
+    const pos = marker.position;
+    const x = pos.x * cosDelta + pos.z * sinDelta;
+    const z = -pos.x * sinDelta + pos.z * cosDelta;
+    pos.x = x;
+    pos.z = z;
+  });
+
+  // Rotate flight path geometries to match globe rotation
+  flightPaths.forEach((pathObj) => {
+    const positionAttr = pathObj.line.geometry.attributes.position;
+    for (let i = 0; i < positionAttr.count; i++) {
+      const idx = i * 3;
+      const x = positionAttr.array[idx];
+      const z = positionAttr.array[idx + 2];
+      positionAttr.array[idx] = x * cosDelta + z * sinDelta;
+      positionAttr.array[idx + 2] = -x * sinDelta + z * cosDelta;
+    }
+    positionAttr.needsUpdate = true;
+  });
+
+  if (controls) controls.update();
+  updateMarkers();
+  updateFlightPaths();
+  renderer.render(scene, camera);
+}
+
+function updateMarkers() {
+  const container = document.getElementById('globe-container');
+
+  countryMarkers.forEach((marker) => {
+    const screenPosition = marker.position.clone().project(camera);
+    const x = (screenPosition.x * 0.5 + 0.5) * globeSize;
+    const y = (-screenPosition.y * 0.5 + 0.5) * globeSize;
+
+    marker.element.style.left = x + 'px';
+    marker.element.style.top = y + 'px';
+
+    const toCamera = camera.position.clone().sub(marker.position);
+    const isVisible = marker.position.clone().normalize().dot(toCamera.normalize()) > 0.3;
+    marker.element.style.display = isVisible ? 'block' : 'none';
+  });
+}
+
+function updateFlightPaths() {
+  flightPaths.forEach((pathObj) => {
+    const positionArray = pathObj.line.geometry.attributes.position.array;
+    const startPoint = new THREE.Vector3(positionArray[0], positionArray[1], positionArray[2]);
+    const toCamera = camera.position.clone().sub(startPoint);
+    const isVisible = startPoint.clone().normalize().dot(toCamera.normalize()) > 0.3;
+    pathObj.line.visible = isVisible;
+  });
+  
+  // Update particle visibility
+  flightParticles.forEach((particle) => {
+    const toCamera = camera.position.clone().sub(particle.mesh.position);
+    const isVisible = particle.mesh.position.clone().normalize().dot(toCamera.normalize()) > 0.3;
+    particle.mesh.visible = isVisible;
+  });
+}
+
+function selectCountryTab(countryName) {
+  // Map country names to tab IDs
+  const countryTabMap = {
+    'United Kingdom': 'uk-tab',
+    'United Arab Emirates': 'uae-tab', 
+    'United States': 'us-tab',
+    'Japan': 'jp-tab'
+  };
+  
+  const tabId = countryTabMap[countryName];
+  if (!tabId) return;
+  
+  // Find the tab button and trigger click
+  const tabButton = document.getElementById(tabId);
+  if (tabButton) {
+    // Remove active class from all tabs
+    document.querySelectorAll('#passportTabs .nav-link').forEach(tab => {
+      tab.classList.remove('active');
+      tab.setAttribute('aria-selected', 'false');
+    });
+    
+    // Hide all tab panes
+    document.querySelectorAll('#passportTabsContent .tab-pane').forEach(pane => {
+      pane.classList.remove('show', 'active');
+    });
+    
+    // Activate the selected tab
+    tabButton.classList.add('active');
+    tabButton.setAttribute('aria-selected', 'true');
+    
+    // Show the corresponding tab pane
+    const targetPane = document.querySelector(tabButton.getAttribute('data-bs-target'));
+    if (targetPane) {
+      targetPane.classList.add('show', 'active');
+    }
+    
+    // Scroll the tab into view if needed
+    const tabsContainer = document.getElementById('passportTabs');
+    if (tabsContainer) {
+      tabButton.scrollIntoView({ behavior: 'smooth', inline: 'center' });
+    }
+  }
+}
+
+document.getElementById('openModal')?.addEventListener('click', (e) => {
+  e.preventDefault();
+  openPassport(); 
+});
+
+document.getElementById('openPassport')?.addEventListener('click', (e) => {
+  e.preventDefault();
+  const passportBook = document.querySelector('.passport-book');
+  const openPassportBtn = document.getElementById('openPassport');
+  const backToCountriesBtn = document.getElementById('backToCountries');
+  
+  if (passportBook) {
+    passportBook.classList.add('open');
+    // Hide Open Passport button and show Back to Countries button
+    if (openPassportBtn) {
+      openPassportBtn.style.display = 'none';
+    }
+    if (backToCountriesBtn) {
+      backToCountriesBtn.style.display = 'block';
+    }
+  }
+});
+
+// Add event listener for Back to Countries button
+document.getElementById('backToCountries')?.addEventListener('click', (e) => {
+  e.preventDefault();
+  openPassport(); // Call openPassport without country data to show main view
+});
+
+function openPassport(countryData) {
+  const modal = document.getElementById('passportModal');
+  const stampsGrid = document.getElementById('stamps-grid');
+  const passportBook = document.querySelector('.passport-book');
+  const countryCode = countryData ? getCountryCode(countryData.country) : '';
+
+
+  // Reset passport book state first
+  passportBook.classList.remove('open');
+  
+  // Always show Open Passport button when modal opens, hide Back to Countries
+  const openPassportBtn = document.getElementById('openPassport');
+  const backToCountriesBtn = document.getElementById('backToCountries');
+  
+  if (openPassportBtn) {
+    openPassportBtn.style.display = 'block';
+  }
+  if (backToCountriesBtn) {
+    backToCountriesBtn.style.display = 'none';
+  }
+  
+  // Force reflow to ensure the reset is applied
+  passportBook.offsetHeight;
+  
+  modal.classList.add('active');
+  stampsGrid.innerHTML = '';
+  
+  // Modal is now open, but passport book stays closed until user clicks "Open Passport" button
+
+  if (!countryData) {
+    // Add Passport-Style Global Citizen profile to main view
+    const passportProfile = document.createElement('div');
+    passportProfile.className = 'passport-style-profile';
+    passportProfile.innerHTML = `
+      <!-- Header Section -->
+      <div class="passport-header">
+        <div class="profile-main">
+          <div class="profile-photo-passport">
+            <img src="./img/user-img.webp" alt="Profile Photo">
+          </div>
+          <div class="profile-details">
+            <div class="user-name-passport">Isabella Ferreira</div>
+            <p>isabella134@gmail.com</p>
+
+            <div class="passport-id-section">
+              <div class="passport-id-content">
+                <div class="passport-id-label">WERN ID</div>
+                <div class="passport-id-number">2983472-LT</div>
+              </div>
+              <div class="horizontal-barcode-id">
+                <div class="bar-horizontal-id thick"></div>
+                <div class="bar-horizontal-id"></div>
+                <div class="bar-horizontal-id thin"></div>
+                <div class="bar-horizontal-id"></div>
+                <div class="bar-horizontal-id thin"></div>
+                <div class="bar-horizontal-id thick"></div>
+                <div class="bar-horizontal-id"></div>
+                <div class="bar-horizontal-id thin"></div>
+                <div class="bar-horizontal-id"></div>
+                <div class="bar-horizontal-id thick"></div>
+                <div class="bar-horizontal-id thin"></div>
+                <div class="bar-horizontal-id"></div>
+                <div class="bar-horizontal-id"></div>
+                <div class="bar-horizontal-id thin"></div>
+                <div class="bar-horizontal-id thick"></div>
+                <div class="bar-horizontal-id"></div>
+                <div class="bar-horizontal-id thin"></div>
+                <div class="bar-horizontal-id"></div>
+                
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Journey Stats Section -->
+      <div class="journey-section">
+
+        <div class="walkingAnim">
+          <div class="text">
+          <p>Total Steps Walked</p>
+          <h5>5,847,21 <small>Steps</small> </h5>
+          <div class="">
+            <div class="flex justify-between text-sm mb-1">
+                <span>This Month</span>
+                <span>19010 steps</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" style="width: 70%"></div>
+            </div>
+          </div>
+
+          </div>
+
+          <iframe src="https://lottie.host/embed/87b68ffd-04ae-4462-865f-2937e63b7472/NHQVW3wXKx.lottie"></iframe>
+        </div>
+
+
+        <div class="countriesWalked">
+          <p>Countries Walked In <span>12</span> </p>
+          <ul>
+            <li>🇺🇸</li>
+            <li>🇬🇧</li>
+            <li>🇺🇦</li>
+            <li>🇯🇵</li>
+            <li>🇮🇳</li>
+            <li>🇨🇦</li>
+            <li>🇦🇺</li>
+            <li>🇩🇪</li>
+            <li>🇫🇷</li>
+            <li>🇧🇷</li>
+            <li class="more">+2</li>
+          </ul>
+        </div>
+
+        </div>
+
+
+        <div class="journey-stats p-3 pt-0 pb-0">
+  
+          <div class="stat-row">
+            <div class="stat-left">
+              <iframe src="https://lottie.host/embed/32288634-a700-4da3-a53e-f8921445b76a/6JURNLU2Xp.lottie"></iframe>
+              <div class="stat-info">
+                <div class="stat-label-passport">Civic Missions Completed</div>
+                <div class="stat-value-passport d-flex align-items-center gap-2">
+                  
+                21
+                
+                <div class="stat-value-passport gold">★★★★☆ <span>Kindness Score</span> </div>
+
+                </div>
+              </div>
+            </div>
+            
+          </div>
+
+      
+        </div>
+      </div>
+
+      <!-- Achievements Section -->
+      <div class="achievements-section">
+        <div class="section-title">🏆 Achievement Badges</div>
+            <div class="badgesList">        
+               <div class="singleBadge">
+                   <img src="./img/bronze.png" alt="">
+                   Bronze Medel
+               </div>
+   
+               <div class="singleBadge">
+                   <img src="./img/silver.png" alt="">
+                   Silver Medel
+               </div>
+   
+               <div class="singleBadge">
+                   <img src="./img/gold.png" alt="">
+                   Gold Medel
+               </div>
+   
+               <div class="singleBadge">
+                   <img src="./img/diamond.png" alt="">
+                   Diamond Medel
+               </div>
+
+               <div class="singleBadge">
+                   <img src="./img/bronze.png" alt="">
+                   Bronze Medel
+               </div>
+   
+           </div>
+      </div>
+
+      <!-- Impact Section -->
+      <div class="impactPortfolio p-3" style="border-top: 1px solid #ffffff4d;padding-top: 20px">
+            <h3 class="mb-2 text-white">Real World Impact</h3>
+            <div class="wrap">
+            <ul>
+                <li class="tree">
+                    <h6> 24</h6>
+                    <p class="text-sm">Trees Planted</p> 
+
+                    <img src="./img/t1.webp" class="bottomPart" alt="">
+
+                </li>
+
+
+                <li class="water">
+                    <h6> 34L</h6>
+                    <p class="text-sm">Water Donated</p>
+
+                    <img src="./img/t2.webp" class="bottomPart" alt="">
+                </li>
+
+                <li class="meals">
+                    <h6>15</h6>
+                    <p class="text-sm">Meals Provided</p>
+
+                    <img src="./img/t3.png" class="bottomPart" alt="">
+                
+                </li>
+
+
+                <li class="report">
+                    <h6> 8</h6>
+                    <p class="text-sm">Safety Reports</p>
+
+                    <img src="./img/t4.png" class="bottomPart" alt="">
+                
+                </li>
+
+
+                <li class="meals">
+                    <h6>124</h6>
+                    <p class="text-sm">Lives Touched</p> 
+
+                    <img src="./img/t5.png" class="bottomPart" alt="">
+                </li>
+
+                <li class="interaction">
+                    <h6> 123</h6>
+                    <p class="text-sm">Interaction</p>
+                
+                    <img src="./img/t6.png" class="bottomPart" alt="">
+                </li>
+
+            </ul>
+            </div>
+        </div>
+
+    
+    `;
+    
+    stampsGrid.appendChild(passportProfile);
+
+  
+    return;
+  }
+
+  if (countryData.journey) {
+
+    const journeyViewer = document.createElement('div');
+    journeyViewer.className = 'journey-viewer';
+
+
+    const header = document.createElement('div');
+    header.className = 'visa-stamp-card';
+    header.style.marginBottom = '15px';
+    header.style.cursor = 'default';
+    
+    const headerStamp = generateCountryStamp(countryData);
+    
+    header.innerHTML = `
+      <div class="stamp-flag">${countryData.flag}</div>
+      <div class="stamp-details">
+          <div class="stamp-country">${countryData.country}</div>
+      </div>
+      ${headerStamp}
+    `;
+
+    const timeline = document.createElement('div');
+    timeline.className = 'journey-timeline';
+
+    countryData.journey.forEach((item) => {
+      const journeyItem = document.createElement('div');
+      journeyItem.className = 'visa-stamp-card';
+      journeyItem.style.marginBottom = '15px';
+      journeyItem.style.flexDirection = 'column';
+      journeyItem.style.alignItems = 'flex-start';
+      journeyItem.style.cursor = 'default';
+
+      const highlights = item.highlights
+        .map((highlight) => {
+          const [title, description] = highlight.split(' – ');
+          return `
+            <div style="margin-bottom: 15px; font-size: 13px; line-height: 1.4;">
+              <strong style="color: #2c3e50;">${title}</strong>
+              ${description ? `<div style="color: #666; margin-top: 2px;font-size:12px">${description}</div>` : ''}
+            </div>
+          `;
+        })
+        .join('');
+
+      journeyItem.innerHTML = `
+        <div style="display: flex; justify-content: space-between; width: 100%; margin-bottom: 10px; align-items: center;">
+          <h3 style="margin: 0; font-size: 16px; color: #2c3e50; font-weight: 600;">${item.location}</h3>
+          <span style="background: #f0f0f0; color: #000; padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 500;">
+            ${item.date}
+          </span>
+        </div>
+        <div style="width: 100%; border-top: 1px dashed #e0e0e0; margin: 8px 0 12px 0;"></div>
+        <div style="width: 100%;">
+          <h4 style="margin: 0 0 10px 0; color: #7f8c8d; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px;">
+            Highlights
+          </h4>
+          ${highlights}
+        </div>
+      `;
+
+      timeline.appendChild(journeyItem);
+    });
+
+    journeyViewer.appendChild(header);
+    journeyViewer.appendChild(timeline);
+    
+    stampsGrid.appendChild(journeyViewer);
+  } else if (countryData.stamps) {
+
+    const header = document.createElement('div');
+    header.className = 'visa-stamp-card';
+    header.style.marginBottom = '15px';
+    header.style.cursor = 'default';
+    
+    const detailHeaderStamp = generateCountryStamp(countryData);
+    
+    header.innerHTML = `
+      <div class="stamp-flag">${countryData.flag}</div>
+      <div class="stamp-details">
+          <div class="stamp-country">${countryData.country}</div>
+          <div class="stamp-dates">${countryData.stamps.length} ${countryData.stamps.length === 1 ? 'visit' : 'visits'}</div>
+      </div>
+      ${detailHeaderStamp}
+    `;
+
+    stampsGrid.appendChild(header);
+
+
+    countryData.stamps.forEach((visit) => {
+      const stampCard = document.createElement('div');
+      stampCard.className = 'visa-stamp-card';
+      stampCard.style.flexDirection = 'column';
+      stampCard.style.alignItems = 'flex-start';
+      stampCard.style.cursor = 'default';
+
+      stampCard.innerHTML = `
+        <div style="display: flex; justify-content: space-between; width: 100%; margin-bottom: 8px;">
+          <h3 style="margin: 0; font-size: 16px; color: #2c3e50;">${visit.city}</h3>
+          <span style="background: #f0f0f0; color: #5a4a2a; padding: 2px 8px; border-radius: 12px; font-size: 11px;">
+            ${visit.type}
+          </span>
+        </div>
+        <div style="color: #7f8c8d; font-size: 13px; margin-bottom: 8px;">
+          ${visit.entry} - ${visit.exit}
+        </div>
+        ${
+          visit.highlights
+            ? `
+          <div style="font-size: 12px; color: #666;">
+            <strong>Highlights:</strong> ${visit.highlights.join(', ')}
+          </div>
+        `
+            : ''
+        }
+      `;
+
+      stampsGrid.appendChild(stampCard);
+    });
+  }
+}
+
+function closePassport() {
+  const modal = document.getElementById('passportModal');
+  const passportBook = document.querySelector('.passport-book');
+  const cover = document.querySelector('.passport-cover');
+
+  if (!modal || !passportBook || !cover) return;
+
+  // 1) Start closing animation (flip the cover back)
+  passportBook.classList.remove('open');
+
+  // 2) When the transform transition finishes, hide the modal
+  const onFlipDone = (ev) => {
+    // Guard: only react to the transform on the cover
+    if (ev.propertyName !== 'transform') return;
+    modal.classList.remove('active');
+    cover.removeEventListener('transitionend', onFlipDone);
+  };
+
+  // Robustness: listen once + add a fallback timeout in case transitionend doesn't fire
+  cover.addEventListener('transitionend', onFlipDone, { once: true });
+
+  // Fallback (kept just slightly longer than your .8s flip)
+  setTimeout(() => {
+    if (modal.classList.contains('active')) {
+      modal.classList.remove('active');
+    }
+  }, 900);
+}
+
+
+window.addEventListener('resize', () => {
+  // Globe size stays fixed at 350px, no need to resize
+});
+
+init();
+
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+
+</div>
+
+<div class="bottom-nav">
+  <a href="home.html" class="nav-item">
+      <i class="fas fa-home"></i>
+      <span>Home</span>
+  </a>
+
+  <a href="listing.html" class="nav-item">
+      <i class="fa-solid fa-list"></i>
+      <span>Listing</span>
+  </a>
+
+  <a href="index.html" class="nav-item">
+      <i class="fas fa-walking"></i>
+      <span>Walk</span>
+  </a>
+ 
+  <a href="deals.html" class="nav-item">
+      <i class="fa-solid fa-fire"></i>
+      <span>Deals</span>
+  </a>
+ 
+  <a href="wallet.html" class="nav-item">
+      <i class="fas fa-wallet"></i>
+      <span>Wallet</span>
+  </a>
+
+</div>
+
+</div>
+
+
+
+</body>
+</html>

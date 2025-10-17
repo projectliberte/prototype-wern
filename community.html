@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Liberté - Community Challenges</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v6.7.2/css/pro.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/walk.css">
+    <link rel="stylesheet" href="./css/community.css?v=1">
+
+    <script>
+        // Apply saved theme ASAP (before header loads)
+        (function () {
+          const isLight = localStorage.getItem('lightMode') === 'true';
+          document.querySelector('.app-container')?.classList.toggle('light', isLight);
+        })();
+        
+        $(function () {
+          $("#includedHeader").load("header.html", function () {
+            // After header is in the DOM, sync the toggle
+            const isLight = localStorage.getItem('lightMode') === 'true';
+            $('.app-container').toggleClass('light', isLight);
+            $('#modeSwitcher').prop('checked', isLight);
+        
+            // Delegated handler (works even if header is reloaded later)
+            $(document).off('change.modeSwitcher')
+              .on('change.modeSwitcher', '#modeSwitcher', function () {
+                const on = this.checked;
+                $('.app-container').toggleClass('light', on);
+                localStorage.setItem('lightMode', on ? 'true' : 'false');
+              });
+        
+            // User menu toggle (delegated)
+            $(document).off('click.userBtn')
+              .on('click.userBtn', '#user', function (e) {
+                e.stopPropagation();
+                $('#userMenu').toggleClass('active');
+              });
+        
+            // Close on outside click
+            $(document).off('click.userMenuClose')
+              .on('click.userMenuClose', function () {
+                $('#userMenu').removeClass('active');
+              });
+        
+            // Keep clicks inside menu from bubbling
+            $(document).off('click.userMenuInside')
+              .on('click.userMenuInside', '#userMenu', function (e) {
+                e.stopPropagation();
+              });
+          });
+        });
+    </script>
+    
+</head>
+
+<body>
+    <div class="app-container">
+        <div id="community-screen" class="screen">
+            <div id="includedHeader"></div>
+
+            <!-- Tab Navigation -->
+            <div class="tab-navigation">
+                <button class="tab-button active" onclick="switchTab('explore')">Explore</button>
+                <button class="tab-button" onclick="switchTab('my-challenges')">My challenges</button>
+                <button class="tab-button" onclick="switchTab('leaderboard')">Leaderboard</button>
+                <button class="tab-button" onclick="switchTab('feed')">Feed</button>
+            </div>
+
+           
+
+            <!-- Tab Contents -->
+            
+            <!-- Explore Tab -->
+            <div id="explore-tab" class="tab-content active">
+                <!-- Challenge Categories -->
+
+                 <!-- Community Stats (Always visible) -->
+                <div class="mb-4">
+                    <div class="card-accent communityCard text-center mb-6">
+                        <img src="./img/community2.png" alt=""
+                            style="max-width: 100%;width: 75%;position: relative;z-index: -10">
+                        <h3 class="font-heading mb-2">Abu Dhabi Community</h3>
+                        <div class="stats-grid mb-0">
+                            <div class="singleStat" style="border-right: 1px solid #ffffff4f">
+                                <i class="fas fa-walking"></i>
+                                <div>
+                                    <div class="text-2xl font-bold">12,547</div>
+                                    <div class="text-sm opacity-80">Active Walkers</div>
+                                </div>
+                            </div>
+                            <div class="singleStat">
+                                <i class="fa-solid fa-shoe-prints"></i>
+                                <div>
+                                    <div class="text-2xl font-bold">2.1M</div>
+                                    <div class="text-sm opacity-80">Steps Today</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Enhanced Statistics Dashboard -->
+                    <div class="stats-grid meansProvided">
+                        <div class="card text-center">
+                            <div class="text-2xl font-bold">47</div>
+                            <div class="text-sm opacity-80">Active Challenges</div>
+                        </div>
+                        <div class="card text-center">
+                            <div class="text-2xl font-bold">24.5K</div>
+                            <div class="text-sm opacity-80">Participants</div>
+                        </div>
+                        <div class="card text-center">
+                            <div class="text-2xl font-bold">45.7M</div>
+                            <div class="text-sm opacity-80">Steps Today</div>
+                        </div>
+                        <div class="card text-center">
+                            <div class="text-2xl font-bold">4,567</div>
+                            <div class="text-sm opacity-80">Meals Donated</div>
+                        </div>
+                    </div>
+                    
+                </div>
+
+                <div class="card mb-4">
+                    <h3 class="font-bold mb-4">Challenge Categories</h3>
+                    <div class="challenge-category-grid" id="challengeCategories">
+                        <div class="challenge-category-card active" data-category="all">
+                            <i class="fas fa-globe category-icon"></i>
+                            <div class="category-label">All Challenges</div>
+                        </div>
+                        <div class="challenge-category-card" data-category="company">
+                            <i class="fas fa-building category-icon"></i>
+                            <div class="category-label">Company & HR</div>
+                        </div>
+                        <div class="challenge-category-card" data-category="branch">
+                            <i class="fas fa-code-branch category-icon"></i>
+                            <div class="category-label">Branch Battles</div>
+                        </div>
+                        <div class="challenge-category-card" data-category="civic">
+                            <i class="fas fa-map-marker-alt category-icon"></i>
+                            <div class="category-label">Civic Missions</div>
+                        </div>
+                        <div class="challenge-category-card" data-category="women">
+                            <i class="fas fa-heart category-icon"></i>
+                            <div class="category-label">Women Only</div>
+                        </div>
+                        <div class="challenge-category-card" data-category="kids">
+                            <i class="fas fa-school category-icon"></i>
+                            <div class="category-label">Kids & Schools</div>
+                        </div>
+                        <div class="challenge-category-card" data-category="cause">
+                            <i class="fas fa-hands-helping category-icon"></i>
+                            <div class="category-label">For a Cause</div>
+                        </div>
+                        <div class="challenge-category-card" data-category="unity">
+                            <i class="fas fa-flag category-icon"></i>
+                            <div class="category-label">Unity Walks</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Featured Challenge -->
+                <div class="card mb-6 featured" style="background: linear-gradient(315deg, #e9bcb7 0%, #157793 74%); color: white;">
+                    <div style="background: rgba(255, 255, 255, 0.2); color: white !important; padding: 4px 12px; border-radius: 20px; font-size: 10px; font-weight: 600; display: inline-block; margin-bottom: 12px;">
+                        🌟 FEATURED CHALLENGE
+                    </div>
+                    <h3 style="font-size: 16px; font-weight: bold; margin-bottom: 8px;">Walk for Palestine 🇵🇸</h3>
+                    <p style="font-size: 12px; margin-bottom: 12px; opacity: 0.9;">Join 15,420 people walking for humanitarian support</p>
+                    <div class="progress-bar" style="margin-bottom: 12px;">
+                        <div class="progress-fill" style="width: 75%;"></div>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; align-items: center; font-size: 11px;">
+                        <span>7.5M / 10M steps</span>
+                        <button class="challenge-join-btn" style="background: rgba(255,255,255,0.2);">Join Now</button>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.2); color: white !important; padding: 4px 8px; border-radius: 6px; font-size: 9px; margin-top: 8px; display: inline-block;">
+                        💚 Each 1000 steps = 1 meal donated
+                    </div>
+                </div>
+
+                <!-- All Challenges -->
+                <div class="card mb-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold">All Challenges</h3>
+                        <span class="badge badge-primary">47 Active</span>
+                    </div>
+
+                    <div id="challengesList">
+                        <!-- Emirates vs Etihad Challenge -->
+                        <div class="enhanced-challenge-card" data-category="company" onclick="showChallengeDetails('emirates-etihad')">
+                            <div class="challenge-header">
+                                <div class="challenge-info">
+                                    <div class="challenge-icon" style="background: #3b82f6;">
+                                        <i class="fas fa-building"></i>
+                                    </div>
+                                    <div class="challenge-details">
+                                        <h4>Emirates vs Etihad</h4>
+                                        <p>Employee Wellness Competition</p>
+                                    </div>
+                                </div>
+                                <div class="challenge-status status-public">
+                                    <i class="fas fa-unlock"></i>
+                                </div>
+                            </div>
+                            <div class="challenge-progress">
+                                <div class="progress-info">
+                                    <span>3.25M / 5M steps</span>
+                                    <span>65%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 65%;"></div>
+                                </div>
+                            </div>
+                            <div class="challenge-meta">
+                                <div class="challenge-stats">
+                                    <span><i class="fas fa-users"></i> 2,547</span>
+                                    <span><i class="fas fa-clock"></i> 12 days</span>
+                                </div>
+                                <button class="challenge-join-btn" onclick="event.stopPropagation(); joinChallenge('Emirates vs Etihad')">Join</button>
+                            </div>
+                            <div class="challenge-tags">
+                                <span class="challenge-tag">#Corporate</span>
+                                <span class="challenge-tag">#Wellness</span>
+                                <span class="challenge-tag">#Competition</span>
+                            </div>
+                        </div>
+
+                        <!-- Grade 5 vs Grade 6 Challenge -->
+                        <div class="enhanced-challenge-card" data-category="kids" onclick="showChallengeDetails('grade5-grade6')">
+                            <div class="challenge-header">
+                                <div class="challenge-info">
+                                    <div class="challenge-icon" style="background: #f59e0b;">
+                                        <i class="fas fa-school"></i>
+                                    </div>
+                                    <div class="challenge-details">
+                                        <h4>Grade 5 vs Grade 6 Step Race</h4>
+                                        <p>Student Fitness Challenge</p>
+                                    </div>
+                                </div>
+                                <div class="challenge-status status-private">
+                                    <i class="fas fa-lock"></i>
+                                </div>
+                            </div>
+                            <div class="challenge-progress">
+                                <div class="progress-info">
+                                    <span>320K / 500K steps</span>
+                                    <span>64%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 64%;"></div>
+                                </div>
+                            </div>
+                            <div class="challenge-meta">
+                                <div class="challenge-stats">
+                                    <span><i class="fas fa-users"></i> 245</span>
+                                    <span><i class="fas fa-clock"></i> 9 days</span>
+                                </div>
+                                <button class="challenge-join-btn" onclick="event.stopPropagation(); joinChallenge('Grade 5 vs Grade 6')">Join</button>
+                            </div>
+                            <div class="challenge-tags">
+                                <span class="challenge-tag">#School</span>
+                                <span class="challenge-tag">#Kids</span>
+                                <span class="challenge-tag">#Fun</span>
+                            </div>
+                        </div>
+
+                        <!-- Women's Wellness Week -->
+                        <div class="enhanced-challenge-card" data-category="women" onclick="showChallengeDetails('womens-wellness')">
+                            <div class="challenge-header">
+                                <div class="challenge-info">
+                                    <div class="challenge-icon" style="background: #ec4899;">
+                                        <i class="fas fa-heart"></i>
+                                    </div>
+                                    <div class="challenge-details">
+                                        <h4>WERN HER - Women's Wellness Week</h4>
+                                        <p>Women's Health & Empowerment</p>
+                                    </div>
+                                </div>
+                                <div class="challenge-status status-public">
+                                    <i class="fas fa-unlock"></i>
+                                </div>
+                            </div>
+                            <div class="challenge-progress">
+                                <div class="progress-info">
+                                    <span>1.2M / 2M steps</span>
+                                    <span>60%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 60%;"></div>
+                                </div>
+                            </div>
+                            <div class="challenge-meta">
+                                <div class="challenge-stats">
+                                    <span><i class="fas fa-users"></i> 3,200</span>
+                                    <span><i class="fas fa-clock"></i> 17 days</span>
+                                </div>
+                                <button class="challenge-join-btn" onclick="event.stopPropagation(); joinChallenge('Women Wellness Week')">Join</button>
+                            </div>
+                            <div class="challenge-tags">
+                                <span class="challenge-tag">#WomenOnly</span>
+                                <span class="challenge-tag">#Wellness</span>
+                                <span class="challenge-tag">#Empowerment</span>
+                            </div>
+                        </div>
+
+                        <!-- Clean Streets Challenge -->
+                        <div class="enhanced-challenge-card" data-category="civic" onclick="showChallengeDetails('clean-streets')">
+                            <div class="challenge-header">
+                                <div class="challenge-info">
+                                    <div class="challenge-icon" style="background: #10b981;">
+                                        <i class="fas fa-map-marker-alt"></i>
+                                    </div>
+                                    <div class="challenge-details">
+                                        <h4>Clean Streets Abu Dhabi</h4>
+                                        <p>Environmental Community Action</p>
+                                    </div>
+                                </div>
+                                <div class="challenge-status status-public">
+                                    <i class="fas fa-unlock"></i>
+                                </div>
+                            </div>
+                            <div class="challenge-progress">
+                                <div class="progress-info">
+                                    <span>32 / 50 reports</span>
+                                    <span>64%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 64%;"></div>
+                                </div>
+                            </div>
+                            <div class="challenge-meta">
+                                <div class="challenge-stats">
+                                    <span><i class="fas fa-users"></i> 890</span>
+                                    <span><i class="fas fa-clock"></i> 22 days</span>
+                                </div>
+                                <button class="challenge-join-btn" onclick="event.stopPropagation(); joinChallenge('Clean Streets')">Join</button>
+                            </div>
+                            <div class="challenge-tags">
+                                <span class="challenge-tag">#Civic</span>
+                                <span class="challenge-tag">#Environment</span>
+                                <span class="challenge-tag">#Community</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- My Challenges Tab -->
+            <div id="my-challenges-tab" class="tab-content">
+                <!-- My Active Challenges -->
+                <div class="card mb-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold">My Active Challenges</h3>
+                        <span class="badge badge-accent">3 Joined</span>
+                    </div>
+
+                    <!-- My Challenge 1 -->
+                    <div class="enhanced-challenge-card">
+                        <div class="challenge-header">
+                            <div class="challenge-info">
+                                <div class="challenge-icon" style="background: #3b82f6;">
+                                    <i class="fas fa-building"></i>
+                                </div>
+                                <div class="challenge-details">
+                                    <h4>Emirates vs Etihad</h4>
+                                    <p>My Team: Emirates • Rank: #47</p>
+                                </div>
+                            </div>
+                            <div class="badge badge-success">Joined</div>
+                        </div>
+                        <div class="challenge-progress">
+                            <div class="progress-info">
+                                <span>My Steps: 12,450 / 15,000</span>
+                                <span>83%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 83%;"></div>
+                            </div>
+                        </div>
+                        <div class="challenge-meta">
+                            <div class="challenge-stats">
+                                <span><i class="fas fa-trophy"></i> 47th Place</span>
+                                <span><i class="fas fa-fire"></i> 3 Day Streak</span>
+                            </div>
+                            <div class="badge badge-warning">Active</div>
+                        </div>
+                    </div>
+
+                    <!-- My Challenge 2 -->
+                    <div class="enhanced-challenge-card">
+                        <div class="challenge-header">
+                            <div class="challenge-info">
+                                <div class="challenge-icon" style="background: #ec4899;">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <div class="challenge-details">
+                                    <h4>WERN HER - Women's Wellness Week</h4>
+                                    <p>Individual Challenge • Rank: #156</p>
+                                </div>
+                            </div>
+                            <div class="badge badge-success">Joined</div>
+                        </div>
+                        <div class="challenge-progress">
+                            <div class="progress-info">
+                                <span>My Steps: 8,750 / 10,000</span>
+                                <span>88%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 88%;"></div>
+                            </div>
+                        </div>
+                        <div class="challenge-meta">
+                            <div class="challenge-stats">
+                                <span><i class="fas fa-trophy"></i> 156th Place</span>
+                                <span><i class="fas fa-fire"></i> 7 Day Streak</span>
+                            </div>
+                            <div class="badge badge-warning">Active</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- My Impact -->
+                <div class="card mb-6">
+                    <div class="impactPortfolio">
+                        <h3 class="mb-2">My Impacts</h3>
+                        <div class="wrap">
+                            <ul>
+                                <li class="tree">
+                                    <h6> 24</h6>
+                                    <p class="text-sm">Trees Planted</p> 
+                
+                                    <img src="./img/t1.webp" class="bottomPart" alt="">
+                
+                                </li>
+                
+                
+                                <li class="water">
+                                    <h6> 34L</h6>
+                                    <p class="text-sm">Water Donated</p>
+                
+                                    <img src="./img/t2.webp" class="bottomPart" alt="">
+                                </li>
+                
+                                <li class="meals">
+                                    <h6>15</h6>
+                                    <p class="text-sm">Meals Provided</p>
+                
+                                    <img src="./img/t3.png" class="bottomPart" alt="">
+                                
+                                </li>
+                
+                
+                                <li class="report">
+                                    <h6> 8</h6>
+                                    <p class="text-sm">Safety Reports</p>
+                
+                                    <img src="./img/t4.png" class="bottomPart" alt="">
+                                
+                                </li>
+                
+                
+                                <li class="meals">
+                                    <h6>124</h6>
+                                    <p class="text-sm">Lives Touched</p> 
+                
+                                    <img src="./img/t5.png" class="bottomPart" alt="">
+                                </li>
+                
+                                <li class="interaction">
+                                    <h6> 123</h6>
+                                    <p class="text-sm">Interaction</p>
+                                
+                                    <img src="./img/t6.png" class="bottomPart" alt="">
+                                </li>
+                
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- My Performance -->
+                <div class="card mb-6">
+                    <h3 class="font-bold mb-0">Performance Analytics</h3>
+                    <div class="list-item">
+                        <div class="list-icon bg-success text-white">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">Weekly Average</div>
+                            <div class="text-sm text-white">8,450 steps/day (+15% from last week)</div>
+                        </div>
+                    </div>
+                    <div class="list-item">
+                        <div class="list-icon bg-warning text-white">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">Most Active Time</div>
+                            <div class="text-sm text-white">6:00 PM - 8:00 PM (Peak Activity)</div>
+                        </div>
+                    </div>
+                    <div class="list-item">
+                        <div class="list-icon bg-primary text-white">
+                            <i class="fas fa-medal"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">Best Achievement</div>
+                            <div class="text-sm text-white">15,000 steps in one day (Personal Record)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leaderboard Tab -->
+            <div id="leaderboard-tab" class="tab-content">
+                <!-- Overall Leaderboard -->
+                <div class="card mb-6">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="font-bold">Overall Leaderboard</h3>
+                        <span class="badge badge-primary">Your Rank: #47</span>
+                    </div>
+                    
+                    <!-- Top 3 -->
+                    <div class="list-item">
+                        <div class="list-icon" style="background: linear-gradient(-72deg, #ffde45, #ffffff 16%, #ffde45 21%, #ffffff 24%, #c7a400 27%, #ffde45 36%, #ffffff 45%, #ffffff 60%, #ffde45 72%, #ffffff 80%, #ffde45 84%, #452100);color: black;">
+                            <span class="font-bold">01</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold" style="color: white;">Sarah Al-Zahra</div>
+                            <div class="text-sm" style="color: rgba(255,255,255,0.8);">25,430 steps • 254 Litties earned</div>
+                        </div>
+                        <div class="badge" style="color: black;
+    background: linear-gradient(-72deg, #ffde45, #ffffff 16%, #ffde45 21%, #ffffff 24%, #c7a400 27%, #ffde45 36%, #ffffff 45%, #ffffff 60%, #ffde45 72%, #ffffff 80%, #ffde45 84%, #452100)">👑 Champion</div>
+                    </div>
+
+                    <div class="list-item">
+                        <div class="list-icon" style="background: linear-gradient(-72deg, #dedede, #ffffff 16%, #dedede 21%, #ffffff 24%, #cbcbcb 27%, #dedede 36%, #ffffff 45%, #ffffff 60%, #dedede 72%, #ffffff 80%, #dedede 84%, #a1a1a1a8);color: black;">
+                            <span class="font-bold">02</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">Ahmed Hassan</div>
+                            <div class="text-sm text-white">22,150 steps • 221 Litties earned</div>
+                        </div>
+                        <div class="badge badge-success" style="background: linear-gradient(-72deg, #dedede, #ffffff 16%, #dedede 21%, #ffffff 24%, #cbcbcb 27%, #dedede 36%, #ffffff 45%, #ffffff 60%, #dedede 72%, #ffffff 80%, #dedede 84%, #a1a1a1a8);color: black;">🥈 Runner-up</div>
+                    </div>
+
+                    <div class="list-item">
+                        <div class="list-icon" style="background: linear-gradient(-72deg, #ca7345, #ffdeca 16%, #ca7345 21%, #ffdeca 24%, #c98b73 27%, #ca7345 36%, #ffdeca 45%, #ffdeca 60%, #ca7345 72%, #ffdeca 80%, #ca7345 84%, #272727);color: black;">
+                            <span class="font-bold">03</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">Fatima Al-Rashid</div>
+                            <div class="text-sm text-white">19,875 steps • 198 Litties earned</div>
+                        </div>
+                        <div class="badge badge-accent" style="background: linear-gradient(-72deg, #ca734585, #ffdeca 16%, #ca734587 21%, #ffdeca 24%, #c98b73b0 27%, #ca73459e 36%, #ffdeca 45%, #ffdeca 60%, #ca73458f 72%, #ffdeca 80%, #ca7345ad 84%, #272727);color: black;">🥉 Third Place</div>
+                    </div>
+
+                    <!-- More Rankings -->
+                    <div class="list-item">
+                        <div class="list-icon bg-primary text-white">
+                            <span class="font-bold">4</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">Omar Khalil</div>
+                            <div class="text-sm text-white">18,450 steps • 184 Litties earned</div>
+                        </div>
+                        <div class="badge badge-primary">Top Walker</div>
+                    </div>
+
+                    <div class="list-item">
+                        <div class="list-icon bg-primary text-white">
+                            <span class="font-bold">5</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">Lisa Chen</div>
+                            <div class="text-sm text-white">17,890 steps • 178 Litties earned</div>
+                        </div>
+                        <div class="badge badge-secondary" style="background: var(--accent);">Consistent</div>
+                    </div>
+                </div>
+
+                <!-- Challenge-specific Leaderboards -->
+                <h3 class="font-bold mb-4">Challenge Leaderboards</h3>
+                    
+                    <div class="enhanced-challenge-card mb-6">
+                        <h4 class="font-semibold mb-3">Emirates vs Etihad - Top Performers</h4>
+                        <div class="team-comparison">
+                            <div class="left same">
+                                <h5 style="font-weight: bold; margin-bottom: 8px;">🏢 Emirates Team</h5>
+                                <div class="performer-item">
+                                    <span class="performer-name">1. Sarah Al-Zahra</span>
+                                    <span class="performer-steps">15,430 steps</span>
+                                </div>
+                                <div class="performer-item">
+                                    <span class="performer-name">2. Ahmed Hassan</span>
+                                    <span class="performer-steps">14,150 steps</span>
+                                </div>
+                                <div class="performer-item">
+                                    <span class="performer-name">3. Omar Khalil</span>
+                                    <span class="performer-steps">13,875 steps</span>
+                                </div>
+                            </div>
+                            <div class="right same">
+                                <h5 style=" font-weight: bold; margin-bottom: 8px;">✈️ Etihad Team</h5>
+                                <div class="performer-item">
+                                    <span class="performer-name">1. Fatima Al-Rashid</span>
+                                    <span class="performer-steps">14,875 steps</span>
+                                </div>
+                                <div class="performer-item">
+                                    <span class="performer-name">2. Lisa Chen</span>
+                                    <span class="performer-steps">13,450 steps</span>
+                                </div>
+                                <div class="performer-item">
+                                    <span class="performer-name">3. Isabella Ferreira <small>You</small> </span>
+                                    <span class="performer-steps">12,890 steps</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                <!-- Weekly Champions -->
+                <div class="card mb-6">
+                    <h3 class="font-bold mb-4">Weekly Champions</h3>
+                    <div class="list-item">
+                        <div class="list-icon" style="background: linear-gradient(135deg, #f59e0b, #f97316); color: white;">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">This Week: Sarah Al-Zahra</div>
+                            <div class="text-sm text-white">125,430 steps • 7-day streak</div>
+                        </div>
+                        <div class="badge badge-warning">Current</div>
+                    </div>
+                    <div class="list-item">
+                        <div class="list-icon bg-secondary text-white">
+                            <i class="fas fa-medal"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">Last Week: Ahmed Hassan</div>
+                            <div class="text-sm text-white">118,750 steps • 6-day streak</div>
+                        </div>
+                        <div class="badge badge-secondary">Previous</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feed Tab -->
+            <div id="feed-tab" class="tab-content">
+                <!-- Community Feed -->
+                <div class="card mb-6">
+                    <h3 class="font-bold mb-4">Community Feed</h3>
+                    
+                    <div class="list-item">
+                        <div class="w-10 h-10 bg-gradient-primary rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-sm">SA</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">Sarah Al-Zahra</div>
+                            <div class="text-sm text-white mb-1">Just completed the Emirates vs Etihad challenge! 🏆 Amazing teamwork from everyone!</div>
+                            <div class="text-xs text-white opacity-75">2 hours ago • Abu Dhabi</div>
+                        </div>
+                    </div>
+
+                    <div class="list-item">
+                        <div class="w-10 h-10 bg-gradient-secondary rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-sm">AH</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">Ahmed Hassan</div>
+                            <div class="text-sm text-white mb-1">Joined the Clean Streets Abu Dhabi challenge. Let's make our city better! 🌍 #CleanStreets</div>
+                            <div class="text-xs text-white opacity-75">4 hours ago • Dubai</div>
+                        </div>
+                    </div>
+
+                    <div class="list-item">
+                        <div class="w-10 h-10 bg-gradient-accent rounded-full flex items-center justify-center">
+                            <span class="text-white font-bold text-sm">FR</span>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">Fatima Al-Rashid</div>
+                            <div class="text-sm text-white mb-1">Women's Wellness Week is amazing! So inspiring to see everyone participating 💪 #WomenPower</div>
+                            <div class="text-xs text-white opacity-75">6 hours ago • Sharjah</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Safety Reports -->
+                <div class="card mb-6">
+                    <h3 class="font-bold mb-4">Safety & Community Reports</h3>
+                    
+                    <div class="list-item">
+                        <div class="list-icon bg-success text-white">
+                            <i class="fas fa-shield-check"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">Safety Report Verified ✅</div>
+                            <div class="text-sm text-white">Marina Walk area - Well-lit pathway reported by Omar K.</div>
+                            <div class="text-xs text-white opacity-75">1 hour ago</div>
+                        </div>
+                        <div class="badge badge-success">+10 Litties</div>
+                    </div>
+
+                    <div class="list-item">
+                        <div class="list-icon bg-warning text-white">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">Area Alert</div>
+                            <div class="text-sm text-white">Construction work on Corniche - Alternative route suggested</div>
+                            <div class="text-xs text-white opacity-75">3 hours ago</div>
+                        </div>
+                        <div class="badge badge-warning">Alert</div>
+                    </div>
+
+                    <div class="list-item">
+                        <div class="list-icon bg-primary text-white">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">New Walking Route Discovered</div>
+                            <div class="text-sm text-white">Beautiful sunset route at Al Reem Island shared by Lisa C.</div>
+                            <div class="text-xs text-white opacity-75">5 hours ago</div>
+                        </div>
+                        <div class="badge badge-primary">New Route</div>
+                    </div>
+                </div>
+
+                <!-- Global WERN Updates -->
+                <div class="card mb-6">
+                    <h3 class="font-bold mb-4">Global WERN Updates</h3>
+                    
+                    <div class="list-item">
+                        <div class="list-icon bg-accent text-white">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">New Country: Morocco 🇲🇦</div>
+                            <div class="text-sm text-white">WERN is now available in Casablanca and Rabat! Welcome to our Moroccan walkers!</div>
+                            <div class="text-xs text-white opacity-75">1 day ago</div>
+                        </div>
+                        <div class="badge badge-accent">Global</div>
+                    </div>
+
+                    <div class="list-item">
+                        <div class="list-icon bg-primary text-white">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">1 Million Walkers Milestone! 🎉</div>
+                            <div class="text-sm text-white">WERN community has reached 1 million active walkers worldwide!</div>
+                            <div class="text-xs text-white opacity-75">2 days ago</div>
+                        </div>
+                        <div class="badge badge-primary">Milestone</div>
+                    </div>
+
+                    <div class="list-item">
+                        <div class="list-icon bg-secondary text-white">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">100K Meals Donated 💚</div>
+                            <div class="text-sm text-white">Thanks to our walking challenges, we've donated 100,000 meals to those in need!</div>
+                            <div class="text-xs text-white opacity-75">3 days ago</div>
+                        </div>
+                        <div class="badge badge-secondary">Impact</div>
+                    </div>
+                </div>
+
+                <!-- Recent Check-ins -->
+                <div class="card mb-6">
+                    <h3 class="font-bold mb-4">Recent Check-ins</h3>
+                    
+                    <div class="list-item">
+                        <div class="list-icon bg-success text-white">
+                            <i class="fas fa-map-pin"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">Marina Walk Check-in</div>
+                            <div class="text-sm text-white">15 walkers checked in at Marina Walk in the last hour</div>
+                            <div class="text-xs text-white opacity-75">Active now</div>
+                        </div>
+                        <div class="badge badge-success">Hot Spot</div>
+                    </div>
+
+                    <div class="list-item">
+                        <div class="list-icon bg-warning text-white">
+                            <i class="fas fa-mountain"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold">Jebel Hafeet Trail</div>
+                            <div class="text-sm text-white">8 adventurous walkers exploring the mountain trail</div>
+                            <div class="text-xs text-white opacity-75">30 minutes ago</div>
+                        </div>
+                        <div class="badge badge-warning">Adventure</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Challenge Detail Modals -->
+        
+        <!-- Emirates vs Etihad Modal -->
+        <div id="emirates-etihad-modal" class="modal-overlay" style="display: none;">
+            <div class="modal">
+                <div class="modal-header">
+                    <h4 class="modal-title">Emirates vs Etihad Challenge</h4>
+                    <button class="modal-close" onclick="closeChallengeModal('emirates-etihad')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="team-comparison">
+                    <div class="team-card border">
+                        <div class="team-header">
+                            <div class="team-logo" style="background: #3b82f6;">
+                                <i class="fas fa-plane"></i>
+                            </div>
+                            <div>
+                                <div class="team-name">Emirates</div>
+                                <div style="font-size: 12px; color: var(--text-secondary);">1,247 Members</div>
+                            </div>
+                        </div>
+                        
+                        <div class="team-stats">
+                            <div class="stat-row">
+                                <span class="stat-label">Total Steps</span>
+                                <span class="stat-value">1,875,430</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-label">Daily Average</span>
+                                <span class="stat-value">12,450</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-label">Active Today</span>
+                                <span class="stat-value">892 (72%)</span>
+                            </div>
+                        </div>
+
+                        <div class="performance-indicators">
+                            <div class="indicator">
+                                <span style="color: var(--text-secondary); font-size: 10px;">Highly Active</span>
+                                <div class="indicator-bar">
+                                    <div class="indicator-fill" style="width: 75%; background: #10b981;"></div>
+                                </div>
+                                <span style="color: black; font-size: 10px;">75%</span>
+                            </div>
+                            <div class="indicator">
+                                <span style="color: var(--text-secondary); font-size: 10px;">Moderately Active</span>
+                                <div class="indicator-bar">
+                                    <div class="indicator-fill" style="width: 20%; background: #f59e0b;"></div>
+                                </div>
+                                <span style="color: black; font-size: 10px;">20%</span>
+                            </div>
+                            <div class="indicator">
+                                <span style="color: var(--text-secondary); font-size: 10px;">Low Activity</span>
+                                <div class="indicator-bar">
+                                    <div class="indicator-fill" style="width: 5%; background: #ef4444;"></div>
+                                </div>
+                                <span style="color: black; font-size: 10px;">5%</span>
+                            </div>
+                        </div>
+
+                        <div style="margin: 16px 0;" class="genderSplit">
+                            <h5 style="font-size: 12px; font-weight: bold; margin-bottom: 8px;">Gender Split</h5>
+                            <div style="display: flex; gap: 8px;">
+                                <div style="flex: 1; text-align: center;" class="single">
+                                    <div style="font-size: 14px; font-weight: bold; color: #3b82f6;">👨 58%</div>
+                                    <div style="font-size: 10px; color: var(--text-secondary);">Male</div>
+                                </div>
+                                <div style="flex: 1; text-align: center;" class="single">
+                                    <div style="font-size: 14px; font-weight: bold; color: #ec4899;">👩 42%</div>
+                                    <div style="font-size: 10px; color: var(--text-secondary);">Female</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="top-performers">
+                            <h5 style="font-size: 16px; font-weight: bold; color: black; margin-bottom: 8px;">Top Performers</h5>
+                            <div class="performer-item">
+                                <span class="performer-name">1. Sarah Al-Zahra 👩</span>
+                                <span class="performer-steps">15,430</span>
+                            </div>
+                            <div class="performer-item">
+                                <span class="performer-name">2. Ahmed Hassan 👨</span>
+                                <span class="performer-steps">14,150</span>
+                            </div>
+                            <div class="performer-item">
+                                <span class="performer-name">3. Omar Khalil 👨</span>
+                                <span class="performer-steps">13,875</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-header">
+                            <div class="team-logo" style="background: #f59e0b;">
+                                <i class="fas fa-plane"></i>
+                            </div>
+                            <div>
+                                <div class="team-name">Etihad</div>
+                                <div style="font-size: 12px; color: var(--text-secondary);">1,300 Members</div>
+                            </div>
+                        </div>
+                        
+                        <div class="team-stats">
+                            <div class="stat-row">
+                                <span class="stat-label">Total Steps</span>
+                                <span class="stat-value">1,654,890</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-label">Daily Average</span>
+                                <span class="stat-value">11,230</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-label">Active Today</span>
+                                <span class="stat-value">945 (73%)</span>
+                            </div>
+                        </div>
+
+                        <div class="performance-indicators">
+                            <div class="indicator">
+                                <span style="color: var(--text-secondary); font-size: 10px;">Highly Active</span>
+                                <div class="indicator-bar">
+                                    <div class="indicator-fill" style="width: 68%; background: #10b981;"></div>
+                                </div>
+                                <span style="color: black; font-size: 10px;">68%</span>
+                            </div>
+                            <div class="indicator">
+                                <span style="color: var(--text-secondary); font-size: 10px;">Moderately Active</span>
+                                <div class="indicator-bar">
+                                    <div class="indicator-fill" style="width: 25%; background: #f59e0b;"></div>
+                                </div>
+                                <span style="color: black; font-size: 10px;">25%</span>
+                            </div>
+                            <div class="indicator">
+                                <span style="color: var(--text-secondary); font-size: 10px;">Low Activity</span>
+                                <div class="indicator-bar">
+                                    <div class="indicator-fill" style="width: 7%; background: #ef4444;"></div>
+                                </div>
+                                <span style="color: black; font-size: 10px;">7%</span>
+                            </div>
+                        </div>
+
+                        <div style="margin: 16px 0;" class="genderSplit">
+                            <h5 style="font-size: 12px; font-weight: bold; color: black; margin-bottom: 8px;">Gender Split</h5>
+                            <div style="display: flex; gap: 8px;">
+                                <div style="flex: 1; text-align: center;" class="single">
+                                    <div style="font-size: 14px; font-weight: bold; color: #3b82f6;">👨 52%</div>
+                                    <div style="font-size: 10px; color: var(--text-secondary);">Male</div>
+                                </div>
+                                <div style="flex: 1; text-align: center;" class="single">
+                                    <div style="font-size: 14px; font-weight: bold; color: #ec4899;">👩 48%</div>
+                                    <div style="font-size: 10px; color: var(--text-secondary);">Female</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="top-performers">
+                            <h5 style="font-size: 16px; font-weight: bold; color: black; margin-bottom: 8px;">Top Performers</h5>
+                            <div class="performer-item">
+                                <span class="performer-name">1. Fatima Al-Rashid 👩</span>
+                                <span class="performer-steps">14,875</span>
+                            </div>
+                            <div class="performer-item">
+                                <span class="performer-name">2. Lisa Chen 👩</span>
+                                <span class="performer-steps">13,450</span>
+                            </div>
+                            <div class="performer-item">
+                                <span class="performer-name">3. Isabella Ferreira 👨 <small>You</small> </span>
+                                <span class="performer-steps">12,890</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="padding: 16px; background: rgba(255,255,255,0.05); border-radius: 8px;">
+                    <h4 style="font-size: 14px; font-weight: bold; color: black; margin-bottom: 12px;">📊 Team Analysis</h4>
+                    <div style="font-size: 12px; color: var(--text-secondary); line-height: 1.5;">
+                        <p style="margin-bottom: 8px;">• <strong style="color: #3b82f6;">Emirates</strong> is leading with higher daily averages and more consistent participation</p>
+                        <p style="margin-bottom: 8px;">• <strong style="color: #f59e0b;">Etihad</strong> has more total members but slightly lower activity rates</p>
+                        <p style="margin-bottom: 8px;">• Both teams show excellent engagement with 70%+ daily active users</p>
+                        <p>• Competition is close - only 220K steps difference!</p>
+                    </div>
+                </div>
+
+                <div class="challengeWrap">
+                    <button class="challenge-join-btn" style="padding: 12px 24px; font-size: 14px;" onclick="joinChallenge('Emirates vs Etihad')">
+                        Join Challenge
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grade 5 vs Grade 6 Modal -->
+        <div id="grade5-grade6-modal" class="modal-overlay" style="display: none;">
+            <div class="modal">
+                <div class="modal-header">
+                    <h4 class="modal-title">Grade 5 vs Grade 6 Step Race</h4>
+                    <button class="modal-close" onclick="closeChallengeModal('grade5-grade6')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="team-comparison">
+                    <div class="team-card border">
+                        <div class="team-header">
+                            <div class="team-logo" style="background: #10b981;">
+                                <span style="font-weight: bold;">5</span>
+                            </div>
+                            <div>
+                                <div class="team-name">Grade 5</div>
+                                <div style="font-size: 12px; color: var(--text-secondary);">125 Students</div>
+                            </div>
+                        </div>
+                        
+                        <div class="team-stats">
+                            <div class="stat-row">
+                                <span class="stat-label">Total Steps</span>
+                                <span class="stat-value">185,430</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-label">Daily Average</span>
+                                <span class="stat-value">1,483</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-label">Active Today</span>
+                                <span class="stat-value">98 (78%)</span>
+                            </div>
+                        </div>
+
+                        <div class="genderSplit" style="margin: 16px 0;">
+                            <h5 style="font-size: 12px; font-weight: bold; color: black; margin-bottom: 8px;">Gender Split</h5>
+                            <div style="display: flex; gap: 8px;">
+                                <div style="flex: 1; text-align: center;" class="single">
+                                    <div style="font-size: 14px; font-weight: bold; color: #3b82f6;">👦 55%</div>
+                                    <div style="font-size: 10px; color: var(--text-secondary);">Boys</div>
+                                </div>
+                                <div style="flex: 1; text-align: center;" class="single">
+                                    <div style="font-size: 14px; font-weight: bold; color: #ec4899;">👧 45%</div>
+                                    <div style="font-size: 10px; color: var(--text-secondary);">Girls</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="top-performers">
+                            <h5 style="font-size: 16px; font-weight: bold; color: black; margin-bottom: 8px;">Top Performers</h5>
+                            <div class="performer-item">
+                                <span class="performer-name">1. Ali Ahmed 👦</span>
+                                <span class="performer-steps">2,450</span>
+                            </div>
+                            <div class="performer-item">
+                                <span class="performer-name">2. Maryam Hassan 👧</span>
+                                <span class="performer-steps">2,150</span>
+                            </div>
+                            <div class="performer-item">
+                                <span class="performer-name">3. Omar Khalil 👦</span>
+                                <span class="performer-steps">1,875</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-card">
+                        <div class="team-header">
+                            <div class="team-logo" style="background: #f59e0b;">
+                                <span style="font-weight: bold;">6</span>
+                            </div>
+                            <div>
+                                <div class="team-name">Grade 6</div>
+                                <div style="font-size: 12px; color: var(--text-secondary);">120 Students</div>
+                            </div>
+                        </div>
+                        
+                        <div class="team-stats">
+                            <div class="stat-row">
+                                <span class="stat-label">Total Steps</span>
+                                <span class="stat-value">134,890</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-label">Daily Average</span>
+                                <span class="stat-value">1,124</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-label">Active Today</span>
+                                <span class="stat-value">85 (71%)</span>
+                            </div>
+                        </div>
+
+                        <div style="margin: 16px 0;" class="genderSplit">
+                            <h5 style="font-size: 12px; font-weight: bold; color: black; margin-bottom: 8px;">Gender Split</h5>
+                            <div style="display: flex; gap: 8px;">
+                                <div style="flex: 1; text-align: center;" class="single">
+                                    <div style="font-size: 14px; font-weight: bold; color: #3b82f6;">👦 48%</div>
+                                    <div style="font-size: 10px; color: var(--text-secondary);">Boys</div>
+                                </div>
+                                <div style="flex: 1; text-align: center;" class="single">
+                                    <div style="font-size: 14px; font-weight: bold; color: #ec4899;">👧 52%</div>
+                                    <div style="font-size: 10px; color: var(--text-secondary);">Girls</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="top-performers">
+                            <h5 style="font-size: 16px; font-weight: bold; color: black; margin-bottom: 8px;">Top Performers</h5>
+                            <div class="performer-item">
+                                <span class="performer-name">1. Fatima Al-Zahra 👧</span>
+                                <span class="performer-steps">1,875</span>
+                            </div>
+                            <div class="performer-item">
+                                <span class="performer-name">2. Ahmed Ali 👦</span>
+                                <span class="performer-steps">1,650</span>
+                            </div>
+                            <div class="performer-item">
+                                <span class="performer-name">3. Noor Hassan 👧</span>
+                                <span class="performer-steps">1,490</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="padding: 16px; background: rgba(255,255,255,0.05); border-radius: 8px;">
+                    <h4 style="font-size: 14px; font-weight: bold; color: black; margin-bottom: 12px;">📊 Class Analysis</h4>
+                    <div style="font-size: 12px; color: var(--text-secondary); line-height: 1.5;">
+                        <p style="margin-bottom: 8px;">• <strong style="color: #10b981;">Grade 5</strong> is currently leading with 50K more steps!</p>
+                        <p style="margin-bottom: 8px;">• Grade 5 has higher participation rate (78% vs 71%)</p>
+                        <p style="margin-bottom: 8px;">• Both classes show great enthusiasm for fitness</p>
+                        <p>• This healthy competition is encouraging all students to be more active! 🏃‍♂️🏃‍♀️</p>
+                    </div>
+                </div>
+
+                <div style="text-align: center;padding-bottom: 20px;">
+                    <button class="challenge-join-btn" style="padding: 12px 24px; font-size: 14px;" onclick="joinChallenge('Grade 5 vs Grade 6')">
+                        Join Challenge
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-nav">
+            <a href="home.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+          
+            <a href="listing.html" class="nav-item">
+                <i class="fa-solid fa-list"></i>
+                <span>Listing</span>
+            </a>
+          
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-walking"></i>
+                <span>Walk</span>
+            </a>
+           
+            <a href="deals.html" class="nav-item">
+                <i class="fa-solid fa-fire"></i>
+                <span>Deals</span>
+            </a>
+           
+            <a href="wallet.html" class="nav-item">
+                <i class="fas fa-wallet"></i>
+                <span>Wallet</span>
+            </a>
+          
+          </div>
+
+    </div>
+
+    <script>
+        // Tab switching functionality
+        function switchTab(tabName) {
+            // Remove active class from all tab buttons
+            document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+            
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            // Add active class to clicked tab button
+            event.target.classList.add('active');
+            
+            // Show corresponding tab content
+            document.getElementById(tabName + '-tab').classList.add('active');
+        }
+
+        // Challenge filtering and search functionality
+        let selectedCategory = 'all';
+        let searchQuery = '';
+
+        // Category filtering
+        document.querySelectorAll('.challenge-category-card').forEach(card => {
+            card.addEventListener('click', function() {
+                // Remove active class from all cards
+                document.querySelectorAll('.challenge-category-card').forEach(c => c.classList.remove('active'));
+                
+                // Add active class to clicked card
+                this.classList.add('active');
+                
+                // Update selected category
+                selectedCategory = this.dataset.category;
+                
+                // Filter challenges
+                filterChallenges();
+            });
+        });
+
+        function filterChallenges() {
+            const challenges = document.querySelectorAll('.enhanced-challenge-card');
+            
+            challenges.forEach(challenge => {
+                const category = challenge.dataset.category;
+                const title = challenge.querySelector('h4').textContent.toLowerCase();
+                const description = challenge.querySelector('p').textContent.toLowerCase();
+                
+                const matchesCategory = selectedCategory === 'all' || category === selectedCategory;
+                const matchesSearch = title.includes(searchQuery) || description.includes(searchQuery);
+                
+                if (matchesCategory && matchesSearch) {
+                    challenge.style.display = 'block';
+                } else {
+                    challenge.style.display = 'none';
+                }
+            });
+        }
+
+        // Challenge detail modal functions
+        function showChallengeDetails(challengeId) {
+            document.getElementById(challengeId + '-modal').style.display = 'flex';
+        }
+
+        function closeChallengeModal(challengeId) {
+            document.getElementById(challengeId + '-modal').style.display = 'none';
+        }
+
+        // Join challenge function
+        function joinChallenge(challengeName) {
+            Swal.fire({
+                title: 'Join Challenge?',
+                text: `Are you sure you want to join "${challengeName}"?`,
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonText: 'Yes, Join!',
+                cancelButtonText: 'Cancel',
+                background: 'rgba(0, 0, 0, 0.9)',
+                color: '#fff',
+                confirmButtonColor: '#10b981',
+                cancelButtonColor: '#ef4444'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire({
+                        title: 'Welcome!',
+                        text: `You've successfully joined "${challengeName}". Start walking to contribute!`,
+                        icon: 'success',
+                        confirmButtonText: 'Let\'s Go!',
+                        background: 'rgba(0, 0, 0, 0.9)',
+                        color: '#fff',
+                        confirmButtonColor: '#10b981'
+                    });
+                }
+            });
+        }
+
+        // Close modals when clicking outside
+        document.querySelectorAll('.modal-overlay').forEach(modal => {
+            modal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.style.display = 'none';
+                }
+            });
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate statistics on page load
+            const statValues = document.querySelectorAll('.text-2xl, .text-xl');
+            statValues.forEach(stat => {
+                if (stat.textContent.match(/^\d/)) {
+                    const finalValue = stat.textContent;
+                    stat.textContent = '0';
+                    
+                    // Simple counter animation
+                    let current = 0;
+                    const target = parseInt(finalValue.replace(/[^\d]/g, ''));
+                    const increment = target / 50;
+                    const timer = setInterval(() => {
+                        current += increment;
+                        if (current >= target) {
+                            stat.textContent = finalValue;
+                            clearInterval(timer);
+                        } else {
+                            const formatted = Math.floor(current).toLocaleString();
+                            stat.textContent = finalValue.replace(/[\d,]+/, formatted);
+                        }
+                    }, 30);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,648 @@
+
+<!-- DEBUG-VIEW START 1 APPPATH/Views/Web/includes/header.php -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Liberté - Walk, Earn, Refer & Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v6.7.2/css/pro.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <!-- Add SweetAlert2 JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <link rel="stylesheet" href="./css/style.css">
+
+    <script>
+        // Apply saved theme ASAP (before header loads)
+        (function () {
+          const isLight = localStorage.getItem('lightMode') === 'true';
+          document.querySelector('.app-container')?.classList.toggle('light', isLight);
+        })();
+        
+        $(function () {
+          $("#includedHeader").load("header.html", function () {
+            // After header is in the DOM, sync the toggle
+            const isLight = localStorage.getItem('lightMode') === 'true';
+            $('.app-container').toggleClass('light', isLight);
+            $('#modeSwitcher').prop('checked', isLight);
+        
+            // Delegated handler (works even if header is reloaded later)
+            $(document).off('change.modeSwitcher')
+              .on('change.modeSwitcher', '#modeSwitcher', function () {
+                const on = this.checked;
+                $('.app-container').toggleClass('light', on);
+                localStorage.setItem('lightMode', on ? 'true' : 'false');
+              });
+        
+            // User menu toggle (delegated)
+            $(document).off('click.userBtn')
+              .on('click.userBtn', '#user', function (e) {
+                e.stopPropagation();
+                $('#userMenu').toggleClass('active');
+              });
+        
+            // Close on outside click
+            $(document).off('click.userMenuClose')
+              .on('click.userMenuClose', function () {
+                $('#userMenu').removeClass('active');
+              });
+        
+            // Keep clicks inside menu from bubbling
+            $(document).off('click.userMenuInside')
+              .on('click.userMenuInside', '#userMenu', function (e) {
+                e.stopPropagation();
+              });
+          });
+        });
+    </script>
+
+
+<style>
+
+    /* Page Header */
+    .page-header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .header-back {
+            background: rgba(255, 255, 255, 0.2) !important;
+            padding: 5px 10px !important;
+            border-radius: 12px !important;
+            color: white;
+            cursor: pointer;
+            backdrop-filter: blur(10px);
+            font-size: 18px !important;
+            border: 1px solid rgba(255, 255, 255, 0.25) !important;
+            position: static;
+            transform: translate(0px, 0px);
+            position: static !important;
+            transform: translateY(0%) !important;
+        }
+
+        .header-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: white;
+        }
+
+
+    /* Notification Filters */
+    .notification-filters {
+        padding: 0 20px 20px;
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+    }
+
+    .filter-btn {
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        padding: 10px 20px;
+        border-radius: 25px;
+        color: white;
+        cursor: pointer;
+        backdrop-filter: blur(10px);
+        white-space: nowrap;
+        font-size: 14px;
+        transition: all 0.3s ease;
+        font-weight: 500;
+    }
+
+    .filter-btn.active {
+        background: var(--secondary) !important;
+        border-color: var(--secondary) !important;
+        color: white !important;
+    }
+
+    .notifications-container {
+        padding: 0 20px;
+        padding-bottom: 100px;
+    }
+
+    .page-header {
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+    }
+
+
+    /* Notification Item */
+    .notification-item {
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 1rem;
+        padding: 16px;
+        margin-bottom: 12px;
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        position: relative;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        color: white;
+    }
+
+    .notification-item:hover {
+        background: rgba(255, 255, 255, 0.25);
+        transform: translateY(-2px);
+    }
+
+    .notification-item.unread {
+        border-left: rgba(0, 0, 0, 0.2);
+    }
+
+    .notification-item.unread::before {
+        content: '';
+        position: absolute;
+        top: -4px;
+        right: 16px;
+        width: 10px;
+        height: 10px;
+        background: var(--success);
+        border-radius: 50%;
+    }
+
+    .notification-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 8px;
+    }
+
+    .notification-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        color: white;
+        backdrop-filter: blur(10px);
+    }
+
+    .notification-icon.success {
+        background: linear-gradient(45deg, var(--success), var(--secondary));
+    }
+
+    .notification-icon.warning {
+        background: linear-gradient(45deg, var(--warning), var(--accent));
+    }
+
+    .notification-icon.info {
+        background: linear-gradient(45deg, #2196F3, #1976D2);
+    }
+
+    .notification-icon.achievement {
+        background: linear-gradient(45deg, var(--accent), var(--warning));
+    }
+
+    .notification-content {
+        flex: 1;
+    }
+
+    .notification-title {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 4px;
+        line-height: 1.2;
+        color: white;
+    }
+
+    .notification-message {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.8);
+        line-height: 1.3;
+        margin-bottom: 8px;
+    }
+
+    .notification-time {
+        font-size: 12px;
+        color: rgba(255, 255, 255, 0.6);
+    }
+
+    .notification-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    /* Buttons */
+    .btn {
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 15px;
+        cursor: pointer;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 48px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .action-btn {
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        padding: 8px 16px;
+        border-radius: 25px;
+        color: white;
+        cursor: pointer;
+        font-size: 12px;
+        backdrop-filter: blur(10px);
+        transition: all 0.2s ease;
+        min-height: unset;
+    }
+
+    .action-btn.primary {
+        background: linear-gradient(91.82deg, #FFDC51 0.5%, rgba(255, 220, 81, 0) 114.21%);
+        color: white;
+        border-color: transparent;
+    }
+
+    .action-btn:hover {
+        transform: translateY(-1px);
+    }
+
+    /* Mark All Read Button */
+    .mark-all-read {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: var(--secondary);
+        border: none;
+        padding: 16px;
+        border-radius: 50%;
+        color: white;
+        cursor: pointer;
+        font-size: 18px;
+        box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+        transition: all 0.3s ease;
+        z-index: 1000;
+    }
+
+    .mark-all-read:hover {
+        transform: scale(1.1);
+    }
+
+    /* Empty State */
+    .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+    }
+
+    .empty-icon {
+        font-size: 64px;
+        color: rgba(255, 255, 255, 0.3);
+        margin-bottom: 16px;
+    }
+
+    .empty-title {
+        font-size: 20px;
+        font-weight: 600;
+        margin-bottom: 8px;
+    }
+
+    .empty-message {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.7);
+    }
+
+    .app-container{
+        overflow-x: visible !important;
+    }
+
+
+    .light .filter-btn {
+    background: rgba(0, 0, 0, 0);
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    padding: 10px 20px;
+    border-radius: 25px;
+    color: black;
+    }
+
+    .light .notification-item{
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .light .notification-title{
+        color: black;
+    }
+
+    .light .notification-message{
+        color: black;
+    }
+
+    .light .notification-time{
+        color: black;
+    }
+
+    .light .action-btn{
+        border: 1px solid rgba(0, 0, 0, 0.1);
+        padding: 8px 16px;
+        border-radius: 25px;
+        color: black;
+    }
+
+    .light .action-btn.primary{
+        color: black !important;
+    }
+
+
+    /* Responsive */
+    @media (max-width: 450px) {
+        .app-container {
+            max-width: 100%;
+        }
+    }
+</style>
+
+
+</head>
+
+<body>
+<div class="app-container">
+
+<div id="dashboard-screen" class="screen">
+   
+
+    <div id="includedHeader"></div>
+
+
+
+
+
+
+
+    <!-- Page Header -->
+    <div class="page-header">
+        
+        <h1 class="header-title">Notifications</h1> 
+        <a href="profile.html">
+        <button class="header-back" type="button">
+            <i class="fal fa-cog"></i>
+        </button>
+        </a>
+    </div>
+
+    <!-- Notification Filters -->
+    <div class="notification-filters">
+        <button class="filter-btn active">All</button>
+        <button class="filter-btn">Unread</button>
+        <button class="filter-btn">Read</button>
+    </div>
+
+    <!-- Notifications Container -->
+    <div class="notifications-container">
+        <!-- Daily Challenge Notification -->
+        <div class="notification-item unread">
+            <div class="notification-header">
+                <div class="notification-icon success">
+                    <i class="fad fa-trophy"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-title">Daily challenge progress updated! 📊</div>
+                    <div class="notification-message">Great job! You've completed 87% of your daily step goal. Keep
+                        going to earn bonus rewards!</div>
+                    <div class="notification-time">2 minutes ago</div>
+                </div>
+            </div>
+            <div class="notification-actions">
+                <button class="action-btn primary">View Progress</button>
+                <button class="action-btn">Dismiss</button>
+            </div>
+        </div>
+
+        <!-- Achievement Notification -->
+        <div class="notification-item unread">
+            <div class="notification-header">
+                <div class="notification-icon achievement">
+                    <i class="fad fa-medal"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-title">New Achievement Unlocked! 🏆</div>
+                    <div class="notification-message">Congratulations! You've earned the "Bronze Tier Walker" badge for
+                        reaching 5,000 total steps.</div>
+                    <div class="notification-time">1 hour ago</div>
+                </div>
+            </div>
+            <div class="notification-actions">
+                <button class="action-btn primary">View Badge</button>
+                <button class="action-btn">Share</button>
+            </div>
+        </div>
+
+        <!-- Goal Reminder -->
+        <div class="notification-item">
+            <div class="notification-header">
+                <div class="notification-icon info">
+                    <i class="fad fa-bullseye-arrow"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-title">Daily Goal Reminder</div>
+                    <div class="notification-message">You're 2,250 steps away from reaching your daily goal of 10,000
+                        steps. Why not take a quick walk?</div>
+                    <div class="notification-time">3 hours ago</div>
+                </div>
+            </div>
+            <div class="notification-actions">
+                <button class="action-btn primary">Start Walking</button>
+            </div>
+        </div>
+
+        <!-- Tier Progress -->
+        <div class="notification-item">
+            <div class="notification-header">
+                <div class="notification-icon warning">
+                    <i class="fad fa-gem"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-title">Tier Status Alert</div>
+                    <div class="notification-message">13 hours left to maintain your Bronze Tier status. Complete 1,250
+                        more steps to secure your tier!</div>
+                    <div class="notification-time">5 hours ago</div>
+                </div>
+            </div>
+            <div class="notification-actions">
+                <button class="action-btn primary">Take Action</button>
+            </div>
+        </div>
+
+        <!-- Community Challenge -->
+        <div class="notification-item">
+            <div class="notification-header">
+                <div class="notification-icon info">
+                    <i class="fad fa-users"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-title">New Community Challenge</div>
+                    <div class="notification-message">Join the "Weekend Warrior" challenge! Walk 15,000 steps this
+                        weekend and earn exclusive rewards.</div>
+                    <div class="notification-time">8 hours ago</div>
+                </div>
+            </div>
+            <div class="notification-actions">
+                <button class="action-btn primary">Join Challenge</button>
+                <button class="action-btn">Learn More</button>
+            </div>
+        </div>
+
+        <!-- Fitemiles Earned -->
+        <div class="notification-item">
+            <div class="notification-header">
+                <div class="notification-icon success">
+                    <i class="fad fa-coins"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-title">Fitemiles Earned! 💰</div>
+                    <div class="notification-message">You've earned 8.7 Fitemiles for today's activities. Your total
+                        balance is now 511 ₿.</div>
+                    <div class="notification-time">1 day ago</div>
+                </div>
+            </div>
+            <div class="notification-actions">
+                <button class="action-btn primary">View Wallet</button>
+            </div>
+        </div>
+
+        <!-- Streak Milestone -->
+        <div class="notification-item">
+            <div class="notification-header">
+                <div class="notification-icon achievement">
+                    <i class="fad fa-fire-flame-curved"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-title">Streak Milestone! 🔥</div>
+                    <div class="notification-message">Amazing! You've maintained a 3-day walking streak. Keep it up to
+                        unlock the "Consistency Champion" badge!</div>
+                    <div class="notification-time">2 days ago</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Update -->
+        <div class="notification-item">
+            <div class="notification-header">
+                <div class="notification-icon info">
+                    <i class="fad fa-download"></i>
+                </div>
+                <div class="notification-content">
+                    <div class="notification-title">App Update Available</div>
+                    <div class="notification-message">Version 2.1.0 is now available with new features, improved
+                        tracking, and bug fixes.</div>
+                    <div class="notification-time">3 days ago</div>
+                </div>
+            </div>
+            <div class="notification-actions">
+                <button class="action-btn primary">Update Now</button>
+                <button class="action-btn">Later</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mark All Read Button -->
+    <button class="mark-all-read" title="Mark all as read">
+        <i class="fad fa-check-double"></i>
+    </button>
+
+
+<script>
+    // Filter functionality
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', function () {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+
+            const filter = this.textContent.toLowerCase();
+            console.log('Filter changed to:', filter);
+        });
+    });
+
+    // Notification interactions
+    document.querySelectorAll('.notification-item').forEach(item => {
+        item.addEventListener('click', function (e) {
+            if (!e.target.matches('.action-btn')) {
+                this.classList.remove('unread');
+                console.log('Notification clicked');
+            }
+        });
+    });
+
+    // Action button handlers
+    document.querySelectorAll('.action-btn').forEach(btn => {
+        btn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            console.log('Action clicked:', this.textContent);
+
+            const notification = this.closest('.notification-item');
+            notification.classList.remove('unread');
+        });
+    });
+
+    // Mark all as read
+    document.querySelector('.mark-all-read').addEventListener('click', function () {
+        document.querySelectorAll('.notification-item.unread').forEach(item => {
+            item.classList.remove('unread');
+        });
+        console.log('All notifications marked as read');
+    });
+</script>
+
+</div>
+
+<div class="bottom-nav">
+    <a href="home.html" class="nav-item">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+    </a>
+
+    <a href="listing.html" class="nav-item">
+        <i class="fa-solid fa-list"></i>
+        <span>Listing</span>
+    </a>
+
+    <a href="index.html" class="nav-item">
+        <i class="fas fa-walking"></i>
+        <span>Walk</span>
+    </a>
+ 
+    <a href="deals.html" class="nav-item">
+        <i class="fa-solid fa-fire"></i>
+        <span>Deals</span>
+    </a>
+   
+    <a href="wallet.html" class="nav-item">
+        <i class="fas fa-wallet"></i>
+        <span>Wallet</span>
+    </a>
+
+</div>
+
+</div>
+
+
+
+</body>
+</html>

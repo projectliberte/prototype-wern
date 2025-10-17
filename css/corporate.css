@@ -1,0 +1,414 @@
+.app-container.noBg{
+    background: #1b637a !important
+}
+
+
+
+.walkingAnimation #walking {
+    width: 60%;
+    position: relative;
+    z-index: 11;
+    top: 0px;
+    left: -25px;
+}
+
+
+.walkingAnimation.foodSecurity1::before{
+    height: 290px !important;
+}
+
+#animationContainer .texts{
+    position: absolute;
+    right: 0px;
+    max-width: 200px;
+    top: 100px;
+}
+
+#animationContainer .texts p{
+    font-size: 12px;
+    color: #000;
+}
+
+/* Rolling headline (scoped to your texts area) */
+#animationContainer .texts .rolling-headline{
+    position: relative;
+    margin: 0 0 8px 0;
+    overflow: hidden;
+    /* keep exactly one line visible */
+    line-height: 1.1;
+    height: 1.1em;
+    color: #000;            /* matches your dark background */
+    font-weight: 800;
+  }
+  
+  #animationContainer .texts .rolling-headline .line{
+    position: absolute;
+    left: 0; right: 0; top: 0;
+    transform: translateY(100%);   /* start below */
+    opacity: 0;
+    transition: transform 450ms ease, opacity 450ms ease;
+    will-change: transform, opacity;
+  }
+  
+  /* currently visible word (in place) */
+  #animationContainer .texts .rolling-headline .line.active{
+    transform: translateY(0%);
+    opacity: 1;
+  }
+  
+  /* previous word slides up and hides */
+  #animationContainer .texts .rolling-headline .line.out{
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  
+  /* (optional) respect reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    #animationContainer .texts .rolling-headline .line{
+      transition: none;
+    }
+  }
+  
+
+  .whatsMakesDifferent{
+    position: relative;
+  }
+
+  .whatsMakesDifferent h4{
+    font-size: 20px;
+    margin-bottom: 5px;
+  }
+
+  .whatsMakesDifferent p{
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .whatsMakesDifferent .benefits{
+    margin-top: 20px;
+  }
+
+  .whatsMakesDifferent .benefits h5{
+    font-size: 16px;
+    margin-bottom: 10px;
+  }
+
+  .whatsMakesDifferent .benefits table{
+    font-size: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .whatsMakesDifferent .benefits table thead th{
+    background: #1b637a;
+    padding: 5px
+  }
+
+  .whatsMakesDifferent .benefits table tbody th {
+    padding: 10px 5px;
+    text-align: left;
+    color: #fff;
+    background: #0d6d8b;
+  }
+
+  .whatsMakesDifferent .benefits table tbody td{
+    color: rgba(255,255,255,0.7);
+    padding: 10px 5px;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+  }
+
+  .whereCanBrandsAppear{
+    margin-top: 30px;
+  }
+
+  .whereCanBrandsAppear h4{
+    margin-bottom: 10px;
+    font-size: 18px;
+  }
+
+  .whereCanBrandsAppear .wrap{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .whereCanBrandsAppear .wrap .singleBox{
+    padding: 10px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+  }
+
+  .whereCanBrandsAppear .wrap .singleBox h6{
+    font-size: 14px;
+  }
+
+  .whereCanBrandsAppear .wrap .singleBox p{
+    font-size: 12px;
+    opacity: 0.8;
+    line-height: 1.2;
+    margin-top: 4px;
+  }
+
+  .whereCanBrandsAppear .wrap .singleBox img{
+    width: 100%;
+    border-radius: 10px;
+    height: 100px;
+    object-fit: cover;
+  }
+
+  .whoShouldUseThis{
+    margin-top: 30px;
+  }
+
+  .whoShouldUseThis .box{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .whoShouldUseThis h4{
+    margin-bottom: 10px;
+    font-size: 18px;
+  }
+
+  .whoShouldUseThis .box .single{
+    padding: 5px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.1);
+    text-align: center;
+  }
+
+  .whoShouldUseThis .box .single p{
+    font-size: 10px;
+    font-weight: 500;
+    text-align: center;
+  }
+
+
+  .whyItWorks h4{
+    font-size: 18px;
+    margin-bottom: 10px;
+  }
+
+  .whyItWorks ul li{
+    list-style: none;
+    font-size: 12px;
+    margin-top: 5px;
+    display: flex;
+    align-items: baseline;
+    gap: 5px;
+  }
+
+  .whyItWorks .card{
+    padding-right: 5px;
+    padding-left: 0px;
+    padding-top: 10px;
+    align-items: center;
+  }
+
+  .whyItWorks .card iframe{
+    border: none;
+    width: 40%;
+  }
+
+  .whyItWorks .card ul li i{
+    color: #50ea50;
+    font-size: 18px;
+    position: relative;
+    top: 7px;
+  }
+
+  .collaboration{
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+  }
+
+  .collaboration .topPart{
+    background: linear-gradient(to bottom, #0085b9, transparent);
+    padding: 15px;
+    padding-top: 20px;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+  }
+
+  .collaboration .topPart h1{
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    justify-content: center;
+  }
+
+  .collaboration .topPart h1 img{
+    height: 40px;
+  }
+
+  .collaboration .topPart h1 span{
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-weight: 400;
+    font-size: 14px;
+  }
+
+  .collaboration .topPart h2{
+    font-size: 20px;
+    margin-bottom: 15px;
+    text-align: center;
+  }
+
+  .collaboration .textArea{
+    padding: 15px;
+    padding-top: 0px;
+  }
+
+  .collaboration .textArea ul li{
+    list-style: none;
+    font-size: 12px;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .collaboration .textArea ul li span{
+    width: 40px;
+    min-width: 40px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 16px;
+  }
+
+  .light .whatsMakesDifferent .benefits table tbody td{
+    color: rgba(0, 0, 0, 0.7);
+  }
+
+  .light .whatsMakesDifferent .benefits table thead th {
+    background: #1b637a30;
+    padding: 5px;
+}
+
+.light .whatsMakesDifferent .benefits table tbody th {
+    color: #000;
+    background: #0d6d8b12;
+}
+
+.light .whereCanBrandsAppear .wrap .singleBox{
+    background: rgb(238 245 247);
+    border: 1px solid rgb(192 237 250);
+}
+
+.light .whoShouldUseThis .box .single{
+    background: rgb(238 245 247);
+    color: #006885;
+}
+
+.light .whyItWorks ul li{
+    color: black;
+}
+
+.brandBeyondAd .title{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.2;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+    margin-bottom: 20px;
+}
+
+.brandBeyondAd .title iframe{
+    border: none;
+    width: 90px;
+    height: 100px;
+}
+
+.brandBeyondAd .wrap{
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.brandBeyondAd .wrap .singleBox{
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.brandBeyondAd .wrap .singleBox h6{
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.brandBeyondAd .wrap .singleBox p{
+    font-size: 12px;
+}
+
+
+.app-container {
+    max-width: 375px;
+    margin: 0 auto;
+    height: 100vh;
+    background: url(../img/bg2.png), rgb(27 99 122);
+    position: relative;
+    box-shadow: var(--shadow-xl);
+    overflow: hidden;
+    overflow-y: scroll;
+    background-repeat: no-repeat;
+    background-size: 100%;
+    background-position: 0% 200%;
+}
+
+.light .collaboration{
+  border: 1px solid #ddd;
+}
+
+.light .collaboration .textArea ul li span{
+  background: rgba(0, 0, 0, 0.1);
+  color: black;
+}
+
+.light .collaboration .textArea ul li{
+  color: black;
+}
+
+.light .collaboration .topPart{
+  background: linear-gradient(to bottom, #0085b9a8, transparent);
+}
+
+.light .brandBeyondAd .title{
+  /* border-bottom: 1px solid rgba(0, 0, 0, 0.1); */
+  color: #006885 !important;
+}
+
+.light .brandBeyondAd .wrap .singleBox{
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.light .brandBeyondAd .title iframe {
+  background: #00688512;
+  border-radius: 10px;
+}
+
+.light.app-container {
+  background: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.5)), url(../img/bg2.png);
+  background-position: 0% 100%;
+  background-repeat: no-repeat;
+}
+
+.brandBeyondAd{
+  padding-top: 0px;
+}
+
+
+@media only screen and (max-width: 600px) {
+  .app-container{
+    max-width: 100% !important;
+  }
+}

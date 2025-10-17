@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Liberté - Walk, Earn, Refer & Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v6.7.2/css/pro.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <!-- Add SweetAlert2 JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/subscription.css">
+
+    <script>
+        $(document).ready(function () {
+            const savedTheme = localStorage.getItem('lightMode');
+            const isLightMode = savedTheme === 'true';
+
+            // Apply saved theme on page load
+            if (isLightMode) {
+                $('.app-container').addClass('light');
+                $('#modeSwitcher').prop('checked', true);
+            } else {
+                $('.app-container').removeClass('light');
+                $('#modeSwitcher').prop('checked', false);
+            }
+
+            // Handle mode switcher toggle
+            $('#modeSwitcher').on('change', function () {
+                const isChecked = $(this).is(':checked');
+
+                if (isChecked) {
+                    // Switch to light mode
+                    $('.app-container').addClass('light');
+                    localStorage.setItem('lightMode', 'true');
+                } else {
+                    // Switch to dark mode
+                    $('.app-container').removeClass('light');
+                    localStorage.setItem('lightMode', 'false');
+                }
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const userBtn = document.getElementById("user");
+            const userMenu = document.getElementById("userMenu");
+
+            userBtn.addEventListener("click", function (e) {
+                e.stopPropagation(); // Prevent click from reaching body
+                userMenu.classList.toggle("active");
+            });
+
+            // Close menu when clicking outside
+            document.body.addEventListener("click", function () {
+                userMenu.classList.remove("active");
+            });
+
+            // Prevent closing when clicking inside the menu
+            userMenu.addEventListener("click", function (e) {
+                e.stopPropagation();
+            });
+        });
+
+        function selectPlan(selectedCard) {
+            // Remove selected class from all cards
+            document.querySelectorAll('.plan-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked card
+            selectedCard.classList.add('selected');
+        }
+
+        function startFreeTrial() {
+            Swal.fire({
+                title: 'Start Free Trial?',
+                text: 'You will get 7 days free access to all premium features!',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#FFD700',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Yes, start trial!'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Swal.fire(
+                        'Trial Started!',
+                        'Your 7-day free trial has begun. Enjoy premium features!',
+                        'success'
+                    )
+                }
+            })
+        }
+
+        // Add interactive animations
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.plan-card').forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    if (!this.classList.contains('selected')) {
+                        this.style.transform = 'translateY(-3px)';
+                        this.style.boxShadow = '0 8px 25px rgba(0,0,0,0.2)';
+                    }
+                });
+
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                    this.style.boxShadow = 'none';
+                });
+            });
+        });
+    </script>
+
+</head>
+
+<body>
+    <div class="app-container">
+
+        <div id="dashboard-screen" class="screen">
+
+            <div class="header header2">
+                <a href="home.html">
+                <button class="header-back text-white">
+                    <i class="fas fa-arrow-left text-white"></i>
+                </button>
+                </a>
+                <div class="header-title text-white">Subscription</div>
+                <div class="dropdown">
+                    <div class="rounded-full flex items-center justify-center loggedUser" id="user">
+                        <img src="./img/user-img.webp" class="profile-pic" alt="">
+                    </div>
+        
+                    <div class="moreMenu" id="userMenu">
+                        <a href="profile.html">Profile</a>
+                        <a href="refer.html">Refer & Earn</a>
+                        <a href="community.html">Community</a>
+                       <a href="safety.html">Safety</a>
+                                <a href="corporate-benefits.html">Corporate Benefits</a>
+                        <a href="onboard.html">Logout</a>
+        
+                        <li>
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" role="switch" id="modeSwitcher">
+                                Light Mode
+                            </div>
+                        </li>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Subscription Content -->
+            <div class="subscription-content">
+                <!-- Diamond Icon -->
+                <div class="diamond-icon">
+                    <iframe src="https://lottie.host/embed/7e54700a-1441-4833-b766-f7bd855a628a/CWIc0fIc0O.lottie"></iframe>
+                    <div class="sparkle sparkle1">✦</div>
+                    <div class="sparkle sparkle2">✦</div>
+                </div>
+
+                <!-- Title -->
+                <div class="title-text">
+                    <div class="title-main">Upgrade Your Plan</div>
+                    <div class="title-sub">7 day free trial</div>
+                </div>
+
+                <!-- Plans -->
+                <div class="plans-container">
+                    <!-- Premium Plan -->
+                    <div class="plan-card selected" onclick="selectPlan(this)">
+                        <div class="plan-badge">New</div>
+                        <div class="plan-name">Pro</div>
+                        <div class="plan-price">$5.99 <small>/ year</small> </div>
+                        <ul class="plan-features">
+                            <li>All features from Free, plus</li>
+                            <li class="highlight">1.5x Reward Multiplier</li>
+                            <li>Ad-Free Experience</li>
+                            <li>Access to Premium Challenges</li>
+                            <li>Personal Analytics & Trends</li>
+                            <li>Carbon Footprint Tracker</li>
+                            <li>Interactive Social Map</li>
+                            <li>Priority Support</li>
+                            <li>Safety Toolkit (Weather Alerts)</li>
+                        </ul>
+                    </div>
+
+                    <!-- Premium Plus Plan -->
+                    <div class="plan-card" onclick="selectPlan(this)">
+                        <div class="plan-name">Elite</div>
+                        <div class="plan-price">$11.99 <small>/ year</small></div>
+                        <ul class="plan-features">
+                            <li>All features from Pro, plus</li>
+                            <li class="highlight">2x Reward Multiplier</li>
+                            <li>Create & Host Custom Challenges</li>
+                            <li>Exclusive Elite Challenges & Perks</li>
+                            <li>Advanced Analytics & Heatmaps</li>
+                            <li>Early Access to New Features</li>
+                            <li>Safety Beacon + SOS Mode</li>
+                            <li>Ambassador Fast-Track</li>
+                            <li>Elite Support & Concierge</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- CTA Button -->
+                <button class="cta-button" >
+                    <i class="fas fa-bolt"></i> Purchase Now
+                </button>
+
+                <!-- Compare Link -->
+                <div style="text-align: center;">
+                    <a href="#" class="compare-link" onclick="startFreeTrial()">Try 7 days Free</a>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="bottom-nav">
+            <a href="home.html" class="nav-item">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+
+            <a href="listing.html" class="nav-item">
+                <i class="fa-solid fa-list"></i>
+                <span>Listing</span>
+            </a>
+
+            <a href="index.html" class="nav-item">
+                <i class="fas fa-walking"></i>
+                <span>Walk</span>
+            </a>
+
+            <a href="deals.html" class="nav-item">
+                <i class="fa-solid fa-fire"></i>
+                <span>Deals</span>
+            </a>
+
+            <a href="wallet.html" class="nav-item">
+                <i class="fas fa-wallet"></i>
+                <span>Wallet</span>
+            </a>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

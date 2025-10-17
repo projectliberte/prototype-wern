@@ -1,0 +1,3462 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Liberté - Walk, Earn, Refer & Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v6.7.2/css/pro.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <!-- Add SweetAlert2 JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <link rel="stylesheet" href="./css/style.css">
+
+    <style>
+        .app-container {
+            max-width: 375px;
+            margin: 0 auto;
+            height: 100vh;
+            background: linear-gradient(to bottom, rgb(0 68 87 / 87%), rgb(0 85 108 / 78%), #228fac5c), url(./img/wave.png);
+            position: relative;
+            box-shadow: var(--shadow-xl);
+            overflow: hidden;
+            overflow-y: scroll;
+            background-repeat: no-repeat;
+            background-size: 100%;
+            background-position: 0% 81%;
+        }
+    
+        .waterIntake .waterBottle{
+            max-width:90%;
+            margin-bottom: 20px;
+        }
+    
+        .waterIntake .title h2{
+            font-size: 35px;
+        }
+    
+        .waterIntake .title h6{
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            font-weight: 400;
+        }
+    
+        .step-container {
+            display: none;
+            opacity: 0;
+            transform: translateX(50px);
+            transition: all 0.3s ease;
+        }
+    
+        .step-container.active {
+            display: block;
+            opacity: 1;
+            transform: translateX(0);
+        }
+    
+        .adjustment-section {
+            text-align: center;
+        }
+    
+        .adjustment-section h2 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: white;
+        }
+    
+        .adjustment-section p {
+            font-size: 14px;
+            opacity: 0.8;
+            margin-bottom: 20px;
+            color: white;
+        }
+    
+        .unit-tabs {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 4px;
+            max-width: 200px;
+            margin: 20px auto;
+            margin-bottom: 10px;
+        }
+    
+        .unit-tab {
+            flex: 1;
+            padding: 8px 16px;
+            text-align: center;
+            border-radius: 20px;
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 500;
+        }
+    
+        .unit-tab.active {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+    
+        .adjustment-control {
+            margin-bottom: 20px;
+            margin-top: 10px;
+            position: relative;
+        }
+    
+        .scale-container {
+            position: relative;
+            width: 300px;
+            margin: 0 auto;
+        }
+    
+        .adjustment-value {
+            font-size: 55px;
+            font-weight: bold;
+            color: white;
+            text-align: center;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+    
+        .unit-text {
+            font-size: 20px;
+            font-weight: 400;
+            color: rgba(255, 255, 255, 0.7);
+            align-self: flex-end;
+            min-height: 50px;
+        }
+    
+        .scale-track {
+            position: relative;
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+            border-radius: 30px;
+            border: 2px solid rgba(255,255,255,0.2);
+            overflow: hidden;
+        }
+    
+        .scale-ticks {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 15px;
+        }
+    
+        .scale-tick {
+            width: 2px;
+            background: rgba(255,255,255,0.3);
+            height: 20px;
+            position: relative;
+        }
+    
+        .scale-tick.major {
+            height: 30px;
+            width: 3px;
+            background: rgba(255,255,255,0.5);
+        }
+    
+        .scale-tick.center {
+            height: 40px;
+            width: 4px;
+            background: rgba(255,255,255,0.8);
+        }
+    
+        .scale-handle {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #ffffff, #f0f0f0);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            cursor: grab;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3), inset 0 2px 5px rgba(255,255,255,0.8);
+            border: 3px solid rgba(255,255,255,0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+    
+        .scale-handle:active {
+            cursor: grabbing;
+            transform: translate(-50%, -50%) scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), inset 0 2px 5px rgba(255,255,255,0.8);
+        }
+    
+        .scale-handle::before {
+            content: '';
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #007acc, #005999);
+            box-shadow: inset 0 2px 4px rgba(255,255,255,0.3);
+        }
+    
+        .scale-handle::after {
+            content: '';
+            position: absolute;
+            top: -7px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-bottom: 12px solid #007acc;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+        }
+    
+        .scale-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, 
+                transparent 0%, 
+                rgba(255,255,255,0.1) 30%, 
+                rgba(255,255,255,0.2) 50%, 
+                rgba(255,255,255,0.1) 70%, 
+                transparent 100%);
+            pointer-events: none;
+            border-radius: 30px;
+        }
+    
+        .scale-labels {
+            display: flex;
+            justify-content: space-between;
+            width: 300px;
+            margin: 15px auto 0;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+            padding: 0 15px;
+        }
+    
+        .progress-indicator {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+            gap: 10px;
+        }
+    
+        .progress-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+    
+        .progress-dot.active {
+            background: white;
+            transform: scale(1.2);
+        }
+    
+        .navigation-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 40px;
+        }
+    
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+    
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+        }
+    
+        .activity-options {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 300px;
+            margin: 0 auto;
+        }
+    
+        .activity-option {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align:left;
+        }
+    
+        .activity-option:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+    
+        .activity-option.active {
+            background: rgb(0 183 14 / 18%);
+            border-color: rgb(65 255 0 / 50%);
+            transform: scale(1.02);
+        }
+    
+        .light .activity-option.active{
+            background: rgb(0 183 14 / 10%) !important;
+            border-color: rgb(65 255 0 / 50%) !important;
+        }
+    
+        .activity-icon {
+            font-size: 40px;
+            line-height: 1;
+            margin-bottom: 0px;
+        }
+    
+        .activity-option h3 {
+            font-size: 18px;
+            margin-bottom: 5px;
+            color: white;
+        }
+    
+        .activity-option p {
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.7);
+            margin: 0;
+        }
+    
+        .time-picker {
+            text-align: center;
+        }
+    
+        .time-display {
+            font-size: 48px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+    
+        .time-controls {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+    
+        .time-wheel-group {
+            text-align: center;
+            position: relative;
+        }
+    
+        .time-wheel-label {
+            display: block;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 15px;
+            font-weight: 500;
+        }
+    
+        .time-wheel {
+            width: 60px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+            cursor: grab;
+            user-select: none;
+        }
+    
+        .time-wheel:active {
+            cursor: grabbing;
+        }
+    
+        .time-wheel-content {
+            position: absolute;
+            width: 100%;
+            transition: transform 0.3s ease;
+        }
+    
+        .time-wheel-item {
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+    
+        .time-wheel-item.active {
+            color: white;
+            font-size: 22px;
+            transform: scale(1.1);
+        }
+    
+        .time-wheel::before,
+        .time-wheel::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: linear-gradient(to transparent, rgba(255,255,255,0.1));
+            pointer-events: none;
+            z-index: 1;
+        }
+    
+        .time-wheel::before {
+            top: 0;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.1), transparent);
+        }
+    
+        .time-wheel::after {
+            bottom: 0;
+            background: linear-gradient(to top, rgba(255,255,255,0.1), transparent);
+        }
+    
+        .time-wheel-selection {
+            position: absolute;
+            top: 40px;
+            left: 0;
+            right: 0;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-left: none;
+            border-right: none;
+            pointer-events: none;
+            z-index: 2;
+        }
+    
+        .ampm-wheel {
+            width: 70px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            position: relative;
+            cursor: pointer;
+            user-select: none;
+            overflow: hidden;
+        }
+    
+        .ampm-wheel-content {
+            position: absolute;
+            width: 100%;
+            transition: transform 0.3s ease;
+        }
+    
+        .ampm-wheel-item {
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+    
+        .ampm-wheel-item.active {
+            color: white;
+            font-size: 18px;
+            transform: scale(1.1);
+        }
+    
+        /* Dashboard Styles */
+    
+        .dashboard-header {
+            margin-bottom: 20px;
+        }
+    
+        .dashboard-header h2 {
+            color: white;
+            margin: 0;
+            font-size: 24px;
+        }
+    
+        .profile-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+        }
+    
+        .dashboard-tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 5px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+    
+        .tab-btn {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 12px 8px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: rgba(255, 255, 255, 0.8);
+        }
+    
+        .tab-btn.active {
+            background: linear-gradient(45deg, #ffe88d, #FF9800);
+            color: black;
+        }
+    
+        .tab-btn.active span{
+            font-weight:600
+        }
+    
+        .tab-icon {
+            font-size: 18px;
+        }
+    
+        .tab-btn span {
+            font-size: 12px;
+            font-weight: 500;
+        }
+    
+        .tab-content {
+            display: none;
+        }
+    
+        .tab-content.active {
+            display: block;
+        }
+    
+        /* Tracker Styles */
+        .tracker-container {
+            text-align: center;
+            padding: 20px 0;
+        }
+    
+        .main-progress-section {
+            margin-bottom: 10px;
+            position: relative;
+        }
+    
+        .progress-bottle {
+            position: relative;
+            display: inline-block;
+        }
+    
+        .bottle-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+        }
+    
+        .bottle-outline {
+            width: 40px;
+            height: 120px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 5px 5px 15px 15px;
+            position: relative;
+            background: rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+        }
+    
+        .bottle-cap {
+            width: 20px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.4);
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 3px 3px 0 0;
+        }
+    
+        .bottle-fill {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(180deg, #4FC3F7, #29B6F6);
+            border-radius: 0 0 12px 12px;
+            transition: height 0.6s ease;
+            height: 0%;
+        }
+    
+        .progress-ring {
+            position: relative;
+            transform: rotate(0deg);
+        }
+    
+        .progress-svg {
+            transform: rotate(-90deg);
+        }
+    
+        .progress-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.1);
+            stroke-width: 8;
+        }
+    
+        .progress-bar {
+            fill: none;
+            stroke: #1ed800;
+            stroke-width: 8;
+            stroke-linecap: round;
+            stroke-dasharray: 905;
+            stroke-dashoffset: 905;
+            transition: stroke-dashoffset 0.6s ease;
+        }
+    
+        .scale-mark {
+            stroke: rgba(255, 255, 255, 0.3);
+            stroke-width: 2;
+            stroke-linecap: round;
+        }
+    
+        .scale-mark.major {
+            stroke: rgba(255, 255, 255, 0.5);
+            stroke-width: 3;
+        }
+    
+        .scale-mark.minor {
+            stroke: rgba(255, 255, 255, 0.2);
+            stroke-width: 1.5;
+        }
+    
+    
+        .progress-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+    
+        .progress-percentage {
+            font-size: 65px;
+            font-weight: 300;
+            color: white;
+            /* margin-bottom: 5px; */
+            line-height: 1.5;
+            position: relative;
+        }
+    
+        .progress-percentage::before{
+            content: '';
+            width: 200px;
+            height: 30px;
+            background: #fff;
+            position: absolute;
+            left: -30px;
+            top: 42px;
+            z-index: -2;
+            filter: blur(35px);
+        }
+    
+    
+    
+        .progress-amount {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+    
+        .goal-info-section {
+            /* margin-bottom: 30px; */
+        }
+    
+        .goal-card {
+            background: linear-gradient(135deg, rgba(79, 195, 247, 0.2), rgba(41, 182, 246, 0.1));
+            border: 1px solid rgba(79, 195, 247, 0.3);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+        }
+    
+        .goal-title {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+    
+        .goal-amount-large {
+            font-size: 36px;
+            font-weight: bold;
+            color: #4FC3F7;
+            margin-bottom: 5px;
+        }
+    
+        .goal-subtitle {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 12px;
+        }
+    
+        .quick-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            gap: 10px;
+        }
+    
+        .stat-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 15px 10px;
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align:left !important;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+    
+        .stat-item iframe{
+            border:none;
+            width:60px;
+            height:60px
+        }
+    
+        .stat-icon {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+    
+       
+    
+        .stat-number {
+            font-size: 23px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 2px;
+        }
+    
+        .stat-label {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+    
+        .action-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+    
+        .drink-btn {
+            flex: 1;
+            /* max-width: 100px; */
+            border: none;
+            border-radius: 15px;
+            padding: 15px 10px;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 14px;
+        }
+    
+        .drink-btn.primary {
+            background: linear-gradient(135deg, #d6f6ff, #12b5ff);
+            color: black;
+        }
+    
+        .drink-btn.secondary {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.8);
+        }
+    
+        .drink-btn:hover {
+            transform: translateY(-2px);
+        }
+    
+        .drink-btn.primary:hover {
+            background: linear-gradient(135deg, #d6f6ff, #12b5ff);
+            color: black;
+        }
+    
+        .drink-btn.secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+    
+        .btn-icon {
+            font-size: 18px;
+        }
+    
+        /* History Tab Styles */
+        .history-header h3 {
+            color: white;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+    
+        .weekly-chart {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 0px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+    
+        .chart-placeholder {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 16px;
+        }
+    
+        .history-stats {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+    
+        .history-stat {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            /* gap: 5px; */
+            padding-top: 5px;
+            padding-bottom: 10px;
+        }
+    
+        .history-stat iframe{
+            border: none;
+            width: 60px;
+            height: 60px;
+            display: block;
+            margin: auto;
+        }
+    
+        /* Settings Tab Styles */
+        .settings-section {
+            margin-bottom: 30px;
+        }
+    
+        .settings-section h3 {
+            color: white;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+    
+        .setting-item {
+            margin-bottom: 20px;
+        }
+    
+        .setting-item label {
+            display: block;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+    
+        .setting-input-group {
+            display: flex;
+            gap: 10px;
+        }
+    
+        .stat-value{
+            font-size: 20px;
+            margin-bottom: 0rem;
+        }
+    
+        .time-input-group {
+            display: flex;
+        }
+    
+        .setting-input {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 12px;
+            color: white;
+            font-size: 14px;
+        }
+    
+        .setting-input:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.4);
+            background: rgba(255, 255, 255, 0.15);
+        }
+    
+        .setting-select {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 12px;
+            color: white;
+            font-size: 14px;
+            min-width: 80px;
+        }
+    
+        .setting-select.full-width {
+            width: 100%;
+        }
+    
+        .setting-select option {
+            background: #333;
+            color: white;
+        }
+    
+        .setting-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+    
+        .light .unit-tabs{
+            background: rgba(0, 0, 0, 0.1);
+        }
+    
+        .light .unit-tab.active {
+            background: rgba(0, 0, 0, 0.4);
+            color: white;
+        }
+    
+        .light .adjustment-value{
+            color: black;
+        }
+    
+        .light .unit-tab{
+            color: #000000ab;
+        }
+    
+        .light .unit-text{
+            color: #000000ab;
+        }
+    
+    
+        .light .scale-track{
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.05));
+            border: 2px solid rgba(0, 0, 0, 0.1);
+        }
+    
+        .light .scale-tick.center{
+            background: rgba(0, 0, 0, 0.4);
+        }
+    
+        .light .scale-tick{
+            background: rgba(0, 0, 0,0.3);
+        }
+    
+        .light .scale-tick.major {
+            background: rgba(0, 0, 0, 0.2);
+        }
+    
+        .light .scale-labels{
+            color: rgba(0, 0, 0, 0.5);
+        }
+    
+        .light .progress-dot{
+            background: rgba(0, 0, 0, 0.1);
+        }
+    
+        .light .progress-dot.active{
+            background: black;
+        }
+    
+        .light .btn-secondary{
+            background: rgba(0, 0, 0, 0);
+            border: 1px solid rgba(0, 0, 0, 0.3);
+            color: black;
+        }
+    
+        .light .activity-option {
+            background: rgba(0, 0, 0, 0);
+            border: 2px solid rgba(0, 0, 0, 0.1);
+        }
+    
+        .light  .time-display{
+            color: black !important;
+        }
+    
+        .light .time-wheel-label{
+            color: rgba(0, 0, 0, 0.7);
+        }
+    
+        .light .time-wheel-item{
+            color: rgba(0, 0, 0, 0.4);
+        }
+    
+        .light .time-wheel-item.active{
+            color:black
+        }
+    
+        .light .time-wheel-selection{
+            background: rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0);
+        }
+    
+        .light .time-wheel::before { 
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), transparent);
+        }
+    
+        .light .time-wheel::after {
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.1), transparent);
+        }
+    
+        .light .time-wheel{
+            background: rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.2);
+        }
+    
+        .light .ampm-wheel-item{
+            color: rgba(0, 0, 0, 0.4);
+        }
+    
+        .light .ampm-wheel-item.active{
+            color:black
+        }
+    
+        .light .ampm-wheel{
+            background: rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.2);
+        }
+    
+        .light .dashboard-tabs{
+            background: rgba(0, 0, 0, 0.1);
+            border: none;
+        }
+    
+        .light .tab-btn{
+            color:black
+        }
+    
+        .light .progress-percentage{
+            color:black
+        }
+    
+        .light .progress-amount{
+            color: rgba(0, 0, 0, 0.7);
+        }
+    
+        .light .stat-number{
+            color: black;
+        }
+    
+        .light .stat-item{
+            background: rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(0, 0, 0, 0.15);
+        }
+    
+        .light .drink-btn.secondary{
+            background: rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            color: rgba(0, 0, 0, 0.8);
+        }
+    
+        .light .weekly-chart{
+            background: rgba(0, 0, 0, 0.05);
+        }
+    
+        .light .history-stat{
+            background: rgba(0, 0, 0, 0.05);
+        }
+    
+        .light .stat-value{
+            color:black
+        }
+    
+        .light .progress-bg{
+            stroke: rgba(0, 0, 0, 0.1);
+        }
+        
+        .light .scale-mark.major{
+            stroke: rgba(0, 0, 0, 0.1);
+        }
+    
+        .scale-mark.major{
+            stroke: rgba(0, 0, 0, 0.1);
+        }
+    
+        /* ApexCharts light mode styles */
+        .light .apexcharts-text {
+            fill: black !important;
+        }
+    
+        .light .apexcharts-xaxis-label,
+        .light .apexcharts-yaxis-label {
+            fill: black !important;
+        }
+    
+        .light .apexcharts-gridline {
+            stroke: rgba(0, 0, 0, 0.1) !important;
+        }
+    
+        .light .apexcharts-tooltip {
+            background: white !important;
+            color: black !important;
+            border: 1px solid rgba(0, 0, 0, 0.1) !important;
+        }
+    
+        .light .apexcharts-tooltip-title {
+            background: rgba(0, 0, 0, 0.05) !important;
+            color: black !important;
+        }
+    
+        .light .history-header h3 {
+            color: black;
+        }
+    
+        .light .setting-item label{
+            color: rgba(0, 0, 0, 0.8);
+        }
+    
+        .light .setting-input{
+            background: rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            color:black
+        }
+    
+        .light .setting-select{
+            background: rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.2);
+            color:black
+        }
+    
+        @media (max-width: 500px) {
+            .app-container {
+                max-width: 100% !important;
+            }
+        }
+    
+    </style>
+
+
+<script>
+    // Apply saved theme ASAP (before header loads)
+    (function () {
+      const isLight = localStorage.getItem('lightMode') === 'true';
+      document.querySelector('.app-container')?.classList.toggle('light', isLight);
+    })();
+    
+    $(function () {
+      $("#includedHeader").load("header.html", function () {
+        // After header is in the DOM, sync the toggle
+        const isLight = localStorage.getItem('lightMode') === 'true';
+        $('.app-container').toggleClass('light', isLight);
+        $('#modeSwitcher').prop('checked', isLight);
+    
+        // Delegated handler (works even if header is reloaded later)
+        $(document).off('change.modeSwitcher')
+          .on('change.modeSwitcher', '#modeSwitcher', function () {
+            const on = this.checked;
+            $('.app-container').toggleClass('light', on);
+            localStorage.setItem('lightMode', on ? 'true' : 'false');
+          });
+    
+        // User menu toggle (delegated)
+        $(document).off('click.userBtn')
+          .on('click.userBtn', '#user', function (e) {
+            e.stopPropagation();
+            $('#userMenu').toggleClass('active');
+          });
+    
+        // Close on outside click
+        $(document).off('click.userMenuClose')
+          .on('click.userMenuClose', function () {
+            $('#userMenu').removeClass('active');
+          });
+    
+        // Keep clicks inside menu from bubbling
+        $(document).off('click.userMenuInside')
+          .on('click.userMenuInside', '#userMenu', function (e) {
+            e.stopPropagation();
+          });
+      });
+    });
+</script>
+
+</head>
+
+<body>
+<div class="app-container">
+    
+
+<div id="dashboard-screen" class="screen">
+  
+<div id="includedHeader"></div>
+
+
+<div class="p-4">
+    <div class="waterIntake">
+        <!-- Step 1: Welcome Screen -->
+        <div class="step-container active" id="step-welcome">
+            <div class="firstScreen text-center">
+                <div class="text-center title">
+                    <h2>Water Intake</h2>
+                    <h6>Stay hydrated</h6>
+                </div>
+
+                <img src="./img/water-bottle.png" class="waterBottle" alt="">
+
+                <button class="btn btn-primary w-full" type="button" onclick="nextStep()">Get Started</button>
+            </div>
+        </div>
+
+        <!-- Step 2: Weight Adjustment -->
+        <div class="step-container" id="step-weight">
+            <div class="adjustment-section">
+                <h2>What's your weight?</h2>
+                <p>We need your weight to calculate your daily water intake</p>
+
+                <div class="unit-tabs">
+                    <div class="unit-tab active" onclick="switchWeightUnit('kg')">kg</div>
+                    <div class="unit-tab" onclick="switchWeightUnit('lbs')">lbs</div>
+                </div>
+
+                <div class="adjustment-value">
+                    <span id="weight-value">70</span>
+                    <span class="unit-text" id="weight-unit">kg</span>
+                </div>
+
+                <div class="adjustment-control">
+                    <div class="scale-container">
+                        <div class="scale-track">
+                            <div class="scale-ticks" id="weight-ticks">
+                                <!-- Ticks will be generated by JavaScript -->
+                            </div>
+                            <div class="scale-overlay"></div>
+                            <div class="scale-handle" id="weight-slider"></div>
+                        </div>
+                        <div class="scale-labels">
+                            <span id="weight-min">30</span>
+                            <span id="weight-max">200</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-indicator">
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot active"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="btn btn-secondary flex-1" onclick="prevStep()">Back</button>
+                    <button class="btn btn-primary flex-1" onclick="nextStep()">Continue</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 3: Height Adjustment -->
+        <div class="step-container" id="step-height">
+            <div class="adjustment-section">
+                <h2>What's your height?</h2>
+                <p>Height helps us provide more accurate hydration recommendations</p>
+
+                <div class="unit-tabs">
+                    <div class="unit-tab active" onclick="switchHeightUnit('cm')">cm</div>
+                    <div class="unit-tab" onclick="switchHeightUnit('ft')">ft</div>
+                </div>
+
+                <div class="adjustment-value">
+                    <span id="height-value">170</span>
+                    <span class="unit-text" id="height-unit">cm</span>
+                </div>
+
+                <div class="adjustment-control">
+                    <div class="scale-container">
+                        <div class="scale-track">
+                            <div class="scale-ticks" id="height-ticks">
+                                <!-- Ticks will be generated by JavaScript -->
+                            </div>
+                            <div class="scale-overlay"></div>
+                            <div class="scale-handle" id="height-slider"></div>
+                        </div>
+                        <div class="scale-labels">
+                            <span id="height-min">120</span>
+                            <span id="height-max">220</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-indicator">
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot active"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="btn btn-secondary flex-1" onclick="prevStep()">Back</button>
+                    <button class="btn btn-primary flex-1" onclick="nextStep()">Continue</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 4: Activity Level -->
+        <div class="step-container" id="step-activity">
+            <div class="adjustment-section">
+                <h2>How active are you?</h2>
+                <p>Your activity level affects your hydration needs</p>
+
+                <div style="margin: 30px 0;">
+                    <div class="activity-options">
+                        <div class="activity-option" onclick="selectActivity('low')">
+                            <div class="activity-icon">🚶</div>
+                            <div>
+                                <h3>Low Active</h3>
+                                <p>Sedentary lifestyle, little to no exercise</p>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-option active" onclick="selectActivity('moderate')">
+                            <div class="activity-icon">🚴</div>
+                            <div>
+                                <h3>Moderate Active</h3>
+                                <p>Light exercise 3-4 times per week</p>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-option" onclick="selectActivity('high')">
+                            <div class="activity-icon">🏃</div>
+                            <div>
+                                <h3>Very Active</h3>
+                                <p>Intense exercise 5+ times per week</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-indicator">
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot active"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="btn btn-secondary flex-1" onclick="prevStep()">Back</button>
+                    <button class="btn btn-primary flex-1" onclick="nextStep()">Continue</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 5: Sleep Time -->
+        <div class="step-container" id="step-sleeptime">
+            <div class="adjustment-section">
+                <h2>When do you sleep?</h2>
+                <p>We'll stop sending reminders after your bedtime</p>
+
+                <div class="time-picker" style="margin: 30px 0;">
+                    <div class="time-display">
+                        <span id="sleep-time">10:00</span>
+                        <span id="sleep-period" style="font-size: 18px;">PM</span>
+                    </div>
+                    
+                    <div class="time-controls">
+                        <div class="time-wheel-group">
+                            <label class="time-wheel-label">Hour</label>
+                            <div class="time-wheel" id="sleep-hour-wheel">
+                                <div class="time-wheel-selection"></div>
+                                <div class="time-wheel-content" id="sleep-hour-content">
+                                    <!-- Hours will be generated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="time-wheel-group">
+                            <label class="time-wheel-label">Minute</label>
+                            <div class="time-wheel" id="sleep-minute-wheel">
+                                <div class="time-wheel-selection"></div>
+                                <div class="time-wheel-content" id="sleep-minute-content">
+                                    <!-- Minutes will be generated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="time-wheel-group">
+                            <label class="time-wheel-label">AM/PM</label>
+                            <div class="ampm-wheel" id="sleep-ampm-wheel">
+                                <div class="time-wheel-selection"></div>
+                                <div class="ampm-wheel-content" id="sleep-ampm-content">
+                                    <div class="ampm-wheel-item">AM</div>
+                                    <div class="ampm-wheel-item">PM</div>
+                                    <div class="ampm-wheel-item active">AM</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-indicator">
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot active"></div>
+                    <div class="progress-dot"></div>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="btn btn-secondary flex-1" onclick="prevStep()">Back</button>
+                    <button class="btn btn-primary flex-1" onclick="nextStep()">Continue</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 6: Wake Up Time -->
+        <div class="step-container" id="step-waketime">
+            <div class="adjustment-section">
+                <h2>When do you wake up?</h2>
+                <p>We'll send you hydration reminders throughout the day</p>
+
+                <div class="time-picker" style="margin: 40px 0;">
+                    <div class="time-display">
+                        <span id="wake-time">07:00</span>
+                        <span id="wake-period" style="font-size: 18px;">AM</span>
+                    </div>
+                    
+                    <div class="time-controls">
+                        <div class="time-wheel-group">
+                            <label class="time-wheel-label">Hour</label>
+                            <div class="time-wheel" id="wake-hour-wheel">
+                                <div class="time-wheel-selection"></div>
+                                <div class="time-wheel-content" id="wake-hour-content">
+                                    <!-- Hours will be generated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="time-wheel-group">
+                            <label class="time-wheel-label">Minute</label>
+                            <div class="time-wheel" id="wake-minute-wheel">
+                                <div class="time-wheel-selection"></div>
+                                <div class="time-wheel-content" id="wake-minute-content">
+                                    <!-- Minutes will be generated by JavaScript -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="time-wheel-group">
+                            <label class="time-wheel-label">AM/PM</label>
+                            <div class="ampm-wheel" id="wake-ampm-wheel">
+                                <div class="time-wheel-selection"></div>
+                                <div class="ampm-wheel-content" id="wake-ampm-content">
+                                    <div class="ampm-wheel-item">AM</div>
+                                    <div class="ampm-wheel-item">PM</div>
+                                    <div class="ampm-wheel-item active">AM</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="progress-indicator">
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot"></div>
+                    <div class="progress-dot active"></div>
+                </div>
+
+                <div class="navigation-buttons">
+                    <button class="btn btn-secondary flex-1" onclick="prevStep()">Back</button>
+                    <button class="btn btn-primary flex-1" onclick="setupComplete()">Complete Setup</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Step 6: Setup Complete / Dashboard -->
+        <div class="step-container" id="step-complete">
+            <div class="dashboard-container">
+                <!-- Header -->
+                <!-- <div class="dashboard-header">
+                    <h2>Water Tracker</h2>
+                </div> -->
+
+                <!-- Tab Navigation -->
+                <div class="dashboard-tabs">
+                    <button class="tab-btn active" onclick="switchDashboardTab('home')">
+                        <span>Water</span>
+                    </button>
+                    <button class="tab-btn" onclick="switchDashboardTab('history')">
+                        <span>History</span>
+                    </button>
+                    <button class="tab-btn" onclick="switchDashboardTab('settings')">
+                        <span>Settings</span>
+                    </button>
+                </div>
+
+                <!-- Home Tab Content -->
+                <div class="tab-content active" id="tab-home">
+                    <div class="tracker-container">
+                        <!-- Progress Circle with Bottle -->
+                        <div class="main-progress-section">
+                            <div class="progress-bottle">
+                                
+                                <div class="progress-ring">
+                                    <svg class="progress-svg" width="320" height="320">
+                                        <!-- Background circle -->
+                                        <circle cx="160" cy="160" r="144" class="progress-bg"></circle>
+                                        
+                                        <!-- Scale marks (inside the circle) -->
+                                        <g class="scale-marks">
+                                            <!-- Major scale marks (every 10%) -->
+                                            <g class="major-marks">
+                                                <line x1="160" y1="26" x2="160" y2="46" class="scale-mark major" />
+                                                <line x1="238.2" y1="44.4" x2="228.8" y2="58.8" class="scale-mark major" />
+                                                <line x1="288.4" y1="102.2" x2="274" y2="112.6" class="scale-mark major" />
+                                                <line x1="295.2" y1="160" x2="275.2" y2="160" class="scale-mark major" />
+                                                <line x1="288.4" y1="217.8" x2="274" y2="207.4" class="scale-mark major" />
+                                                <line x1="238.2" y1="275.6" x2="228.8" y2="261.2" class="scale-mark major" />
+                                                <line x1="160" y1="294" x2="160" y2="274" class="scale-mark major" />
+                                                <line x1="81.8" y1="275.6" x2="91.2" y2="261.2" class="scale-mark major" />
+                                                <line x1="31.6" y1="217.8" x2="46" y2="207.4" class="scale-mark major" />
+                                                <line x1="24.8" y1="160" x2="44.8" y2="160" class="scale-mark major" />
+                                                <line x1="31.6" y1="102.2" x2="46" y2="112.6" class="scale-mark major" />
+                                                <line x1="81.8" y1="44.4" x2="91.2" y2="58.8" class="scale-mark major" />
+                                            </g>
+                                            
+                                            <!-- Minor scale marks (every 2.5%) -->
+                                            <g class="minor-marks">
+                                                <line x1="160" y1="26" x2="160" y2="36" class="scale-mark minor" transform="rotate(22.5 160 160)" />
+                                                <line x1="160" y1="26" x2="160" y2="36" class="scale-mark minor" transform="rotate(45 160 160)" />
+                                                <line x1="160" y1="26" x2="160" y2="36" class="scale-mark minor" transform="rotate(67.5 160 160)" />
+                                                <line x1="160" y1="26" x2="160" y2="36" class="scale-mark minor" transform="rotate(112.5 160 160)" />
+                                                <line x1="160" y1="26" x2="160" y2="36" class="scale-mark minor" transform="rotate(135 160 160)" />
+                                                <line x1="160" y1="26" x2="160" y2="36" class="scale-mark minor" transform="rotate(157.5 160 160)" />
+                                                <line x1="160" y1="26" x2="160" y2="36" class="scale-mark minor" transform="rotate(202.5 160 160)" />
+                                                <line x1="160" y1="26" x2="160" y2="36" class="scale-mark minor" transform="rotate(225 160 160)" />
+                                                <line x1="160" y1="26" x2="160" y2="36" class="scale-mark minor" transform="rotate(247.5 160 160)" />
+                                                <line x1="160" y1="26" x2="160" y2="36" class="scale-mark minor" transform="rotate(292.5 160 160)" />
+                                                <line x1="160" y1="26" x2="160" y2="36" class="scale-mark minor" transform="rotate(315 160 160)" />
+                                                <line x1="160" y1="26" x2="160" y2="36" class="scale-mark minor" transform="rotate(337.5 160 160)" />
+                                            </g>
+                                        </g>
+                                        
+                                        <!-- Progress bar with thumb -->
+                                        <circle cx="160" cy="160" r="144" class="progress-bar" id="progress-circle" marker-end="url(#thumb-marker)"></circle>
+                                        
+                                        <!-- Define the thumb as a marker -->
+                                        <defs>
+                                            <marker id="thumb-marker" markerWidth="20" markerHeight="20" refX="10" refY="10" orient="auto" markerUnits="strokeWidth">
+                                                <circle cx="10" cy="10" r="6" fill="#1ed800" stroke="white" stroke-width="2" filter="url(#thumb-shadow)"/>
+                                            </marker>
+                                            <filter id="thumb-shadow">
+                                                <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="rgba(0,0,0,0.3)"/>
+                                            </filter>
+                                        </defs>
+                                    </svg>
+                                    <div class="progress-center">
+                                        <div class="progress-percentage" id="progress-percentage">0%</div>
+                                        <div class="progress-amount" id="current-amount">0ml</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                      
+
+                        <!-- Quick Stats -->
+                        <div class="quick-stats">
+                            <div class="stat-item">
+                            <iframe src="https://lottie.host/embed/626d9844-d47b-4ff9-9701-42cf528aff19/tsO1MTi4So.lottie"></iframe>
+
+                                <div class="stat-info">
+                                    <div class="stat-number" id="glasses-consumed">0</div>
+                                    <div class="stat-label">Glasses</div>
+                                </div>
+                            </div>
+                            <div class="stat-item">
+                            <iframe src="https://lottie.host/embed/c3b38fb5-ca29-442b-bbd6-142c9180eb16/DNZFYfaRPW.lottie"></iframe>
+                                <div class="stat-info">
+                                    <div class="stat-number" id="last-drink">Never</div>
+                                    <div class="stat-label">Last drink</div>
+                                </div>
+                            </div>
+                           
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="action-buttons">
+                            <button class="drink-btn primary" onclick="addWaterIntake(250)">
+                                <span>🥛 250ml</span>
+                            </button>
+                            <button class="drink-btn secondary" onclick="addWaterIntake(350)">
+                                <span>🥛 350ml</span>
+                            </button>
+                            <button class="drink-btn secondary" onclick="addWaterIntake(500)">
+                                <span>🥛 500ml</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- History Tab Content -->
+                <div class="tab-content" id="tab-history">
+                    <div class="history-header mt-4">
+                        <h3>Weekly Progress</h3>
+                    </div>
+                    <div class="weekly-chart">
+                        <div id="weeklyChart"></div>
+                    </div>
+                    <div class="history-stats">
+                        <div class="history-stat">
+                            <iframe src="https://lottie.host/embed/74683bcc-aba2-4290-8c07-a7f685531c0e/jRHq8HJxEs.lottie"></iframe>
+                            <span class="stat-label">This Week</span>
+                            <span class="stat-value">14.2L</span>
+                        </div>
+                        <div class="history-stat">
+                            <iframe src="https://lottie.host/embed/75e84ff8-fac3-42db-b4fc-41e26593c7de/zo6nXKVa4M.lottie"></iframe>
+                            <span class="stat-label">Best Day</span>
+                            <span class="stat-value">2.8L</span>
+                        </div>
+                        <div class="history-stat">
+                            <iframe src="https://lottie.host/embed/1d5a4481-f8f0-4138-8f79-cb01374509fd/2V46FadWpe.lottie"></iframe>
+                            <span class="stat-label">Streak</span>
+                            <span class="stat-value">5 days</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Tab Content -->
+                <div class="tab-content" id="tab-settings">
+                    <div class="settings-section mt-4">
+                        <h3>Personal Information</h3>
+                        <div class="setting-item">
+                            <label>Weight</label>
+                            <div class="setting-input-group">
+                                <input type="number" id="settings-weight" class="setting-input" />
+                                <select id="settings-weight-unit" class="setting-select">
+                                    <option value="kg">kg</option>
+                                    <option value="lbs">lbs</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <label>Height</label>
+                            <div class="setting-input-group">
+                                <input type="number" id="settings-height" class="setting-input" step="0.1" />
+                                <select id="settings-height-unit" class="setting-select">
+                                    <option value="cm">cm</option>
+                                    <option value="ft">ft</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <label>Activity Level</label>
+                            <select id="settings-activity" class="setting-select full-width">
+                                <option value="low">Low Active</option>
+                                <option value="moderate">Moderate Active</option>
+                                <option value="high">Very Active</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-item">
+                            <label>Sleep Time</label>
+                            <div class="time-input-group">
+                                <input type="time" id="settings-sleep-time" class="setting-input" />
+                            </div>
+                        </div>
+
+                        <div class="setting-item">
+                            <label>Wake Time</label>
+                            <div class="time-input-group">
+                                <input type="time" id="settings-wake-time" class="setting-input" />
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary w-full" onclick="saveSettings()">Save Changes</button>
+                    </div>
+
+                    <div class="settings-section">
+                        <h3>Notifications</h3>
+                        <div class="setting-item">
+                            <label>Reminder Frequency</label>
+                            <select id="settings-reminder" class="setting-select full-width">
+                                <option value="30">Every 30 minutes</option>
+                                <option value="60">Every hour</option>
+                                <option value="120">Every 2 hours</option>
+                                <option value="disabled">Disabled</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+<script>
+let currentStep = 0;
+let weight = 70; // kg
+let height = 170; // cm
+let weightUnit = 'kg';
+let heightUnit = 'cm';
+let activityLevel = 'moderate';
+let sleepHour = 10;
+let sleepMinute = 0;
+let sleepPeriod = 'PM';
+let wakeHour = 7;
+let wakeMinute = 0;
+let wakePeriod = 'AM';
+
+// Initialize from localStorage on page load
+document.addEventListener('DOMContentLoaded', function() {
+    loadFromLocalStorage();
+    if (currentStep === 6) {
+        // If setup is complete, go directly to dashboard
+        showStep(6);
+    }
+});
+
+const steps = ['step-welcome', 'step-weight', 'step-height', 'step-activity', 'step-sleeptime', 'step-waketime', 'step-complete'];
+
+// Weight ranges
+const weightRanges = {
+    kg: { min: 30, max: 200, default: 70 },
+    lbs: { min: 66, max: 440, default: 154 }
+};
+
+// Height ranges
+const heightRanges = {
+    cm: { min: 120, max: 220, default: 170 },
+    ft: { min: 3.9, max: 7.2, default: 5.6 }
+};
+
+function showStep(stepIndex) {
+    steps.forEach((stepId, index) => {
+        const stepElement = document.getElementById(stepId);
+        if (index === stepIndex) {
+            stepElement.classList.add('active');
+        } else {
+            stepElement.classList.remove('active');
+        }
+    });
+    currentStep = stepIndex;
+    
+    // Save to localStorage
+    saveToLocalStorage();
+    
+    // Initialize sliders when showing weight or height steps
+    if (stepIndex === 1) {
+        setTimeout(() => initWeightSlider(), 100);
+    } else if (stepIndex === 2) {
+        setTimeout(() => initHeightSlider(), 100);
+    } else if (stepIndex === 4) {
+        setTimeout(() => initSleepTimeWheels(), 100);
+    } else if (stepIndex === 5) {
+        setTimeout(() => initWakeTimeWheels(), 100);
+    } else if (stepIndex === 6) {
+        // Initialize dashboard
+        setTimeout(() => updateProgress(), 100);
+    }
+}
+
+function nextStep() {
+    if (currentStep < steps.length - 1) {
+        showStep(currentStep + 1);
+    }
+}
+
+function prevStep() {
+    if (currentStep > 0) {
+        showStep(currentStep - 1);
+    }
+}
+
+// Unit conversion functions
+function kgToLbs(kg) {
+    return Math.round(kg * 2.205);
+}
+
+function lbsToKg(lbs) {
+    return Math.round(lbs / 2.205);
+}
+
+function cmToFt(cm) {
+    return Math.round((cm / 30.48) * 10) / 10;
+}
+
+function ftToCm(ft) {
+    return Math.round(ft * 30.48);
+}
+
+function switchWeightUnit(unit) {
+    // Update tab appearance
+    document.querySelectorAll('#step-weight .unit-tab').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    
+    // Convert weight value
+    if (weightUnit !== unit) {
+        if (unit === 'lbs') {
+            weight = kgToLbs(weight);
+        } else {
+            weight = lbsToKg(weight);
+        }
+        weightUnit = unit;
+        updateWeightDisplay();
+        updateWeightSlider();
+    }
+}
+
+function switchHeightUnit(unit) {
+    // Update tab appearance
+    document.querySelectorAll('#step-height .unit-tab').forEach(tab => {
+        tab.classList.remove('active');
+    });
+    event.target.classList.add('active');
+    
+    // Convert height value
+    if (heightUnit !== unit) {
+        if (unit === 'ft') {
+            height = cmToFt(height);
+        } else {
+            height = ftToCm(height);
+        }
+        heightUnit = unit;
+        updateHeightDisplay();
+        updateHeightSlider();
+    }
+}
+
+function updateWeightDisplay() {
+    const range = weightRanges[weightUnit];
+    document.getElementById('weight-value').textContent = weight;
+    document.getElementById('weight-unit').textContent = weightUnit;
+    document.getElementById('weight-min').textContent = range.min;
+    document.getElementById('weight-max').textContent = range.max;
+}
+
+function updateHeightDisplay() {
+    const range = heightRanges[heightUnit];
+    document.getElementById('height-value').textContent = height;
+    document.getElementById('height-unit').textContent = heightUnit;
+    document.getElementById('height-min').textContent = range.min;
+    document.getElementById('height-max').textContent = range.max;
+}
+
+function generateTicks(containerId, tickCount = 11) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = '';
+    
+    for (let i = 0; i < tickCount; i++) {
+        const tick = document.createElement('div');
+        tick.className = 'scale-tick';
+        
+        // Make every 5th tick major, and center tick special
+        const center = Math.floor(tickCount / 2);
+        if (i === center) {
+            tick.className += ' center';
+        } else if (i % 5 === 0 || i === tickCount - 1) {
+            tick.className += ' major';
+        }
+        
+        container.appendChild(tick);
+    }
+}
+
+function initWeightSlider() {
+    const slider = document.getElementById('weight-slider');
+    const track = document.querySelector('#weight-slider').parentElement;
+    
+    // Generate tick marks
+    generateTicks('weight-ticks', 15);
+    
+    updateWeightSlider();
+    
+    let isDragging = false;
+    
+    function handleStart(e) {
+        isDragging = true;
+        e.preventDefault();
+        handleMove(e);
+    }
+    
+    function handleMove(e) {
+        if (!isDragging) return;
+        
+        const rect = track.getBoundingClientRect();
+        const clientX = e.type === 'mousemove' ? e.clientX : e.touches[0].clientX;
+        const x = clientX - rect.left;
+        const percentage = Math.max(0, Math.min(1, x / rect.width));
+        
+        const range = weightRanges[weightUnit];
+        weight = Math.round(range.min + (range.max - range.min) * percentage);
+        
+        updateWeightDisplay();
+        updateWeightSlider();
+    }
+    
+    function handleEnd() {
+        isDragging = false;
+    }
+    
+    // Mouse events
+    slider.addEventListener('mousedown', handleStart);
+    document.addEventListener('mousemove', handleMove);
+    document.addEventListener('mouseup', handleEnd);
+    
+    // Touch events
+    slider.addEventListener('touchstart', handleStart);
+    document.addEventListener('touchmove', handleMove);
+    document.addEventListener('touchend', handleEnd);
+}
+
+function initHeightSlider() {
+    const slider = document.getElementById('height-slider');
+    const track = document.querySelector('#height-slider').parentElement;
+    
+    // Generate tick marks
+    generateTicks('height-ticks', 15);
+    
+    updateHeightSlider();
+    
+    let isDragging = false;
+    
+    function handleStart(e) {
+        isDragging = true;
+        e.preventDefault();
+        handleMove(e);
+    }
+    
+    function handleMove(e) {
+        if (!isDragging) return;
+        
+        const rect = track.getBoundingClientRect();
+        const clientX = e.type === 'mousemove' ? e.clientX : e.touches[0].clientX;
+        const x = clientX - rect.left;
+        const percentage = Math.max(0, Math.min(1, x / rect.width));
+        
+        const range = heightRanges[heightUnit];
+        if (heightUnit === 'ft') {
+            height = Math.round((range.min + (range.max - range.min) * percentage) * 10) / 10;
+        } else {
+            height = Math.round(range.min + (range.max - range.min) * percentage);
+        }
+        
+        updateHeightDisplay();
+        updateHeightSlider();
+    }
+    
+    function handleEnd() {
+        isDragging = false;
+    }
+    
+    // Mouse events
+    slider.addEventListener('mousedown', handleStart);
+    document.addEventListener('mousemove', handleMove);
+    document.addEventListener('mouseup', handleEnd);
+    
+    // Touch events
+    slider.addEventListener('touchstart', handleStart);
+    document.addEventListener('touchmove', handleMove);
+    document.addEventListener('touchend', handleEnd);
+}
+
+function updateWeightSlider() {
+    const slider = document.getElementById('weight-slider');
+    const range = weightRanges[weightUnit];
+    const percentage = (weight - range.min) / (range.max - range.min);
+    
+    // Keep the handle within the track bounds (accounting for handle width)
+    const trackPadding = 40; // 40px from each side for the handle
+    const availableWidth = 300 - (trackPadding * 2); // 220px available movement
+    const leftPosition = trackPadding + (percentage * availableWidth);
+    
+    slider.style.left = `${leftPosition}px`;
+}
+
+function updateHeightSlider() {
+    const slider = document.getElementById('height-slider');
+    const range = heightRanges[heightUnit];
+    const percentage = (height - range.min) / (range.max - range.min);
+    
+    // Keep the handle within the track bounds (accounting for handle width)
+    const trackPadding = 40; // 40px from each side for the handle
+    const availableWidth = 300 - (trackPadding * 2); // 220px available movement
+    const leftPosition = trackPadding + (percentage * availableWidth);
+    
+    slider.style.left = `${leftPosition}px`;
+}
+
+function selectActivity(level) {
+    // Update activity selection
+    document.querySelectorAll('.activity-option').forEach(option => {
+        option.classList.remove('active');
+    });
+    event.target.closest('.activity-option').classList.add('active');
+    
+    activityLevel = level;
+    saveToLocalStorage();
+}
+
+// Time Wheel Functions
+function initializeTimeWheels() {
+    initSleepTimeWheels();
+    initWakeTimeWheels();
+}
+
+function initSleepTimeWheels() {
+    createHourWheel('sleep-hour-content', sleepHour);
+    createMinuteWheel('sleep-minute-content', sleepMinute);
+    setupTimeWheel('sleep-hour-wheel', 'sleep', 'hour');
+    setupTimeWheel('sleep-minute-wheel', 'sleep', 'minute');
+    setupAMPMWheel('sleep-ampm-wheel', 'sleep');
+    updateSleepTimeDisplay();
+}
+
+function initWakeTimeWheels() {
+    createHourWheel('wake-hour-content', wakeHour);
+    createMinuteWheel('wake-minute-content', wakeMinute);
+    setupTimeWheel('wake-hour-wheel', 'wake', 'hour');
+    setupTimeWheel('wake-minute-wheel', 'wake', 'minute');
+    setupAMPMWheel('wake-ampm-wheel', 'wake');
+    updateWakeTimeDisplay();
+}
+
+function createHourWheel(containerId, selectedHour) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = '';
+    
+    // Create infinite scrolling hours: repeat the sequence multiple times
+    const baseHours = [12, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+    const hours = [];
+    
+    // Add multiple repetitions for infinite scroll
+    for (let repeat = 0; repeat < 5; repeat++) {
+        baseHours.forEach(hour => hours.push(hour));
+    }
+    
+    hours.forEach((hour, index) => {
+        const item = document.createElement('div');
+        item.className = 'time-wheel-item';
+        item.textContent = hour;
+        item.dataset.value = hour;
+        item.dataset.index = index;
+        container.appendChild(item);
+    });
+    
+    // Position to show selected hour in center (start from middle repetition)
+    const middleStart = baseHours.length * 2; // Start from 3rd repetition
+    const selectedIndex = baseHours.indexOf(selectedHour);
+    const centerIndex = middleStart + selectedIndex;
+    container.style.transform = `translateY(${-centerIndex * 40 + 40}px)`;
+    
+    // Mark the active item
+    hours.forEach((hour, index) => {
+        const item = container.children[index];
+        if (index === centerIndex) {
+            item.classList.add('active');
+        }
+    });
+}
+
+function createMinuteWheel(containerId, selectedMinute) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = '';
+    
+    // Create infinite scrolling minutes: repeat the sequence multiple times
+    const baseMinutes = [];
+    for (let i = 0; i < 60; i++) baseMinutes.push(i);
+    
+    const minutes = [];
+    
+    // Add multiple repetitions for infinite scroll
+    for (let repeat = 0; repeat < 5; repeat++) {
+        baseMinutes.forEach(minute => minutes.push(minute));
+    }
+    
+    minutes.forEach((minute, index) => {
+        const item = document.createElement('div');
+        item.className = 'time-wheel-item';
+        item.textContent = minute.toString().padStart(2, '0');
+        item.dataset.value = minute;
+        item.dataset.index = index;
+        container.appendChild(item);
+    });
+    
+    // Position to show selected minute in center (start from middle repetition)
+    const middleStart = baseMinutes.length * 2; // Start from 3rd repetition
+    const selectedIndex = baseMinutes.indexOf(selectedMinute);
+    const centerIndex = middleStart + selectedIndex;
+    container.style.transform = `translateY(${-centerIndex * 40 + 40}px)`;
+    
+    // Mark the active item
+    minutes.forEach((minute, index) => {
+        const item = container.children[index];
+        if (index === centerIndex) {
+            item.classList.add('active');
+        }
+    });
+}
+
+function setupTimeWheel(wheelId, timeType, field) {
+    const wheel = document.getElementById(wheelId);
+    const content = wheel.querySelector('.time-wheel-content');
+    let isDragging = false;
+    let startY = 0;
+    let startTransform = 0;
+    
+    function handleStart(e) {
+        isDragging = true;
+        startY = e.type === 'mousedown' ? e.clientY : e.touches[0].clientY;
+        const transform = content.style.transform;
+        startTransform = transform ? parseInt(transform.match(/-?\d+/)[0]) : 0;
+        content.style.transition = 'none';
+    }
+    
+    function handleMove(e) {
+        if (!isDragging) return;
+        e.preventDefault();
+        
+        const currentY = e.type === 'mousemove' ? e.clientY : e.touches[0].clientY;
+        const deltaY = currentY - startY;
+        const newTransform = startTransform + deltaY;
+        
+        content.style.transform = `translateY(${newTransform}px)`;
+    }
+    
+    function handleEnd() {
+        if (!isDragging) return;
+        isDragging = false;
+        
+        content.style.transition = 'transform 0.3s ease';
+        const transform = content.style.transform;
+        let currentTransform = transform ? parseInt(transform.match(/-?\d+/)[0]) : 0;
+        
+        // Snap to nearest item
+        const itemHeight = 40;
+        let snapPosition = Math.round((currentTransform - 40) / itemHeight) * itemHeight + 40;
+        
+        // Handle infinite scrolling - reset position if we're at the edges
+        const items = content.querySelectorAll('.time-wheel-item');
+        const totalItems = items.length;
+        const itemsPerCycle = field === 'hour' ? 12 : 60;
+        const totalCycles = 5; // We have 5 repetitions
+        const middleCycleStart = itemsPerCycle * 2; // 3rd repetition (index 2)
+        
+        const currentIndex = Math.round((40 - snapPosition) / itemHeight);
+        let adjustedSnapPosition = snapPosition;
+        
+        // If we're in the first repetition, jump to equivalent position in middle
+        if (currentIndex < itemsPerCycle) {
+            const positionInCycle = currentIndex;
+            const newIndex = middleCycleStart + positionInCycle;
+            adjustedSnapPosition = 40 - (newIndex * itemHeight);
+        }
+        // If we're in the last repetition, jump to equivalent position in middle
+        else if (currentIndex >= itemsPerCycle * (totalCycles - 1)) {
+            const positionInCycle = currentIndex % itemsPerCycle;
+            const newIndex = middleCycleStart + positionInCycle;
+            adjustedSnapPosition = 40 - (newIndex * itemHeight);
+        }
+        
+        content.style.transform = `translateY(${adjustedSnapPosition}px)`;
+        
+        // Update the selected value
+        setTimeout(() => {
+            updateActiveTimeItem(wheelId, timeType, field);
+        }, 300);
+    }
+    
+    wheel.addEventListener('mousedown', handleStart);
+    document.addEventListener('mousemove', handleMove);
+    document.addEventListener('mouseup', handleEnd);
+    
+    wheel.addEventListener('touchstart', handleStart, { passive: false });
+    document.addEventListener('touchmove', handleMove, { passive: false });
+    document.addEventListener('touchend', handleEnd);
+}
+
+function setupAMPMWheel(wheelId, timeType) {
+    const wheel = document.getElementById(wheelId);
+    const content = wheel.querySelector('.ampm-wheel-content');
+    
+    // Set initial position and active state based on current period
+    const period = timeType === 'sleep' ? sleepPeriod : wakePeriod;
+    const initialPosition = period === 'AM' ? 40 : 0; // AM on top (40px offset), PM at center (0px)
+    content.style.transform = `translateY(${initialPosition}px)`;
+    content.style.transition = 'transform 0.3s ease';
+    
+    // Set initial active state
+    content.querySelectorAll('.ampm-wheel-item').forEach(item => {
+        item.classList.remove('active');
+        if (item.textContent === period) {
+            item.classList.add('active');
+        }
+    });
+    
+    wheel.addEventListener('click', () => {
+        if (timeType === 'sleep') {
+            sleepPeriod = sleepPeriod === 'AM' ? 'PM' : 'AM';
+            updateSleepTimeDisplay();
+        } else {
+            wakePeriod = wakePeriod === 'AM' ? 'PM' : 'AM';
+        }
+        
+        const newPeriod = timeType === 'sleep' ? sleepPeriod : wakePeriod;
+        const position = newPeriod === 'AM' ? 40 : 0;
+        content.style.transform = `translateY(${position}px)`;
+        
+        // Update active class
+        content.querySelectorAll('.ampm-wheel-item').forEach(item => {
+            item.classList.remove('active');
+            if (item.textContent === newPeriod) {
+                item.classList.add('active');
+            }
+        });
+        
+        // Update the display
+        if (timeType === 'wake') {
+            updateWakeTimeDisplay();
+        }
+    });
+}
+
+function updateActiveTimeItem(wheelId, timeType, field) {
+    const wheel = document.getElementById(wheelId);
+    const content = wheel.querySelector('.time-wheel-content');
+    const items = content.querySelectorAll('.time-wheel-item');
+    const transform = content.style.transform;
+    const currentTransform = transform ? parseInt(transform.match(/-?\d+/)[0]) : 0;
+    
+    // Calculate which item is in the center
+    const centerIndex = Math.round((40 - currentTransform) / 40);
+    
+    // Make sure we have a valid index
+    if (centerIndex >= 0 && centerIndex < items.length) {
+        const activeItem = items[centerIndex];
+        
+        if (activeItem) {
+            // Remove active class from all items
+            items.forEach(item => item.classList.remove('active'));
+            activeItem.classList.add('active');
+            
+            // Update the time value
+            const value = parseInt(activeItem.dataset.value);
+            if (timeType === 'sleep') {
+                if (field === 'hour') {
+                    sleepHour = value;
+                } else {
+                    sleepMinute = value;
+                }
+                updateSleepTimeDisplay();
+            } else {
+                if (field === 'hour') {
+                    wakeHour = value;
+                } else {
+                    wakeMinute = value;
+                }
+                updateWakeTimeDisplay();
+            }
+        }
+    }
+}
+
+function updateSleepTimeDisplay() {
+    const displayHour = sleepHour.toString().padStart(2, '0');
+    const displayMinute = sleepMinute.toString().padStart(2, '0');
+    
+    document.getElementById('sleep-time').textContent = `${displayHour}:${displayMinute}`;
+    document.getElementById('sleep-period').textContent = sleepPeriod;
+}
+
+function updateWakeTimeDisplay() {
+    const displayHour = wakeHour.toString().padStart(2, '0');
+    const displayMinute = wakeMinute.toString().padStart(2, '0');
+    
+    document.getElementById('wake-time').textContent = `${displayHour}:${displayMinute}`;
+    document.getElementById('wake-period').textContent = wakePeriod;
+}
+
+function setupComplete() {
+    // Convert to metric for calculation
+    let weightInKg = weightUnit === 'kg' ? weight : lbsToKg(weight);
+    let heightInCm = heightUnit === 'cm' ? height : ftToCm(height);
+    
+    // Activity multiplier
+    const activityMultipliers = {
+        'low': 1.0,
+        'moderate': 1.2,
+        'high': 1.4
+    };
+    
+    // Calculate daily water intake with activity factor
+    const baseIntake = (weightInKg * 0.033) + (heightInCm * 0.003);
+    const dailyIntakeCalc = (baseIntake * activityMultipliers[activityLevel]).toFixed(1);
+    
+    // Set daily goal amount (will be displayed after DOM is ready)
+    dailyGoalAmount = parseFloat(dailyIntakeCalc) * 1000; // Convert to ml
+    
+    // Mark setup as complete
+    currentStep = 6;
+    
+    // Save to localStorage
+    saveToLocalStorage();
+    
+    // Show complete step first
+    showStep(6);
+    
+    // Set content after DOM is ready
+    setTimeout(() => {
+        const dailyGoalElement = document.getElementById('daily-goal');
+        if (dailyGoalElement) {
+            dailyGoalElement.textContent = `${dailyIntakeCalc}L`;
+        }
+        
+        // Initialize progress
+        updateProgress();
+    }, 100);
+}
+
+function startTracking() {
+    const goalText = document.getElementById('daily-goal').textContent;
+    alert(`Great! Your daily water goal is ${goalText}. Start tracking your water intake!`);
+}
+
+// Dashboard Functions
+let currentTab = 'home';
+let dailyIntake = 0;
+let dailyGoalAmount = 2500; // in ml
+
+function switchDashboardTab(tabName) {
+    // Update tab buttons
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('active');
+    });
+    event.target.closest('.tab-btn').classList.add('active');
+    
+    // Update tab content
+    document.querySelectorAll('.tab-content').forEach(content => {
+        content.classList.remove('active');
+    });
+    document.getElementById(`tab-${tabName}`).classList.add('active');
+    
+    currentTab = tabName;
+    
+    // Initialize content based on tab
+    if (tabName === 'settings') {
+        initializeSettings();
+    } else if (tabName === 'history') {
+        // Initialize chart after a short delay to ensure DOM is ready
+        setTimeout(() => {
+            if (!document.querySelector("#weeklyChart .apexcharts-canvas")) {
+                initWeeklyChart();
+            }
+        }, 100);
+    }
+}
+
+function addWaterIntake(amount) {
+    dailyIntake += amount;
+    updateProgress();
+}
+
+function updateProgress() {
+    const percentage = Math.min((dailyIntake / dailyGoalAmount) * 100, 100);
+    const glassesConsumed = Math.floor(dailyIntake / 250);
+    const glassesLeft = Math.max(0, Math.ceil((dailyGoalAmount - dailyIntake) / 250));
+    
+    // Update progress circle (SVG)
+    const progressBar = document.getElementById('progress-circle');
+    const circumference = 2 * Math.PI * 144; // r=144
+    const offset = circumference - (percentage / 100) * circumference;
+    
+    if (progressBar) {
+        progressBar.style.strokeDashoffset = offset;
+        
+        // Show/hide the thumb marker based on progress
+        if (percentage > 0) {
+            progressBar.style.markerEnd = 'url(#thumb-marker)';
+        } else {
+            progressBar.style.markerEnd = 'none';
+        }
+    }
+    
+    // Update bottle fill
+    const bottleFill = document.getElementById('bottle-fill');
+    if (bottleFill) {
+        bottleFill.style.height = `${percentage}%`;
+    }
+    
+    // Update progress text
+    const progressPercentage = document.getElementById('progress-percentage');
+    const currentAmount = document.getElementById('current-amount');
+    if (progressPercentage) progressPercentage.textContent = `${Math.round(percentage)}%`;
+    if (currentAmount) currentAmount.textContent = `${dailyIntake}ml / ${dailyGoalAmount}ml`;
+    
+    // Update stats
+    const glassesConsumedEl = document.getElementById('glasses-consumed');
+    const glassesLeftEl = document.getElementById('glasses-left');
+    const lastDrinkEl = document.getElementById('last-drink');
+    
+    if (glassesConsumedEl) glassesConsumedEl.textContent = glassesConsumed;
+    if (glassesLeftEl) glassesLeftEl.textContent = glassesLeft;
+    if (lastDrinkEl && dailyIntake > 0) {
+        const now = new Date();
+        const timeString = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        lastDrinkEl.textContent = timeString;
+    }
+    
+    // Save to localStorage
+    saveToLocalStorage();
+}
+
+function initializeSettings() {
+    // Populate settings with current values
+    document.getElementById('settings-weight').value = weight;
+    document.getElementById('settings-weight-unit').value = weightUnit;
+    document.getElementById('settings-height').value = height;
+    document.getElementById('settings-height-unit').value = heightUnit;
+    document.getElementById('settings-activity').value = activityLevel;
+    
+    // Convert time to 24-hour format for input
+    const sleepTimeFormatted = convertTo24Hour(sleepHour, sleepMinute, sleepPeriod);
+    const wakeTimeFormatted = convertTo24Hour(wakeHour, wakeMinute, wakePeriod);
+    
+    document.getElementById('settings-sleep-time').value = sleepTimeFormatted;
+    document.getElementById('settings-wake-time').value = wakeTimeFormatted;
+}
+
+function convertTo24Hour(hour, minute, period) {
+    let hour24 = hour;
+    if (period === 'PM' && hour !== 12) {
+        hour24 = hour + 12;
+    } else if (period === 'AM' && hour === 12) {
+        hour24 = 0;
+    }
+    
+    return `${hour24.toString().padStart(2, '0')}:${minute.toString().padStart(2, '0')}`;
+}
+
+function convertTo12Hour(timeString) {
+    const [hour24, minute] = timeString.split(':').map(Number);
+    let hour12 = hour24;
+    let period = 'AM';
+    
+    if (hour24 === 0) {
+        hour12 = 12;
+    } else if (hour24 > 12) {
+        hour12 = hour24 - 12;
+        period = 'PM';
+    } else if (hour24 === 12) {
+        period = 'PM';
+    }
+    
+    return { hour: hour12, minute, period };
+}
+
+function saveSettings() {
+    // Update global variables
+    weight = parseFloat(document.getElementById('settings-weight').value);
+    weightUnit = document.getElementById('settings-weight-unit').value;
+    height = parseFloat(document.getElementById('settings-height').value);
+    heightUnit = document.getElementById('settings-height-unit').value;
+    activityLevel = document.getElementById('settings-activity').value;
+    
+    // Update time settings
+    const sleepTime = convertTo12Hour(document.getElementById('settings-sleep-time').value);
+    const wakeTime = convertTo12Hour(document.getElementById('settings-wake-time').value);
+    
+    sleepHour = sleepTime.hour;
+    sleepMinute = sleepTime.minute;
+    sleepPeriod = sleepTime.period;
+    
+    wakeHour = wakeTime.hour;
+    wakeMinute = wakeTime.minute;
+    wakePeriod = wakeTime.period;
+    
+    // Recalculate daily goal
+    recalculateDailyGoal();
+    
+    // Show success message
+    alert('Settings saved successfully!');
+    
+    // Switch back to home tab
+    switchDashboardTab('home');
+    document.querySelector('.tab-btn').click();
+}
+
+function recalculateDailyGoal() {
+    // Convert to metric for calculation
+    let weightInKg = weightUnit === 'kg' ? weight : lbsToKg(weight);
+    let heightInCm = heightUnit === 'cm' ? height : ftToCm(height);
+    
+    // Activity multiplier
+    const activityMultipliers = {
+        'low': 1.0,
+        'moderate': 1.2,
+        'high': 1.4
+    };
+    
+    // Calculate daily water intake with activity factor
+    const baseIntake = (weightInKg * 0.033) + (heightInCm * 0.003);
+    const dailyIntake = (baseIntake * activityMultipliers[activityLevel]).toFixed(1);
+    
+    dailyGoalAmount = parseFloat(dailyIntake) * 1000; // Convert to ml
+    document.getElementById('daily-goal').textContent = `${dailyIntake}L`;
+    
+    // Update progress
+    updateProgress();
+}
+
+// Initialize Weekly Chart
+function initWeeklyChart() {
+    // Check if light mode is active
+    const isLightMode = document.body.classList.contains('light');
+    const textColor = isLightMode ? 'rgba(0, 0, 0, 0.7)' : 'rgba(255, 255, 255, 0.7)';
+    const gridColor = isLightMode ? 'rgba(0, 0, 0, 0.1)' : 'rgba(255, 255, 255, 0.1)';
+    const themeMode = isLightMode ? 'light' : 'dark';
+
+    const options = {
+        series: [{
+            name: 'Water Intake',
+            data: [2.1, 2.4, 1.9, 2.5, 1.5, 2.3, 2.0]
+        }],
+        chart: {
+            type: 'bar',
+            height: 200,
+            background: 'transparent',
+            toolbar: {
+                show: false
+            }
+        },
+        plotOptions: {
+            bar: {
+                borderRadius: 8,
+                columnWidth: '60%',
+                colors: {
+                    ranges: [{
+                        from: 0,
+                        to: 2.0,
+                        color: '#EF5350'
+                    }, {
+                        from: 2.01,
+                        to: 2.4,
+                        color: '#29B6F6'
+                    }, {
+                        from: 2.41,
+                        to: 3.0,
+                        color: '#66BB6A'
+                    }]
+                }
+            }
+        },
+        dataLabels: {
+            enabled: false
+        },
+        xaxis: {
+            categories: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+            labels: {
+                style: {
+                    colors: textColor,
+                    fontSize: '12px'
+                }
+            },
+            axisBorder: {
+                show: false
+            },
+            axisTicks: {
+                show: false
+            }
+        },
+        yaxis: {
+            labels: {
+                style: {
+                    colors: textColor,
+                    fontSize: '12px'
+                },
+                formatter: function (value) {
+                    return value.toFixed(1) + 'L'
+                }
+            }
+        },
+        annotations: {
+            yaxis: [{
+                y: 2.5,
+                borderColor: '#FFDC51',
+                borderWidth: 2,
+                strokeDashArray: 5,
+                label: {
+                    text: 'Goal: 2.5L',
+                    style: {
+                        color: '#000',
+                        background: '#FFDC51',
+                        fontSize: '10px'
+                    },
+                    position: 'left'
+                }
+            }]
+        },
+        grid: {
+            borderColor: gridColor,
+            strokeDashArray: 3
+        },
+        theme: {
+            mode: themeMode
+        },
+        tooltip: {
+            theme: themeMode,
+            y: {
+                formatter: function (value) {
+                    return value.toFixed(1) + 'L'
+                }
+            }
+        }
+    };
+
+    const chart = new ApexCharts(document.querySelector("#weeklyChart"), options);
+    chart.render();
+}
+
+// LocalStorage Functions
+function saveToLocalStorage() {
+    const data = {
+        currentStep,
+        weight,
+        height,
+        weightUnit,
+        heightUnit,
+        activityLevel,
+        sleepHour,
+        sleepMinute,
+        sleepPeriod,
+        wakeHour,
+        wakeMinute,
+        wakePeriod,
+        dailyIntake,
+        dailyGoalAmount,
+        lastSaved: new Date().toDateString()
+    };
+    localStorage.setItem('waterTracker', JSON.stringify(data));
+}
+
+function loadFromLocalStorage() {
+    const saved = localStorage.getItem('waterTracker');
+    if (saved) {
+        const data = JSON.parse(saved);
+        
+        // Check if data is from today, reset intake if new day
+        const today = new Date().toDateString();
+        if (data.lastSaved !== today) {
+            data.dailyIntake = 0;
+            data.lastSaved = today;
+        }
+        
+        // Load all data
+        currentStep = data.currentStep || 0;
+        weight = data.weight || 70;
+        height = data.height || 170;
+        weightUnit = data.weightUnit || 'kg';
+        heightUnit = data.heightUnit || 'cm';
+        activityLevel = data.activityLevel || 'moderate';
+        sleepHour = data.sleepHour || 10;
+        sleepMinute = data.sleepMinute || 0;
+        sleepPeriod = data.sleepPeriod || 'PM';
+        wakeHour = data.wakeHour || 7;
+        wakeMinute = data.wakeMinute || 0;
+        wakePeriod = data.wakePeriod || 'AM';
+        dailyIntake = data.dailyIntake || 0;
+        dailyGoalAmount = data.dailyGoalAmount || 2500;
+        
+        // Update displays if dashboard is loaded
+        setTimeout(() => {
+            updateProgress();
+        }, 100);
+    }
+}
+
+// Override the existing nextStep and prevStep functions to save data
+const originalNextStep = nextStep;
+const originalPrevStep = prevStep;
+
+function nextStep() {
+    if (currentStep < steps.length - 1) {
+        showStep(currentStep + 1);
+    }
+}
+
+function prevStep() {
+    if (currentStep > 0) {
+        showStep(currentStep - 1);
+    }
+}
+</script>
+
+
+</div>
+
+<div class="bottom-nav">
+    <a href="home.html" class="nav-item">
+        <i class="fas fa-home"></i>
+        <span>Home</span>
+    </a>
+
+    <a href="listing.html" class="nav-item">
+        <i class="fa-solid fa-list"></i>
+        <span>Listing</span>
+    </a>
+
+    <a href="index.html" class="nav-item active">
+        <i class="fas fa-walking"></i>
+        <span>Walk</span>
+    </a>
+   
+    <a href="deals.html" class="nav-item">
+        <i class="fa-solid fa-fire"></i>
+        <span>Deals</span>
+    </a>
+   
+    <a href="wallet.html" class="nav-item">
+        <i class="fas fa-wallet"></i>
+        <span>Wallet</span>
+    </a>
+
+</div>
+
+</div>
+
+    <script>
+
+    function handleLogout() {
+        localStorage.removeItem('isWalking');
+        localStorage.removeItem('stepCount');
+        localStorage.clear();
+
+        window.location.href = 'https://projectlbt.visulz.com/logout';
+    }
+
+
+        $(document).ready(function () {
+
+            $('#rewardCarousel').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: false,
+                autoplay: true,
+                autoplayTimeout: 4000,
+                smartSpeed:2000,
+                responsive: {
+                    0: {
+                        items: 1.7
+                    },
+                    600: {
+                        items: 1.7
+                    },
+                    1000: {
+                        items: 1.7
+                    }
+                }
+            });
+
+
+            $('#dailyRewards').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: true,
+                autoplayTimeout: 4000,
+                smartSpeed:2000,
+                responsive: {
+                    0: {
+                        items: 2.4
+                    },
+                    600: {
+                        items: 2.4
+                    },
+                    1000: {
+                        items: 2.4
+                    }
+                }
+            });
+
+            $('#dailyRewards2').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: true,
+                autoplayTimeout: 4000,
+                smartSpeed:2000,
+                responsive: {
+                    0: {
+                        items: 2.4
+                    },
+                    600: {
+                        items: 2.4
+                    },
+                    1000: {
+                        items: 2.4
+                    }
+                }
+            });
+
+
+            $('#offerCarousel').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: false,
+                autoplayTimeout: 4000,
+                smartSpeed:2000,
+                responsive: {
+                    0: {
+                        items: 1.1
+                    },
+                    600: {
+                        items: 1.1
+                    },
+                    1000: {
+                        items: 1.1
+                    }
+                }
+            });
+
+
+            $('#offerCarousel2').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: false,
+                autoplayTimeout: 4000,
+                smartSpeed:2000,
+                responsive: {
+                    0: {
+                        items: 1.1
+                    },
+                    600: {
+                        items: 1.1
+                    },
+                    1000: {
+                        items: 1.1
+                    }
+                }
+            });
+
+            
+            $('#offerCarousel3').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: false,
+                autoplayTimeout: 4000,
+                smartSpeed:2000,
+                responsive: {
+                    0: {
+                        items: 1.1
+                    },
+                    600: {
+                        items: 1.1
+                    },
+                    1000: {
+                        items: 1.1
+                    }
+                }
+            });
+
+            const $servicesList = $("#servicesList");
+
+            // Initialize carousel
+            $servicesList.owlCarousel({
+            loop: true,
+            margin: 15,
+            autoplay: true,
+            autoplayTimeout: 2000,
+            autoplayHoverPause: true,
+            responsive: {
+                0: { items: 4.2 },
+                600: { items: 4.2 },
+                1000: { items: 4.2 }
+            }
+            });
+
+            // Grid toggle
+            $('#gridSwitch').on('click', function () {
+            const wrapper = $('#servicesListWrapper');
+
+            if (wrapper.hasClass('grid-view')) {
+                // Switch to carousel
+                wrapper.removeClass('grid-view');
+                $servicesList.owlCarousel(); // Re-init if needed
+                $servicesList.trigger('refresh.owl.carousel');
+                $(this).removeClass('fa-list').addClass('fa-grid-2');
+            } else {
+                // Switch to grid
+                $servicesList.trigger('destroy.owl.carousel');
+                wrapper.addClass('grid-view');
+                $(this).removeClass('fa-grid-2').addClass('fa-list');
+            }
+            });
+        });
+
+
+        // function cycleWalkingBackground() {
+        //     const animationEl = document.querySelector('.walkingAnimation');
+        //     const classes = ['desert', 'forest', 'rain'];
+        //     let currentIndex = 0;
+
+        //     setInterval(() => {
+        //         animationEl.classList.remove(classes[currentIndex]);
+        //         currentIndex = (currentIndex + 1) % classes.length;
+        //         animationEl.classList.add(classes[currentIndex]);
+        //     }, 5000); 
+        // }
+
+
+
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.querySelector('.walkingAnimation.rain.animate');
+            const numberOfDrops = 100;
+
+            if (container) {
+                for (let i = 0; i < numberOfDrops; i++) {
+                const drop = document.createElement('div');
+                drop.classList.add('raindrop');
+                drop.style.left = Math.random() * 100 + "%";
+                drop.style.animationDuration = (Math.random() * 0.5 + 0.5) + "s";
+                drop.style.animationDelay = Math.random() * 2 + "s";
+                container.appendChild(drop);
+                }
+            }
+        });
+
+        // App State Management
+        let appState = {
+            currentScreen: 'splash-screen',
+            user: {
+                name: 'John Doe',
+                email: 'john.doe@example.com',
+                lbtBalance: 154.2,
+                littiesBalance: 2340,
+                totalSteps: 87450,
+                todaySteps: 8750,
+                level: 5,
+                referralCode: 'JOHN2024',
+                totalReferrals: 12,
+                activeReferrals: 8
+            },
+            walking: {
+                isActive: false,
+                startTime: null,
+                currentSteps: 0,
+                currentLBT: 0,
+                currentLitties: 0,
+                peopleMet: 0
+            },
+            notifications: []
+        };
+
+        // Initialize App
+        function initApp() {
+            // Load saved state from localStorage
+            const savedState = localStorage.getItem('liberte-app-state');
+            if (savedState) {
+                appState = { ...appState, ...JSON.parse(savedState) };
+            }
+
+            // Show splash screen for 3 seconds
+            // setTimeout(() => {
+            //     showScreen('onboarding-screen');
+            // }, 3000);
+
+            // Update UI with current state
+            // updateUI();
+        }
+
+        // Save state to localStorage
+        function saveState() {
+            localStorage.setItem('liberte-app-state', JSON.stringify(appState));
+        }
+
+        // Screen Navigation
+        // function showScreen(screenId) {
+        //     // Hide all screens
+        //     document.querySelectorAll('.screen').forEach(screen => {
+        //         screen.classList.add('hidden');
+        //     });
+
+        //     // Show target screen
+        //     document.getElementById(screenId).classList.remove('hidden');
+        //     appState.currentScreen = screenId;
+
+        //     // Update navigation active state
+        //     updateNavigation(screenId);
+            
+        //     // Save state
+        //     saveState();
+        // }
+
+        // Update Navigation Active State
+        function updateNavigation(screenId) {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Map screen IDs to navigation items
+            const screenNavMap = {
+                'dashboard-screen': 0,
+                'walk-screen': 1,
+                'refer-screen': 2,
+                'community-screen': 3,
+                'safety-screen': 4,
+                'wallet-screen': 5,
+                'profile-screen': 6
+            };
+
+            const navIndex = screenNavMap[screenId];
+            if (navIndex !== undefined) {
+                document.querySelectorAll('.nav-item')[navIndex].classList.add('active');
+            }
+        }
+
+        // Login Function
+        function login() {
+            showNotification('Welcome back, John! 🎉', 'success');
+            // showScreen('dashboard-screen');
+        }
+
+ 
+
+
+        // Walking Functions
+        function toggleWalking() {
+            const walkToggle = document.getElementById('walk-toggle');
+            const walkingIcon = document.getElementById('walking-icon');
+            const animationContainer = document.getElementById('animationContainer');
+            const walkingGif = document.querySelector('.walkingAnimation');
+            const walkScreen = document.getElementById('walk-screen');
+            const causeList = document.getElementById('causeList');
+            const dynamicName = document.getElementById('dynamicName');
+
+            // Fix corrupted state
+            if (typeof appState.walking.isActive !== 'boolean') {
+                appState.walking.isActive = false;
+            }
+
+            const selectedCause = causeList.value;
+
+            // Check if valid cause is selected
+            if (!appState.walking.isActive && selectedCause === "1") {
+                showNotification("Please select a cause before you start walking! 🌍", "error");
+                return;
+            }
+
+            if (!appState.walking.isActive) {
+                // START WALKING
+
+                // cycleWalkingBackground();
+
+                appState.walking.isActive = true;
+                appState.walking.startTime = Date.now();
+
+                walkToggle.innerHTML = '<i class="fas fa-pause"></i> Pause Walking';
+                walkToggle.style.background = 'rgb(239 68 68)';
+                walkToggle.style.color = '#fff';
+                walkToggle.style.border = '2px solid rgba(239, 68, 68, 0.3)';
+
+                walkingIcon.classList.add('hidden');
+                animationContainer.classList.remove('hidden');
+                walkingGif.classList.add('animate');
+                walkScreen.classList.add('noBg');
+
+                // Disable cause selection while walking
+                causeList.classList.add('cause-locked');
+
+                // Update #dynamicName
+                const selectedText = causeList.options[causeList.selectedIndex].textContent.trim();
+                dynamicName.textContent = selectedText.includes('🌱') ? "EcoCoins" :
+                                        selectedText.includes('💧') ? "AquaDrops" :
+                                        selectedText.includes('🌾') ? "GrainCoins" : "Littes";
+
+                startStepSimulation();
+                showNotification("Walking started! Earn tokens with every step! 👟", "success");
+            } else {
+                // STOP WALKING
+                appState.walking.isActive = false;
+
+                walkToggle.innerHTML = '<i class="fas fa-play"></i> Start Walking';
+                walkToggle.style.background = 'var(--secondary-dark)';
+                walkToggle.style.color = 'white';
+                walkToggle.style.border = '2px solid rgba(255,255,255,0.3)';
+
+                walkingIcon.classList.remove('hidden');
+                animationContainer.classList.add('hidden');
+                walkingGif.classList.remove('animate');
+                walkScreen.classList.remove('noBg');
+
+                // Enable cause selection when walking is paused
+                causeList.disabled = false;
+
+                stopStepSimulation();
+                showNotification("Walking paused. Great job! 💪", "warning");
+            }
+
+            saveState();
+        }
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const causeList = document.getElementById('causeList');
+
+            causeList.addEventListener('mousedown', (e) => {
+                if (causeList.classList.contains('cause-locked') && appState.walking.isActive) {
+                    e.preventDefault();
+                    showNotification("Pause walking to change the cause! ⏸️", "warning");
+                }
+            });
+        });
+
+
+  
+
+        let stepInterval;
+
+        function startStepSimulation() {
+            stepInterval = setInterval(() => {
+                if (appState.walking.isActive) {
+                    // Simulate steps (1-5 steps per second)
+                    const newSteps = Math.floor(Math.random() * 5) + 1;
+                    appState.walking.currentSteps += newSteps;
+                    appState.user.todaySteps += newSteps;
+                    
+                    // Calculate LBT (100 steps = 1 LBT)
+                    const newLBT = newSteps / 100;
+                    appState.walking.currentLBT += newLBT;
+                    appState.user.lbtBalance += newLBT;
+                    
+                    // Random proximity bonus (5% chance)
+                    if (Math.random() < 0.05) {
+                        appState.walking.currentLitties += 5;
+                        appState.user.littiesBalance += 5;
+                        appState.walking.peopleMet += 1;
+                        showNotification('You met someone nearby! +5 Litties! 👋', 'success');
+                        updateNearbyUsers();
+                    }
+                    
+                    // Update UI
+                    // updateWalkingStats();
+                    // updateDashboardStats();
+                }
+            }, 1000);
+        }
+
+        function stopStepSimulation() {
+            if (stepInterval) {
+                clearInterval(stepInterval);
+            }
+        }
+
+        // function updateWalkingStats() {
+        //     document.getElementById('current-steps').textContent = Math.floor(appState.walking.currentSteps);
+        //     document.getElementById('current-litties').textContent = Math.floor(appState.walking.currentLitties);
+        //     document.getElementById('people-met').textContent = appState.walking.peopleMet;
+        // }
+
+        // function updateDashboardStats() {
+        //     document.getElementById('lbt-balance').textContent = appState.user.lbtBalance.toFixed(1);
+        //     document.getElementById('litties-balance').textContent = appState.user.littiesBalance.toLocaleString();
+            
+        //     // Update steps in dashboard
+        //     const dashboardSteps = document.querySelector('#dashboard-screen #current-steps');
+        //     if (dashboardSteps) {
+        //         dashboardSteps.textContent = appState.user.todaySteps.toLocaleString();
+        //     }
+        // }
+
+        function updateNearbyUsers() {
+            const nearbyUsers = document.getElementById('nearby-users');
+            const users = [
+                'Sarah Al-Zahra', 'Ahmed Hassan', 'Fatima Al-Rashid', 
+                'Omar Khalil', 'Lisa Chen', 'Mike Rodriguez'
+            ];
+            
+            const randomUser = users[Math.floor(Math.random() * users.length)];
+            const distance = Math.floor(Math.random() * 50) + 10;
+            
+            nearbyUsers.innerHTML = `
+                <div class="list-item">
+                    <div class="list-icon bg-primary text-white">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="font-semibold">${randomUser}</div>
+                        <div class="text-sm text-white">${distance}m away • Walking</div>
+                    </div>
+                    <div class="badge badge-success">Nearby</div>
+                </div>
+            `;
+        }
+
+        // Referral Functions
+        function shareToWhatsApp() {
+            const message = `Hey! I'm earning rewards just by walking with Project Liberté! Join me using my code: ${appState.user.referralCode} 🚶‍♂️💰`;
+            const url = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            showNotification('WhatsApp share opened! 📱', 'success');
+        }
+
+        function shareToTwitter() {
+            const message = `I'm earning crypto rewards just by walking with @ProjectLiberte! Join the movement: ${appState.user.referralCode} #WalkToEarn #Crypto #Fitness`;
+            const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            showNotification('Twitter share opened! 🐦', 'success');
+        }
+
+        function shareToInstagram() {
+            showNotification('Copy your referral code and share on Instagram Stories! 📸', 'info');
+            copyReferralCode();
+        }
+
+        function shareToFacebook() {
+            const message = `I'm earning rewards by walking with Project Liberté! Join me: ${appState.user.referralCode}`;
+            const url = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}&quote=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            showNotification('Facebook share opened! 👥', 'success');
+        }
+
+        function shareToLinkedIn() {
+            const message = `Earning cryptocurrency rewards through daily walking with Project Liberté. Join the future of fitness: ${appState.user.referralCode}`;
+            const url = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}&summary=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            showNotification('LinkedIn share opened! 💼', 'success');
+        }
+
+        function copyReferralCode() {
+            navigator.clipboard.writeText(appState.user.referralCode).then(() => {
+                showNotification('Referral code copied to clipboard! 📋', 'success');
+            }).catch(() => {
+                showNotification('Failed to copy code. Please copy manually.', 'error');
+            });
+        }
+
+        // Safety Functions
+        function showReportModal(type) {
+            const modal = document.createElement('div');
+            modal.className = 'modal-overlay';
+            modal.innerHTML = `
+                <div class="modal">
+                    <h3 class="font-semibold mb-4">Report ${type.charAt(0).toUpperCase() + type.slice(1)} Issue</h3>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-input" rows="3" placeholder="Describe the issue..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Location</label>
+                        <input type="text" class="form-input" placeholder="Current location" value="Marina Walk, Abu Dhabi">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Upload Media</label>
+                        <input type="file" class="form-input">
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button class="btn btn-outline flex-1" onclick="closeModal()">Cancel</button>
+                        <button class="btn btn-accent flex-1" onclick="submitReport('${type}')">Submit Report</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function submitReport(type) {
+            showNotification(`${type.charAt(0).toUpperCase() + type.slice(1)} report submitted! +10 Litties earned! 🛡️`, 'success');
+            appState.user.littiesBalance += 10;
+            // updateDashboardStats();
+            closeModal();
+        }
+
+        function triggerSOS() {
+            showNotification('SOS Alert Sent! Nearby walkers and authorities have been notified! 🚨', 'error');
+        }
+
+        function closeModal() {
+            const modal = document.querySelector('.modal-overlay');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // Notification System
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            
+            if (type === 'error') {
+                notification.style.background = 'var(--error)';
+            } else if (type === 'warning') {
+                notification.style.background = 'var(--warning)';
+            } else if (type === 'info') {
+                notification.style.background = 'var(--primary)';
+            }
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // UI Update Functions
+        // function updateUI() {
+        //     // updateDashboardStats();
+        //     updateWalkingStats();
+        // }
+
+        // Placeholder Functions
+        function showNotifications() {
+            showNotification('Notifications feature coming soon! 🔔', 'info');
+        }
+
+
+
+       
+
+        function toggleMapLayer(layer) {
+            showNotification(`${layer.charAt(0).toUpperCase() + layer.slice(1)} layer toggled! 📍`, 'info');
+        }
+
+        function manageSafetyNetwork() {
+            showNotification('Safety network management coming soon! 🛡️', 'info');
+        }
+
+        function showEmergencyContacts() {
+            showNotification('Emergency contacts: Police: 999, Ambulance: 998 📞', 'info');
+        }
+
+        function showTransactionHistory() {
+            showNotification('Full transaction history coming soon! 📊', 'info');
+        }
+
+        function editProfile() {
+            showNotification('Profile editing coming soon! ✏️', 'info');
+        }
+
+        function shareProfile() {
+            showNotification('Profile sharing coming soon! 🔗', 'info');
+        }
+
+        function viewBadges() {
+            showNotification('Badge collection coming soon! 🏆', 'info');
+        }
+
+        function exportData() {
+            showNotification('Data export coming soon! 📁', 'info');
+        }
+
+        // Initialize app when page loads
+        document.addEventListener('DOMContentLoaded', initApp);
+
+        // Handle back button
+        window.addEventListener('popstate', (event) => {
+            if (event.state && event.state.screen) {
+                // showScreen(event.state.screen);
+            }
+        });
+
+        // Add some interactive animations
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('btn')) {
+                e.target.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    e.target.style.transform = '';
+                }, 150);
+            }
+        });
+
+        // Simulate some background activity
+        setInterval(() => {
+            if (Math.random() < 0.1) { // 10% chance every 5 seconds
+                const activities = [
+                    'New user joined your referral network! 🎉',
+                    'Safety report verified! +10 Litties earned! ✅',
+                    'Daily challenge progress updated! 📈',
+                    'Community milestone reached! 🏆'
+                ];
+                const activity = activities[Math.floor(Math.random() * activities.length)];
+                showNotification(activity, 'info');
+            }
+        }, 5000);
+    </script>
+<script>
+    $(document).ready(function () {
+        const basePath = 'https://projectlbt.visulz.com/'; // e.g., https://projectlbt.visulz.com/
+        const currentUrl = window.location.href;
+
+        $('.nav-item').each(function () {
+            const link = $(this).attr('href');
+
+            // For Home: match basePath or basePath + 'dashboard'
+            if ((currentUrl === basePath || currentUrl === basePath + 'dashboard' || currentUrl === basePath + 'dashboard/') && link === basePath + 'dashboard') {
+                $('.nav-item').removeClass('active');
+                $(this).addClass('active');
+            }
+            // For other links like walk, refer, etc.
+            else if (currentUrl.startsWith(link) && link !== basePath + 'dashboard') {
+                $('.nav-item').removeClass('active');
+                $(this).addClass('active');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
+<!-- DEBUG-VIEW ENDED 5 APPPATH/Views/Web/includes/footer.php -->

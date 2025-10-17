@@ -1,0 +1,1826 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Liberté - Walk, Earn, Refer & Connect</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://kit-pro.fontawesome.com/releases/v6.7.2/css/pro.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/assets/owl.carousel.min.css" />
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/OwlCarousel2/2.3.4/owl.carousel.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css">
+    <!-- Add SweetAlert2 JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <link rel="stylesheet" href="./css/style.css">
+    <link rel="stylesheet" href="./css/walk.css">
+
+    <style>
+        .pt-4{
+            padding-top: 10px;
+        }
+    </style>
+
+    <script>
+        // Apply saved theme ASAP (before header loads)
+        (function () {
+          const isLight = localStorage.getItem('lightMode') === 'true';
+          document.querySelector('.app-container')?.classList.toggle('light', isLight);
+        })();
+        
+        $(function () {
+          $("#includedHeader").load("header.html", function () {
+            // After header is in the DOM, sync the toggle
+            const isLight = localStorage.getItem('lightMode') === 'true';
+            $('.app-container').toggleClass('light', isLight);
+            $('#modeSwitcher').prop('checked', isLight);
+        
+            // Delegated handler (works even if header is reloaded later)
+            $(document).off('change.modeSwitcher')
+              .on('change.modeSwitcher', '#modeSwitcher', function () {
+                const on = this.checked;
+                $('.app-container').toggleClass('light', on);
+                localStorage.setItem('lightMode', on ? 'true' : 'false');
+              });
+        
+            // User menu toggle (delegated)
+            $(document).off('click.userBtn')
+              .on('click.userBtn', '#user', function (e) {
+                e.stopPropagation();
+                $('#userMenu').toggleClass('active');
+              });
+        
+            // Close on outside click
+            $(document).off('click.userMenuClose')
+              .on('click.userMenuClose', function () {
+                $('#userMenu').removeClass('active');
+              });
+        
+            // Keep clicks inside menu from bubbling
+            $(document).off('click.userMenuInside')
+              .on('click.userMenuInside', '#userMenu', function (e) {
+                e.stopPropagation();
+              });
+          });
+        });
+    </script>
+
+</head>
+
+<body>
+    <div class="app-container">
+        <div id="dashboard-screen" class="screen">
+
+            <div id="wallet-screen" class="">
+                <div id="includedHeader"></div>
+
+
+                <div class="p-4">
+                    <!-- <div class="wallet-tabs" role="tablist" aria-label="Wallet Tabs">
+                        <button class="tab-btn active" data-tab="wallet" role="tab" aria-selected="true"
+                            aria-controls="panel-wallet">Wallet</button>
+                        <button class="tab-btn" data-tab="transactions" role="tab" aria-selected="false"
+                            aria-controls="panel-transactions">Impact Portfolio</button>
+                    </div> -->
+
+                    <div class="tab-panels">
+                        <!-- ===== Wallet Panel ===== -->
+                        <div id="panel-wallet" class="tab-panel active" role="tabpanel">
+                            <!-- Balance Overview -->
+                            <div class="portfolioCard mb-4">
+                                <div class="left">
+                                    <h5 class="mb-4">Available Balance</h5>
+                                    <div class="balance-label" style="font-size:12px">Available Balance</div>
+                                    <div class="balance-amount">6 Litties</div>
+                                    <div class="flex mt-2">
+                                        <div style="padding-right: 20px">
+                                            <div class="text-lg font-bold">3.1</div>
+                                            <div class="text-xs opacity-80">Km</div>
+                                        </div>
+                                        <div style="padding-right: 20px">
+                                            <div class="text-lg font-bold">247.76</div>
+                                            <div class="text-xs opacity-80">Calories</div>
+                                        </div>
+                                        <div style="padding-right: 20px">
+                                            <div class="text-lg font-bold">6194</div>
+                                            <div class="text-xs opacity-80">Steps</div>
+                                        </div>
+                                        
+                                    </div>
+                                </div>
+                                <div class="right text-end">
+                                    <a href="transactions.html">
+                                        <p class="text-sm" id="openTransactions"><img src="./img/c.png" alt="">
+                                            Transactions</p>
+                                    </a>
+                                    <button class="btn btn-ghost" type="button">Send</button>
+                                    <button class="btn btn-ghost" type="button" style="background: #003b4c !important;">Recieve</button>
+
+                                </div>
+                            </div>
+
+        
+                            <div class="readerToHit mb-8" id="challenges">
+            
+                                <div class="heading flex items-center justify-between">
+                                    <h5>Ongoing Challenges</h5>
+                                    <a href="challenges.html">View All</a>
+                                </div>
+                    
+                                <div id="servicesListWrapper" class="mt-2">
+                                    <div class="owl-carousel owl-theme" id="challengesCarousel">
+                                        <div class="stat-card singleEvent">
+                                            <img src="./img/1.jpg" alt="">
+                                            <div class="text">
+                                                <div class="joinedPeoples">
+                                                    <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                                    <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                                    <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                    
+                                                    <p>100+ Peoples Joined</p>
+                                                </div>
+                                                <p>Social Challenges</p>
+                                                <h6>Earn tokens together</h6>
+                    
+                                                <a href="movement-details.html">
+                                                    <button class="btn btn-primary" type="button">View Details</button>
+                                                </a>
+                    
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="stat-card singleEvent">
+                                            <img src="./img/2.jpg" alt="">
+                                            <div class="text">
+                                            <div class="joinedPeoples">
+                                                    <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                                    <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                                    <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                    
+                                                    <p>100+ Peoples Joined</p>
+                                                </div>
+                                            <p>Track Your Steps</p>
+                                            <h6>Stay motivated daily</h6>
+                                            <a href="movement-details.html">
+                                                    <button class="btn btn-primary" type="button">View Details</button>
+                                                </a>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="stat-card singleEvent">
+                                            <img src="./img/3.jpg" alt="">
+                                            <div class="text">
+                                            <div class="joinedPeoples">
+                                                    <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                                    <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                                    <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                    
+                                                    <p>100+ Peoples Joined</p>
+                                                </div>
+                                            <p>Safety First</p>
+                                            <h6>Walk in groups</h6>
+                                            <a href="movement-details.html">
+                                                    <button class="btn btn-primary" type="button">View Details</button>
+                                                </a>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="stat-card singleEvent">
+                                            <img src="./img/4.jpg" alt="">
+                                            <div class="text">
+                                            <div class="joinedPeoples">
+                                                    <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                                    <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                                    <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                    
+                                                    <p>100+ Peoples Joined</p>
+                                                </div>
+                                            <p>Eco-Friendly</p>
+                                            <h6>Walk for a cause</h6>
+                                            <a href="movement-details.html">
+                                                    <button class="btn btn-primary" type="button">View Details</button>
+                                                </a>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="stat-card singleEvent">
+                                            <img src="./img/5.jpg" alt="">
+                                            <div class="text">
+                                            <div class="joinedPeoples">
+                                                    <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                                    <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                                    <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                    
+                                                    <p>100+ Peoples Joined</p>
+                                                </div>
+                                            <p>Invite Friends</p>
+                                            <h6>Grow our community</h6>
+                                            <a href="movement-details.html">
+                                                    <button class="btn btn-primary" type="button">View Details</button>
+                                                </a>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="stat-card singleEvent">
+                                            <img src="./img/6.jpg" alt="">
+                                            <div class="text">
+                                            <div class="joinedPeoples">
+                                                    <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                                    <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                                                    <img src="https://images.unsplash.com/photo-1633332755192-727a05c4013d?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D" alt="">
+                    
+                                                    <p>100+ Peoples Joined</p>
+                                                </div>
+                                            <p>Fitness Together</p>
+                                            <h6>Join the movement!</h6>
+                                            <a href="movement-details.html">
+                                                    <button class="btn btn-primary" type="button">View Details</button>
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                    
+                            </div>
+
+                            <!-- <div id="servicesListWrapper" class="mt-4">
+                                <div class="offerItems">
+
+                                    <h3 class="font-semibold mb-3">Latest Arrivals</h3>
+
+                                    <div class="owl-carousel owl-theme" id="offerCarousel">
+                                        <div class="singleOffer">
+                                            <img src="./img/ad1.png" class="w-full" alt="">
+                                        </div>
+
+                                        <div class="singleOffer">
+                                            <img src="./img/ad2.png" class="w-full" alt="">
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div> -->
+
+
+                            <div class="leaderBoard mb-8">
+                                <h3 class="font-semibold mb-3">Leaderboard</h3>
+                              
+                                <!-- Tabs -->
+                                <div class="tabs">
+                                  <div role="tablist" aria-label="Leaderboard tabs" class="flex gap-2 border-b">
+                                    <button
+                                      role="tab"
+                                      id="tab-litties"
+                                      aria-controls="panel-litties"
+                                      aria-selected="true"
+                                      tabindex="0"
+                                      class="tab-btn btn btn-primary">
+                                      Litties
+                                    </button>
+                                    <button
+                                      role="tab"
+                                      id="tab-steps"
+                                      aria-controls="panel-steps"
+                                      aria-selected="false"
+                                      tabindex="-1"
+                                      class="tab-btn btn">
+                                      Total Steps
+                                    </button>
+                                    <button
+                                      role="tab"
+                                      id="tab-impact"
+                                      aria-controls="panel-impact"
+                                      aria-selected="false"
+                                      tabindex="-1"
+                                      class="tab-btn btn">
+                                      Global Impact
+                                    </button>
+                                  </div>
+                              
+                                  <!-- Panels -->
+                                  <div class="mt-4">
+                                    <!-- Litties -->
+                                    <div id="panel-litties" role="tabpanel" aria-labelledby="tab-litties">
+                                        <div class="overflow-x-auto rounded-2xl border">
+                                            <table class="min-w-full text-sm">
+                                              <thead class="bg-gray-50 text-gray-700">
+                                                <tr>
+                                                  <th class="text-left px-4 py-3">Rank</th>
+                                                  <th class="text-left px-4 py-3">User</th>
+                                                  <th class="text-left px-4 py-3">Country</th>
+                                                  <th class="text-right px-4 py-3">Litties</th>
+                                                </tr>
+                                              </thead>
+                                              <tbody class="divide-y">
+                                                <tr>
+                                                  <td class="px-4 py-3">1</td>
+                                                  <td class="px-4 py-3"><i class="fa fa-user"></i> Isabella Ferreira <span class="badge">You</span> </td>
+                                                  <td class="px-4 py-3">UAE</td>
+                                                  <td class="text-right px-4 py-3">1245 ₿</td>
+                                                </tr>
+                                                <tr>
+                                                  <td class="px-4 py-3">2</td>
+                                                  <td class="px-4 py-3"><i class="fa fa-user"></i> Rohan B.</td>
+                                                  <td class="px-4 py-3">India</td>
+                                                  <td class="text-right px-4 py-3">1198 ₿</td>
+                                                </tr>
+                                                <tr>
+                                                  <td class="px-4 py-3">3</td>
+                                                  <td class="px-4 py-3"><i class="fa fa-user"></i> Mia S.</td>
+                                                  <td class="px-4 py-3">Pakistan</td>
+                                                  <td class="text-right px-4 py-3">1011 ₿</td>
+                                                </tr>
+                                                <tr>
+                                                  <td class="px-4 py-3">4</td>
+                                                  <td class="px-4 py-3"><i class="fa fa-user"></i> Daniel W.</td>
+                                                  <td class="px-4 py-3">USA</td>
+                                                  <td class="text-right px-4 py-3">985 ₿</td>
+                                                </tr>
+                                                <tr>
+                                                  <td class="px-4 py-3">5</td>
+                                                  <td class="px-4 py-3"><i class="fa fa-user"></i> Sophia L.</td>
+                                                  <td class="px-4 py-3">Canada</td>
+                                                  <td class="text-right px-4 py-3">942 ₿</td>
+                                                </tr>
+                                                <tr>
+                                                  <td class="px-4 py-3">6</td>
+                                                  <td class="px-4 py-3"><i class="fa fa-user"></i> Ahmed R.</td>
+                                                  <td class="px-4 py-3">Egypt</td>
+                                                  <td class="text-right px-4 py-3">910 ₿</td>
+                                                </tr>
+                                                <tr>
+                                                  <td class="px-4 py-3">7</td>
+                                                  <td class="px-4 py-3"><i class="fa fa-user"></i> Elena G.</td>
+                                                  <td class="px-4 py-3">Spain</td>
+                                                  <td class="text-right px-4 py-3">880 ₿</td>
+                                                </tr>
+                                                <tr>
+                                                  <td class="px-4 py-3">8</td>
+                                                  <td class="px-4 py-3"><i class="fa fa-user"></i> Kenji T.</td>
+                                                  <td class="px-4 py-3">Japan</td>
+                                                  <td class="text-right px-4 py-3">860 ₿</td>
+                                                </tr>
+                                                <tr>
+                                                  <td class="px-4 py-3">9</td>
+                                                  <td class="px-4 py-3"><i class="fa fa-user"></i> Maria P.</td>
+                                                  <td class="px-4 py-3">Brazil</td>
+                                                  <td class="text-right px-4 py-3">835 ₿</td>
+                                                </tr>
+                                                <tr>
+                                                  <td class="px-4 py-3">10</td>
+                                                  <td class="px-4 py-3"><i class="fa fa-user"></i> Liam O.</td>
+                                                  <td class="px-4 py-3">Ireland</td>
+                                                  <td class="text-right px-4 py-3">810 ₿</td>
+                                                </tr>
+                                              </tbody>
+                                            </table>
+                                          
+                                            <!-- View All Button -->
+                                            <div class="text-center pt-4">
+                                              <h6 class="m-0">View All <i class="fa fa-angle-down"></i> </h6>
+                                            </div>
+                                         
+                                          
+                                      </div>
+                                    </div>
+                              
+                                    <!-- Total Steps -->
+                                    <div id="panel-steps" role="tabpanel" aria-labelledby="tab-steps" hidden>
+                                        <div class="overflow-x-auto rounded-2xl border">
+                                            <table class="min-w-full text-sm">
+                                              <thead class="bg-gray-50 text-gray-700">
+                                                <tr>
+                                                  <th class="text-left px-4 py-3">Rank</th>
+                                                  <th class="text-left px-4 py-3">User</th>
+                                                  <th class="text-left px-4 py-3">Week</th>
+                                                  <th class="text-right px-4 py-3">Steps</th>
+                                                </tr>
+                                              </thead>
+                                              <tbody class="divide-y">
+                                                <tr>
+                                                  <td class="px-4 py-3">1</td>
+                                                  <td class="px-4 py-3"><i class="fa fa-user"></i> Isabella Ferreira <span class="badge">You</span></td>
+                                                  <td class="px-4 py-3">Sep 08–14</td>
+                                                  <td class="text-right px-4 py-3">128,320</td>
+                                                </tr>
+                                                <tr>
+                                                  <td class="px-4 py-3">2</td>
+                                                  <td class="px-4 py-3"><i class="fa fa-user"></i> Rohan B.</td>
+                                                  <td class="px-4 py-3">Sep 08–14</td>
+                                                  <td class="text-right px-4 py-3">120,940</td>
+                                                </tr>
+                                                <tr>
+                                                  <td class="px-4 py-3">3</td>
+                                                  <td class="px-4 py-3"><i class="fa fa-user"></i> Mia S.</td>
+                                                  <td class="px-4 py-3">Sep 08–14</td>
+                                                  <td class="text-right px-4 py-3">115,210</td>
+                                                </tr>
+                                                <tr>
+                                                  <td class="px-4 py-3">4</td>
+                                                  <td class="px-4 py-3"><i class="fa fa-user"></i> Daniel W.</td>
+                                                  <td class="px-4 py-3">Sep 08–14</td>
+                                                  <td class="text-right px-4 py-3">110,500</td>
+                                                </tr>
+                                                <tr>
+                                                  <td class="px-4 py-3">5</td>
+                                                  <td class="px-4 py-3"><i class="fa fa-user"></i> Sophia L.</td>
+                                                  <td class="px-4 py-3">Sep 08–14</td>
+                                                  <td class="text-right px-4 py-3">107,890</td>
+                                                </tr>
+                                                <tr>
+                                                  <td class="px-4 py-3">6</td>
+                                                  <td class="px-4 py-3"><i class="fa fa-user"></i> Ahmed R.</td>
+                                                  <td class="px-4 py-3">Sep 08–14</td>
+                                                  <td class="text-right px-4 py-3">105,230</td>
+                                                </tr>
+                                                <tr>
+                                                  <td class="px-4 py-3">7</td>
+                                                  <td class="px-4 py-3"><i class="fa fa-user"></i> Elena G.</td>
+                                                  <td class="px-4 py-3">Sep 08–14</td>
+                                                  <td class="text-right px-4 py-3">102,450</td>
+                                                </tr>
+                                                <tr>
+                                                  <td class="px-4 py-3">8</td>
+                                                  <td class="px-4 py-3"><i class="fa fa-user"></i> Kenji T.</td>
+                                                  <td class="px-4 py-3">Sep 08–14</td>
+                                                  <td class="text-right px-4 py-3">100,310</td>
+                                                </tr>
+                                                <tr>
+                                                  <td class="px-4 py-3">9</td>
+                                                  <td class="px-4 py-3"><i class="fa fa-user"></i> Maria P.</td>
+                                                  <td class="px-4 py-3">Sep 08–14</td>
+                                                  <td class="text-right px-4 py-3">98,670</td>
+                                                </tr>
+                                                <tr>
+                                                  <td class="px-4 py-3">10</td>
+                                                  <td class="px-4 py-3"><i class="fa fa-user"></i> Liam O.</td>
+                                                  <td class="px-4 py-3">Sep 08–14</td>
+                                                  <td class="text-right px-4 py-3">96,120</td>
+                                                </tr>
+                                              </tbody>
+                                            </table>
+                                          
+                                            <!-- View All Button -->
+                                            <div class="text-center pt-4">
+                                                <h6 class="m-0">View All <i class="fa fa-angle-down"></i> </h6>
+                                            </div>
+
+                                          </div>
+                                          
+                                    </div>
+                              
+                                    <!-- Global Impact -->
+                                    <div id="panel-impact" role="tabpanel" aria-labelledby="tab-impact" hidden>
+                                        <div class="overflow-x-auto rounded-2xl border">
+                                            <table class="min-w-full text-sm">
+                                              <thead class="bg-gray-50 text-gray-700">
+                                                <tr>
+                                                  <th class="text-left px-4 py-3">Rank</th>
+                                                  <th class="text-left px-4 py-3">User</th>
+                                                  <th class="text-right px-4 py-3">Impact</th>
+                                                </tr>
+                                              </thead>
+                                              <tbody class="divide-y">
+                                                <tr>
+                                                  <td class="px-4 py-3">1</td>
+                                                  <td class="px-4 py-3"><i class="fa fa-user"></i> Isabella Ferreira <span class="badge">You</span></td>
+                                                  <td class="text-right px-4 py-3">
+                                                    <span>🌳 32</span>
+                                                    <span>💧 19</span>
+                                                    <span>🍽️ 12</span>
+                                                  </td>
+                                                </tr>
+                                                <tr>
+                                                  <td class="px-4 py-3">2</td>
+                                                  <td class="px-4 py-3"><i class="fa fa-user"></i> Rohan B.</td>
+                                                  <td class="text-right px-4 py-3">
+                                                    <span>🌳 26</span>
+                                                    <span>💧 17</span>
+                                                    <span>🍽️ 12</span>
+                                                  </td>
+                                                </tr>
+                                                <tr>
+                                                  <td class="px-4 py-3">3</td>
+                                                  <td class="px-4 py-3"><i class="fa fa-user"></i> Mia S.</td>
+                                                  <td class="text-right px-4 py-3">
+                                                    <span>🌳 25</span>
+                                                    <span>💧 17</span>
+                                                    <span>🍽️ 11</span>
+                                                  </td>
+                                                </tr>
+                                                <tr>
+                                                  <td class="px-4 py-3">4</td>
+                                                  <td class="px-4 py-3"><i class="fa fa-user"></i> Daniel W.</td>
+                                                  <td class="text-right px-4 py-3">
+                                                    <span>🌳 24</span>
+                                                    <span>💧 16</span>
+                                                    <span>🍽️ 11</span>
+                                                  </td>
+                                                </tr>
+                                                <tr>
+                                                  <td class="px-4 py-3">5</td>
+                                                  <td class="px-4 py-3"><i class="fa fa-user"></i> Sophia L.</td>
+                                                  <td class="text-right px-4 py-3">
+                                                    <span>🌳 23</span>
+                                                    <span>💧 15</span>
+                                                    <span>🍽️ 10</span>
+                                                  </td>
+                                                </tr>
+                                                <tr>
+                                                  <td class="px-4 py-3">6</td>
+                                                  <td class="px-4 py-3"><i class="fa fa-user"></i> Kenji T.</td>
+                                                  <td class="text-right px-4 py-3">
+                                                    <span>🌳 23</span>
+                                                    <span>💧 15</span>
+                                                    <span>🍽️ 10</span>
+                                                  </td>
+                                                </tr>
+                                                <tr>
+                                                    <td class="px-4 py-3">7</td>
+                                                    <td class="px-4 py-3"><i class="fa fa-user"></i> Maria P.</td>
+                                                    <td class="text-right px-4 py-3">
+                                                      <span>🌳 22</span>
+                                                      <span>💧 15</span>
+                                                      <span>🍽️ 9</span>
+                                                    </td>
+                                                  </tr>
+                                                  <tr>
+                                                    <td class="px-4 py-3">8</td>
+                                                    <td class="px-4 py-3"><i class="fa fa-user"></i> Liam O.</td>
+                                                    <td class="text-right px-4 py-3">
+                                                      <span>🌳 21</span>
+                                                      <span>💧 14</span>
+                                                      <span>🍽️ 9</span>
+                                                    </td>
+                                                  </tr>
+                                                  <tr>
+                                                    <td class="px-4 py-3">9</td>
+                                                    <td class="px-4 py-3"><i class="fa fa-user"></i> Elena G.</td>
+                                                    <td class="text-right px-4 py-3">
+                                                      <span>🌳 21</span>
+                                                      <span>💧 13</span>
+                                                      <span>🍽️ 9</span>
+                                                    </td>
+                                                  </tr>
+                                                  <tr>
+                                                    <td class="px-4 py-3">10</td>
+                                                    <td class="px-4 py-3"><i class="fa fa-user"></i> Ahmed R.</td>
+                                                    <td class="text-right px-4 py-3">
+                                                      <span>🌳 20</span>
+                                                      <span>💧 13</span>
+                                                      <span>🍽️ 8</span>
+                                                    </td>
+                                                  </tr>
+                                              </tbody>
+                                            </table>
+                                            <div class="text-center pt-4">
+                                                <h6 class="m-0">View All <i class="fa fa-angle-down"></i> </h6>
+                                            </div>
+                                          </div>
+                                    
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+
+
+                            <!-- <div class="moreWithLiberte miniApp mt-0 mb-4">
+                                <h4 class="mb-2">Discover MiniApps on Liberte</h4>
+
+                                <div class="card">
+                                    <div class="singleObject">
+                                        <img src="./img/netflix.png" alt="">
+                                        <p>Netflix</p>
+                                    </div>
+                                    <div class="singleObject">
+                                        <img src="./img/mcb.png" alt="">
+                                        <p>MBC SHAHID</p>
+                                    </div>
+                                    <div class="singleObject">
+                                        <img src="./img/statz.png" alt="">
+                                        <p>StarzPlay Arabia</p>
+                                    </div>
+                                    <div class="singleObject">
+                                        <img src="./img/osn.png" alt="">
+                                        <p>OSN</p>
+                                    </div>
+                                    <div class="singleObject">
+                                        <img src="./img/disney.png" alt="">
+                                        <p>Disney+</p>
+                                    </div>
+
+                                    <div class="singleObject">
+                                        <img src="./img/eros.png" alt="">
+                                        <p>Eros Now</p>
+                                    </div>
+
+                                    <div class="singleObject">
+                                        <img src="./img/apple-tv.png" alt="">
+                                        <p>Apple TV+</p>
+                                    </div>
+
+                                    <div class="singleObject">
+                                        <img src="./img/prime.png" alt="">
+                                        <p>Amazon Prime</p>
+                                    </div>
+
+
+
+                                </div>
+                            </div> -->
+
+
+                            <div class="scheduleTransactions mt-6">
+                                <h4 class="mb-2">Schedule Your Transactions</h4>
+
+                                <div class="card">
+                                    <img src="./img/ph.png" alt="">
+                                    <div class="text">
+                                        <h5>Help & Customer Support</h5>
+                                        <p>Register a complaint or get quick help on queries related to WERN</p>
+                                        <button class="btn btn-primary" type="button">Contact Us</button>
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+
+
+                        </div>
+
+                        <!-- ===== Transactions Panel ===== -->
+                        <!-- <div id="panel-transactions" class="tab-panel" role="tabpanel" aria-hidden="true">
+                            <div class="impactPortfolio">
+                                <h3 class="mb-2">Your Impact Portfolio</h3>
+                                <div class="wrap">
+                                    <ul>
+                                        <li class="tree">
+                                            <h6> 24</h6>
+                                            <p class="text-sm">Trees Planted</p> 
+                        
+                                            <img src="./img/t1.webp" class="bottomPart" alt="">
+                        
+                                        </li>
+                        
+                        
+                                        <li class="water">
+                                            <h6> 34L</h6>
+                                            <p class="text-sm">Water Donated</p>
+                        
+                                            <img src="./img/t2.webp" class="bottomPart" alt="">
+                                        </li>
+                        
+                                        <li class="meals">
+                                            <h6>15</h6>
+                                            <p class="text-sm">Meals Provided</p>
+                        
+                                            <img src="./img/t3.png" class="bottomPart" alt="">
+                                        
+                                        </li>
+                        
+                        
+                                        <li class="report">
+                                            <h6> 8</h6>
+                                            <p class="text-sm">Safety Reports</p>
+                        
+                                            <img src="./img/t4.png" class="bottomPart" alt="">
+                                        
+                                        </li>
+                        
+                        
+                                        <li class="meals">
+                                            <h6>124</h6>
+                                            <p class="text-sm">Lives Touched</p> 
+                        
+                                            <img src="./img/t5.png" class="bottomPart" alt="">
+                                        </li>
+                        
+                                        <li class="interaction">
+                                            <h6> 123</h6>
+                                            <p class="text-sm">Interaction</p>
+                                        
+                                            <img src="./img/t6.png" class="bottomPart" alt="">
+                                        </li>
+                        
+                                    </ul>
+                                </div>
+                            </div>
+
+                        </div> -->
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+
+        <script>
+            const coinMap = {
+                "Liberte Coin": {
+                    card: "card-lbt",
+                    chart: "chart-lbt",
+                    key: "lbt"
+                },
+                "Stable Coin": {
+                    card: "card-usdl",
+                    chart: "chart-usdl",
+                    key: "usdl"
+                },
+                "Liquidity Coin": {
+                    card: "card-lgr",
+                    chart: "chart-lgr",
+                    key: "lgr"
+                }
+            };
+
+            // Demo data
+            const seriesData = {
+                lbt: [0.42, 0.55, 0.61, 0.54, 0.68, 0.71, 0.64, 0.73, 0.80, 0.8713],
+                usdl: [1.001, 1.002, 1.004, 1.009, 1.006, 1.003, 1.005, 1.004, 1.002, 1.2115],
+                lgr: [6200, 6400, 6100, 6700, 7000, 6900, 7100, 7350, 7485, 7485.11]
+            };
+
+            let charts = {};
+
+            // Function to get theme colors
+            function getThemeColors() {
+                const isLightMode = $('.app-container').hasClass('light');
+
+                if (isLightMode) {
+                    return {
+                        lineColor: '#000000',
+                        fillColor: '#000000',
+                        textColor: '#000000',
+                        gridColor: 'rgba(0,0,0,0.15)'
+                    };
+                } else {
+                    return {
+                        lineColor: '#ffffff',
+                        fillColor: '#ffffff',
+                        textColor: '#ffffff',
+                        gridColor: 'rgba(255,255,255,0.15)'
+                    };
+                }
+            }
+
+            // Area chart options with dynamic colors
+            const makeOptions = (name, data, yFmt) => {
+                const colors = getThemeColors();
+
+                return {
+                    chart: {
+                        type: 'area',
+                        height: 240,
+                        toolbar: {
+                            show: false
+                        },
+                        zoom: {
+                            enabled: false
+                        },
+                        foreColor: colors.textColor
+                    },
+                    series: [{
+                        name,
+                        data
+                    }],
+                    stroke: {
+                        curve: 'smooth',
+                        width: 2,
+                        colors: [colors.lineColor]
+                    },
+                    fill: {
+                        type: 'gradient',
+                        gradient: {
+                            shadeIntensity: 1,
+                            opacityFrom: 0.5,
+                            opacityTo: 0.05,
+                            stops: [0, 90, 100],
+                            colorStops: [{
+                                    offset: 0,
+                                    color: colors.fillColor,
+                                    opacity: 0.5
+                                },
+                                {
+                                    offset: 100,
+                                    color: colors.fillColor,
+                                    opacity: 0.05
+                                }
+                            ]
+                        }
+                    },
+                    dataLabels: {
+                        enabled: false
+                    },
+                    grid: {
+                        borderColor: colors.gridColor
+                    },
+                    xaxis: {
+                        labels: {
+                            style: {
+                                colors: colors.textColor
+                            }
+                        },
+                        axisBorder: {
+                            show: false
+                        },
+                        axisTicks: {
+                            show: false
+                        },
+                        tooltip: {
+                            enabled: false
+                        }
+                    },
+                    yaxis: {
+                        labels: {
+                            style: {
+                                colors: colors.textColor
+                            },
+                            formatter: yFmt || (v => v)
+                        }
+                    },
+                    tooltip: {
+                        theme: 'dark'
+                    },
+                    colors: [colors.lineColor]
+                };
+            };
+
+            // Function to initialize charts
+            function initializeCharts() {
+                // Destroy existing charts if they exist
+                Object.values(charts).forEach(chart => {
+                    if (chart) chart.destroy();
+                });
+
+                charts = {
+                    lbt: new ApexCharts(
+                        document.querySelector('#chart-lbt'),
+                        makeOptions('LBT', seriesData.lbt, v => '$' + v.toFixed(4))
+                    ),
+                    usdl: new ApexCharts(
+                        document.querySelector('#chart-usdl'),
+                        makeOptions('USDL', seriesData.usdl, v => '$' + v.toFixed(4))
+                    ),
+                    lgr: new ApexCharts(
+                        document.querySelector('#chart-lgr'),
+                        makeOptions('LGR', seriesData.lgr, v => '$' + Math.round(v))
+                    )
+                };
+
+                charts.lbt.render();
+                charts.usdl.render();
+                charts.lgr.render();
+            }
+
+            // Function to update chart colors
+            function updateChartColors() {
+                const colors = getThemeColors();
+
+                Object.values(charts).forEach(chart => {
+                    if (chart) {
+                        chart.updateOptions({
+                            chart: {
+                                foreColor: colors.textColor
+                            },
+                            stroke: {
+                                colors: [colors.lineColor]
+                            },
+                            fill: {
+                                gradient: {
+                                    colorStops: [{
+                                            offset: 0,
+                                            color: colors.fillColor,
+                                            opacity: 0.5
+                                        },
+                                        {
+                                            offset: 100,
+                                            color: colors.fillColor,
+                                            opacity: 0.05
+                                        }
+                                    ]
+                                }
+                            },
+                            grid: {
+                                borderColor: colors.gridColor
+                            },
+                            xaxis: {
+                                labels: {
+                                    style: {
+                                        colors: colors.textColor
+                                    }
+                                }
+                            },
+                            yaxis: {
+                                labels: {
+                                    style: {
+                                        colors: colors.textColor
+                                    }
+                                }
+                            },
+                            colors: [colors.lineColor]
+                        });
+                    }
+                });
+            }
+
+            function updateCoinView(selectedText) {
+                Object.values(coinMap).forEach(({
+                    card
+                }) => {
+                    document.getElementById(card).classList.add('hidden');
+                });
+                const target = coinMap[selectedText];
+                if (target) document.getElementById(target.card).classList.remove('hidden');
+            }
+
+            // Initialize everything
+            $(document).ready(function () {
+                initializeCharts();
+                updateCoinView(document.getElementById('cointype').value);
+
+                // Handle coin type change
+                document.getElementById('cointype').addEventListener('change', function () {
+                    updateCoinView(this.value);
+                });
+
+                // Handle theme change - listen for changes on the mode switcher
+                $('#modeSwitcher').on('change', function () {
+                    // Small delay to ensure theme class is applied first
+                    setTimeout(() => {
+                        updateChartColors();
+                    }, 100);
+                });
+
+                // Also check for theme on page load
+                setTimeout(() => {
+                    updateChartColors();
+                }, 500);
+            });
+
+
+
+            // --- Custom wallet tabs logic ---
+            (function () {
+                const tabButtons = document.querySelectorAll('.wallet-tabs .tab-btn');
+                const panels = document.querySelectorAll('.tab-panel');
+
+                function activateTab(name) {
+                    tabButtons.forEach(btn => {
+                        const active = btn.dataset.tab === name;
+                        btn.classList.toggle('active', active);
+                        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+                    });
+
+                    panels.forEach(panel => {
+                        const isActive = panel.id === `panel-${name}`;
+                        panel.classList.toggle('active', isActive);
+                        panel.setAttribute('aria-hidden', isActive ? 'false' : 'true');
+                    });
+
+                    // If we returned to Wallet, refresh chart colors/sizing just in case
+                    if (name === 'wallet') {
+                        setTimeout(() => {
+                            updateChartColors && updateChartColors();
+                            // If you want to be extra-safe with sizing:
+                            if (window.charts) {
+                                Object.values(window.charts).forEach(ch => ch && ch.resize && ch.resize());
+                            }
+                        }, 50);
+                    }
+                }
+
+                tabButtons.forEach(btn => {
+                    btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+                });
+
+                // Default: keep "wallet" active (matches markup)
+                activateTab('wallet');
+            })();
+        </script>
+
+    </div>
+    <div class="bottom-nav">
+        <a href="home.html" class="nav-item">
+            <i class="fas fa-home"></i>
+            <span>Home</span>
+        </a>
+
+        <a href="listing.html" class="nav-item">
+            <i class="fa-solid fa-list"></i>
+            <span>Listing</span>
+        </a>
+
+        <a href="index.html" class="nav-item">
+            <i class="fas fa-walking"></i>
+            <span>Walk</span>
+        </a>
+
+        <a href="deals.html" class="nav-item">
+            <i class="fa-solid fa-fire"></i>
+            <span>Deals</span>
+        </a>
+
+        <a href="wallet.html" class="nav-item active">
+            <i class="fas fa-wallet"></i>
+            <span>Wallet</span>
+        </a>
+
+    </div>
+    </div>
+
+    <script>
+        function handleLogout() {
+            localStorage.removeItem('isWalking');
+            localStorage.removeItem('stepCount');
+            localStorage.clear();
+
+            window.location.href = 'https://projectlbt.visulz.com/logout';
+        }
+
+
+        $(document).ready(function () {
+
+            $('#rewardCarousel').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: false,
+                autoplay: true,
+                autoplayTimeout: 4000,
+                smartSpeed: 2000,
+                responsive: {
+                    0: {
+                        items: 1.7
+                    },
+                    600: {
+                        items: 1.7
+                    },
+                    1000: {
+                        items: 1.7
+                    }
+                }
+            });
+
+
+            $('#dailyRewards').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: true,
+                autoplayTimeout: 4000,
+                smartSpeed: 2000,
+                responsive: {
+                    0: {
+                        items: 2.4
+                    },
+                    600: {
+                        items: 2.4
+                    },
+                    1000: {
+                        items: 2.4
+                    }
+                }
+            });
+
+            $('#dailyRewards2').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: true,
+                autoplayTimeout: 4000,
+                smartSpeed: 2000,
+                responsive: {
+                    0: {
+                        items: 2.4
+                    },
+                    600: {
+                        items: 2.4
+                    },
+                    1000: {
+                        items: 2.4
+                    }
+                }
+            });
+
+
+            $('#offerCarousel').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: false,
+                autoplayTimeout: 4000,
+                smartSpeed: 2000,
+                responsive: {
+                    0: {
+                        items: 1.1
+                    },
+                    600: {
+                        items: 1.1
+                    },
+                    1000: {
+                        items: 1.1
+                    }
+                }
+            });
+
+
+            $('#offerCarousel2').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: false,
+                autoplayTimeout: 4000,
+                smartSpeed: 2000,
+                responsive: {
+                    0: {
+                        items: 1.1
+                    },
+                    600: {
+                        items: 1.1
+                    },
+                    1000: {
+                        items: 1.1
+                    }
+                }
+            });
+
+
+            $('#offerCarousel3').owlCarousel({
+                loop: true,
+                margin: 15,
+                nav: false,
+                dots: true,
+                autoplay: false,
+                autoplayTimeout: 4000,
+                smartSpeed: 2000,
+                responsive: {
+                    0: {
+                        items: 1.1
+                    },
+                    600: {
+                        items: 1.1
+                    },
+                    1000: {
+                        items: 1.1
+                    }
+                }
+            });
+
+            const $servicesList = $("#servicesList");
+
+            // Initialize carousel
+            $servicesList.owlCarousel({
+                loop: true,
+                margin: 15,
+                autoplay: true,
+                autoplayTimeout: 2000,
+                autoplayHoverPause: true,
+                responsive: {
+                    0: {
+                        items: 4.2
+                    },
+                    600: {
+                        items: 4.2
+                    },
+                    1000: {
+                        items: 4.2
+                    }
+                }
+            });
+
+            // Grid toggle
+            $('#gridSwitch').on('click', function () {
+                const wrapper = $('#servicesListWrapper');
+
+                if (wrapper.hasClass('grid-view')) {
+                    // Switch to carousel
+                    wrapper.removeClass('grid-view');
+                    $servicesList.owlCarousel(); // Re-init if needed
+                    $servicesList.trigger('refresh.owl.carousel');
+                    $(this).removeClass('fa-list').addClass('fa-grid-2');
+                } else {
+                    // Switch to grid
+                    $servicesList.trigger('destroy.owl.carousel');
+                    wrapper.addClass('grid-view');
+                    $(this).removeClass('fa-grid-2').addClass('fa-list');
+                }
+            });
+        });
+
+
+        // function cycleWalkingBackground() {
+        //     const animationEl = document.querySelector('.walkingAnimation');
+        //     const classes = ['desert', 'forest', 'rain'];
+        //     let currentIndex = 0;
+
+        //     setInterval(() => {
+        //         animationEl.classList.remove(classes[currentIndex]);
+        //         currentIndex = (currentIndex + 1) % classes.length;
+        //         animationEl.classList.add(classes[currentIndex]);
+        //     }, 5000); 
+        // }
+
+
+
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.querySelector('.walkingAnimation.rain.animate');
+            const numberOfDrops = 100;
+
+            if (container) {
+                for (let i = 0; i < numberOfDrops; i++) {
+                    const drop = document.createElement('div');
+                    drop.classList.add('raindrop');
+                    drop.style.left = Math.random() * 100 + "%";
+                    drop.style.animationDuration = (Math.random() * 0.5 + 0.5) + "s";
+                    drop.style.animationDelay = Math.random() * 2 + "s";
+                    container.appendChild(drop);
+                }
+            }
+        });
+
+        // App State Management
+        let appState = {
+            currentScreen: 'splash-screen',
+            user: {
+                name: 'John Doe',
+                email: 'john.doe@example.com',
+                lbtBalance: 154.2,
+                littiesBalance: 2340,
+                totalSteps: 87450,
+                todaySteps: 8750,
+                level: 5,
+                referralCode: 'JOHN2024',
+                totalReferrals: 12,
+                activeReferrals: 8
+            },
+            walking: {
+                isActive: false,
+                startTime: null,
+                currentSteps: 0,
+                currentLBT: 0,
+                currentLitties: 0,
+                peopleMet: 0
+            },
+            notifications: []
+        };
+
+        // Initialize App
+        function initApp() {
+            // Load saved state from localStorage
+            const savedState = localStorage.getItem('liberte-app-state');
+            if (savedState) {
+                appState = {
+                    ...appState,
+                    ...JSON.parse(savedState)
+                };
+            }
+
+            // Show splash screen for 3 seconds
+            // setTimeout(() => {
+            //     showScreen('onboarding-screen');
+            // }, 3000);
+
+            // Update UI with current state
+            // updateUI();
+        }
+
+        // Save state to localStorage
+        function saveState() {
+            localStorage.setItem('liberte-app-state', JSON.stringify(appState));
+        }
+
+        // Screen Navigation
+        // function showScreen(screenId) {
+        //     // Hide all screens
+        //     document.querySelectorAll('.screen').forEach(screen => {
+        //         screen.classList.add('hidden');
+        //     });
+
+        //     // Show target screen
+        //     document.getElementById(screenId).classList.remove('hidden');
+        //     appState.currentScreen = screenId;
+
+        //     // Update navigation active state
+        //     updateNavigation(screenId);
+
+        //     // Save state
+        //     saveState();
+        // }
+
+        // Update Navigation Active State
+        function updateNavigation(screenId) {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            // Map screen IDs to navigation items
+            const screenNavMap = {
+                'dashboard-screen': 0,
+                'walk-screen': 1,
+                'refer-screen': 2,
+                'community-screen': 3,
+                'safety-screen': 4,
+                'wallet-screen': 5,
+                'profile-screen': 6
+            };
+
+            const navIndex = screenNavMap[screenId];
+            if (navIndex !== undefined) {
+                document.querySelectorAll('.nav-item')[navIndex].classList.add('active');
+            }
+        }
+
+        // Login Function
+        function login() {
+            showNotification('Welcome back, John! 🎉', 'success');
+            // showScreen('dashboard-screen');
+        }
+
+
+
+
+        // Walking Functions
+        function toggleWalking() {
+            const walkToggle = document.getElementById('walk-toggle');
+            const walkingIcon = document.getElementById('walking-icon');
+            const animationContainer = document.getElementById('animationContainer');
+            const walkingGif = document.querySelector('.walkingAnimation');
+            const walkScreen = document.getElementById('walk-screen');
+            const causeList = document.getElementById('causeList');
+            const dynamicName = document.getElementById('dynamicName');
+
+            // Fix corrupted state
+            if (typeof appState.walking.isActive !== 'boolean') {
+                appState.walking.isActive = false;
+            }
+
+            const selectedCause = causeList.value;
+
+            // Check if valid cause is selected
+            if (!appState.walking.isActive && selectedCause === "1") {
+                showNotification("Please select a cause before you start walking! 🌍", "error");
+                return;
+            }
+
+            if (!appState.walking.isActive) {
+                // START WALKING
+
+                // cycleWalkingBackground();
+
+                appState.walking.isActive = true;
+                appState.walking.startTime = Date.now();
+
+                walkToggle.innerHTML = '<i class="fas fa-pause"></i> Pause Walking';
+                walkToggle.style.background = 'rgb(239 68 68)';
+                walkToggle.style.color = '#fff';
+                walkToggle.style.border = '2px solid rgba(239, 68, 68, 0.3)';
+
+                walkingIcon.classList.add('hidden');
+                animationContainer.classList.remove('hidden');
+                walkingGif.classList.add('animate');
+                walkScreen.classList.add('noBg');
+
+                // Disable cause selection while walking
+                causeList.classList.add('cause-locked');
+
+                // Update #dynamicName
+                const selectedText = causeList.options[causeList.selectedIndex].textContent.trim();
+                dynamicName.textContent = selectedText.includes('🌱') ? "EcoCoins" :
+                    selectedText.includes('💧') ? "AquaDrops" :
+                    selectedText.includes('🌾') ? "GrainCoins" : "Littes";
+
+                startStepSimulation();
+                showNotification("Walking started! Earn tokens with every step! 👟", "success");
+            } else {
+                // STOP WALKING
+                appState.walking.isActive = false;
+
+                walkToggle.innerHTML = '<i class="fas fa-play"></i> Start Walking';
+                walkToggle.style.background = 'var(--secondary-dark)';
+                walkToggle.style.color = 'white';
+                walkToggle.style.border = '2px solid rgba(255,255,255,0.3)';
+
+                walkingIcon.classList.remove('hidden');
+                animationContainer.classList.add('hidden');
+                walkingGif.classList.remove('animate');
+                walkScreen.classList.remove('noBg');
+
+                // Enable cause selection when walking is paused
+                causeList.disabled = false;
+
+                stopStepSimulation();
+                showNotification("Walking paused. Great job! 💪", "warning");
+            }
+
+            saveState();
+        }
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const causeList = document.getElementById('causeList');
+
+            causeList.addEventListener('mousedown', (e) => {
+                if (causeList.classList.contains('cause-locked') && appState.walking.isActive) {
+                    e.preventDefault();
+                    showNotification("Pause walking to change the cause! ⏸️", "warning");
+                }
+            });
+        });
+
+
+
+
+        let stepInterval;
+
+        function startStepSimulation() {
+            stepInterval = setInterval(() => {
+                if (appState.walking.isActive) {
+                    // Simulate steps (1-5 steps per second)
+                    const newSteps = Math.floor(Math.random() * 5) + 1;
+                    appState.walking.currentSteps += newSteps;
+                    appState.user.todaySteps += newSteps;
+
+                    // Calculate LBT (100 steps = 1 LBT)
+                    const newLBT = newSteps / 100;
+                    appState.walking.currentLBT += newLBT;
+                    appState.user.lbtBalance += newLBT;
+
+                    // Random proximity bonus (5% chance)
+                    if (Math.random() < 0.05) {
+                        appState.walking.currentLitties += 5;
+                        appState.user.littiesBalance += 5;
+                        appState.walking.peopleMet += 1;
+                        showNotification('You met someone nearby! +5 Litties! 👋', 'success');
+                        updateNearbyUsers();
+                    }
+
+                    // Update UI
+                    // updateWalkingStats();
+                    // updateDashboardStats();
+                }
+            }, 1000);
+        }
+
+        function stopStepSimulation() {
+            if (stepInterval) {
+                clearInterval(stepInterval);
+            }
+        }
+
+        // function updateWalkingStats() {
+        //     document.getElementById('current-steps').textContent = Math.floor(appState.walking.currentSteps);
+        //     document.getElementById('current-litties').textContent = Math.floor(appState.walking.currentLitties);
+        //     document.getElementById('people-met').textContent = appState.walking.peopleMet;
+        // }
+
+        // function updateDashboardStats() {
+        //     document.getElementById('lbt-balance').textContent = appState.user.lbtBalance.toFixed(1);
+        //     document.getElementById('litties-balance').textContent = appState.user.littiesBalance.toLocaleString();
+
+        //     // Update steps in dashboard
+        //     const dashboardSteps = document.querySelector('#dashboard-screen #current-steps');
+        //     if (dashboardSteps) {
+        //         dashboardSteps.textContent = appState.user.todaySteps.toLocaleString();
+        //     }
+        // }
+
+        function updateNearbyUsers() {
+            const nearbyUsers = document.getElementById('nearby-users');
+            const users = [
+                'Sarah Al-Zahra', 'Ahmed Hassan', 'Fatima Al-Rashid',
+                'Omar Khalil', 'Lisa Chen', 'Mike Rodriguez'
+            ];
+
+            const randomUser = users[Math.floor(Math.random() * users.length)];
+            const distance = Math.floor(Math.random() * 50) + 10;
+
+            nearbyUsers.innerHTML = `
+                <div class="list-item">
+                    <div class="list-icon bg-primary text-white">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="flex-1">
+                        <div class="font-semibold">${randomUser}</div>
+                        <div class="text-sm text-white">${distance}m away • Walking</div>
+                    </div>
+                    <div class="badge badge-success">Nearby</div>
+                </div>
+            `;
+        }
+
+        // Referral Functions
+        function shareToWhatsApp() {
+            const message =
+                `Hey! I'm earning rewards just by walking with Project Liberté! Join me using my code: ${appState.user.referralCode} 🚶‍♂️💰`;
+            const url = `https://wa.me/?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            showNotification('WhatsApp share opened! 📱', 'success');
+        }
+
+        function shareToTwitter() {
+            const message =
+                `I'm earning crypto rewards just by walking with @ProjectLiberte! Join the movement: ${appState.user.referralCode} #WalkToEarn #Crypto #Fitness`;
+            const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            showNotification('Twitter share opened! 🐦', 'success');
+        }
+
+        function shareToInstagram() {
+            showNotification('Copy your referral code and share on Instagram Stories! 📸', 'info');
+            copyReferralCode();
+        }
+
+        function shareToFacebook() {
+            const message =
+                `I'm earning rewards by walking with Project Liberté! Join me: ${appState.user.referralCode}`;
+            const url =
+                `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(window.location.href)}&quote=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            showNotification('Facebook share opened! 👥', 'success');
+        }
+
+        function shareToLinkedIn() {
+            const message =
+                `Earning cryptocurrency rewards through daily walking with Project Liberté. Join the future of fitness: ${appState.user.referralCode}`;
+            const url =
+                `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(window.location.href)}&summary=${encodeURIComponent(message)}`;
+            window.open(url, '_blank');
+            showNotification('LinkedIn share opened! 💼', 'success');
+        }
+
+        function copyReferralCode() {
+            navigator.clipboard.writeText(appState.user.referralCode).then(() => {
+                showNotification('Referral code copied to clipboard! 📋', 'success');
+            }).catch(() => {
+                showNotification('Failed to copy code. Please copy manually.', 'error');
+            });
+        }
+
+        // Safety Functions
+        function showReportModal(type) {
+            const modal = document.createElement('div');
+            modal.className = 'modal-overlay';
+            modal.innerHTML = `
+                <div class="modal">
+                    <h3 class="font-semibold mb-4">Report ${type.charAt(0).toUpperCase() + type.slice(1)} Issue</h3>
+                    <div class="form-group">
+                        <label class="form-label">Description</label>
+                        <textarea class="form-input" rows="3" placeholder="Describe the issue..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Location</label>
+                        <input type="text" class="form-input" placeholder="Current location" value="Marina Walk, Abu Dhabi">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Upload Media</label>
+                        <input type="file" class="form-input">
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button class="btn btn-outline flex-1" onclick="closeModal()">Cancel</button>
+                        <button class="btn btn-accent flex-1" onclick="submitReport('${type}')">Submit Report</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function submitReport(type) {
+            showNotification(
+                `${type.charAt(0).toUpperCase() + type.slice(1)} report submitted! +10 Litties earned! 🛡️`,
+                'success');
+            appState.user.littiesBalance += 10;
+            // updateDashboardStats();
+            closeModal();
+        }
+
+        function triggerSOS() {
+            showNotification('SOS Alert Sent! Nearby walkers and authorities have been notified! 🚨', 'error');
+        }
+
+        function closeModal() {
+            const modal = document.querySelector('.modal-overlay');
+            if (modal) {
+                modal.remove();
+            }
+        }
+
+        // Notification System
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+
+            if (type === 'error') {
+                notification.style.background = 'var(--error)';
+            } else if (type === 'warning') {
+                notification.style.background = 'var(--warning)';
+            } else if (type === 'info') {
+                notification.style.background = 'var(--primary)';
+            }
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+        }
+
+        // UI Update Functions
+        // function updateUI() {
+        //     // updateDashboardStats();
+        //     updateWalkingStats();
+        // }
+
+        // Placeholder Functions
+        function showNotifications() {
+            showNotification('Notifications feature coming soon! 🔔', 'info');
+        }
+
+
+
+
+
+        function toggleMapLayer(layer) {
+            showNotification(`${layer.charAt(0).toUpperCase() + layer.slice(1)} layer toggled! 📍`, 'info');
+        }
+
+        function manageSafetyNetwork() {
+            showNotification('Safety network management coming soon! 🛡️', 'info');
+        }
+
+        function showEmergencyContacts() {
+            showNotification('Emergency contacts: Police: 999, Ambulance: 998 📞', 'info');
+        }
+
+        function showTransactionHistory() {
+            showNotification('Full transaction history coming soon! 📊', 'info');
+        }
+
+        function editProfile() {
+            showNotification('Profile editing coming soon! ✏️', 'info');
+        }
+
+        function shareProfile() {
+            showNotification('Profile sharing coming soon! 🔗', 'info');
+        }
+
+        function viewBadges() {
+            showNotification('Badge collection coming soon! 🏆', 'info');
+        }
+
+        function exportData() {
+            showNotification('Data export coming soon! 📁', 'info');
+        }
+
+        // Initialize app when page loads
+        document.addEventListener('DOMContentLoaded', initApp);
+
+        // Handle back button
+        window.addEventListener('popstate', (event) => {
+            if (event.state && event.state.screen) {
+                // showScreen(event.state.screen);
+            }
+        });
+
+        // Add some interactive animations
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('btn')) {
+                e.target.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    e.target.style.transform = '';
+                }, 150);
+            }
+        });
+
+        // Simulate some background activity
+        setInterval(() => {
+            if (Math.random() < 0.1) { // 10% chance every 5 seconds
+                const activities = [
+                    'New user joined your referral network! 🎉',
+                    'Safety report verified! +10 Litties earned! ✅',
+                    'Daily challenge progress updated! 📈',
+                    'Community milestone reached! 🏆'
+                ];
+                const activity = activities[Math.floor(Math.random() * activities.length)];
+                showNotification(activity, 'info');
+            }
+        }, 5000);
+    </script>
+    <script>
+        $(document).ready(function () {
+            const basePath = 'https://projectlbt.visulz.com/'; // e.g., https://projectlbt.visulz.com/
+            const currentUrl = window.location.href;
+
+            $('.nav-item').each(function () {
+                const link = $(this).attr('href');
+
+                // For Home: match basePath or basePath + 'dashboard'
+                if ((currentUrl === basePath || currentUrl === basePath + 'dashboard' || currentUrl ===
+                        basePath + 'dashboard/') && link === basePath + 'dashboard') {
+                    $('.nav-item').removeClass('active');
+                    $(this).addClass('active');
+                }
+                // For other links like walk, refer, etc.
+                else if (currentUrl.startsWith(link) && link !== basePath + 'dashboard') {
+                    $('.nav-item').removeClass('active');
+                    $(this).addClass('active');
+                }
+            });
+        });
+
+        (function () {
+    const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+    const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+    function activateTab(tab) {
+      // Update tabs
+      tabs.forEach(t => {
+        const selected = t === tab;
+        t.setAttribute('aria-selected', selected ? 'true' : 'false');
+        t.tabIndex = selected ? 0 : -1;
+        t.classList.toggle('btn-primary', selected);
+        t.focus({ preventScroll: true });
+      });
+
+      // Update panels
+      panels.forEach(p => {
+        p.hidden = (p.id !== tab.getAttribute('aria-controls'));
+      });
+    }
+
+    // Click handling
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => activateTab(tab));
+    });
+
+    // Keyboard navigation (Left/Right/Home/End)
+    document.querySelector('[role="tablist"]').addEventListener('keydown', (e) => {
+      const currentIndex = tabs.findIndex(t => t.getAttribute('aria-selected') === 'true');
+      let newIndex = currentIndex;
+
+      switch (e.key) {
+        case 'ArrowRight':
+          newIndex = (currentIndex + 1) % tabs.length;
+          break;
+        case 'ArrowLeft':
+          newIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+          break;
+        case 'Home':
+          newIndex = 0;
+          break;
+        case 'End':
+          newIndex = tabs.length - 1;
+          break;
+        default:
+          return; // ignore other keys
+      }
+      e.preventDefault();
+      activateTab(tabs[newIndex]);
+    });
+  })();
+
+  $('#challengesCarousel').owlCarousel({
+            loop:true,
+            margin:15,
+            nav:false,
+            dots:false,
+            autoplay:false,
+            responsive:{
+                0:{
+                    items:1.8
+                },
+                600:{
+                    items:1.8
+                },
+                1000:{
+                    items:1.8
+                }
+            }
+        })
+        
+    </script>
+
+</body>
+
+</html>
